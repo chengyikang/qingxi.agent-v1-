@@ -1,4 +1,4 @@
-# 青矖 · 平行来信 V6.1
+# 青矖 · 平行来信 V7
 
 [English](README.md) · [试玩](offline/)　/　[玩法与迁移](docs/play.md)　/　[接入模型](docs/setup.md)　/　[开发索引](docs/development.md)　/　[后续计划](docs/roadmap.md)　/　[更新记录](CHANGELOG.md)
 
@@ -6,13 +6,17 @@
 
 <img src="tools/lite/qingxi-worlds.webp" alt="六套旅行立绘。上排为云鲸邮局、零点十三站、借梦书店，下排为长安夜驿、汴京早报、万里海图局" width="720">
 
+## V7 · Seven Nights in Chang’an
+
+在「平行世界 → 长安 → 七夜灯会」经营七个夜晚。首夜决定第三夜的委托，灯油、识字人数和街坊往来共同影响结局。长篇和原来的短篇分别保存。
+
 ## V6.1 · Compare and refine personalities
 
 人格工坊里可以保留一份对照，用相同情境试聊两套设定。点每行的小锁保护该项，恢复预设、调整记录和导入人格卡都会尊重锁定。每套人格保存最近 12 次修改，可以恢复或清空。
 
 ## 第一次打开
 
-1. 解压整个项目，进入 [offline](offline/) 文件夹。双击 [Qingxi_v6.1_lite.html](offline/Qingxi_v6.1_lite.html) 或 [Qingxi_v6.1.html](offline/Qingxi_v6.1.html)。可以单独复制一个 HTML，用 Chrome 或 Edge 打开。
+1. 解压整个项目，进入 [offline](offline/) 文件夹。双击 [Qingxi_v7_lite.html](offline/Qingxi_v7_lite.html) 或 [Qingxi_v7.html](offline/Qingxi_v7.html)。可以单独复制一个 HTML，用 Chrome 或 Edge 打开。
 2. 在「人格工坊」改名并试聊。用「换性格」切换校园预设，每套人格分别保留八项微调。
 3. 打开「平行世界 → 长安」。把决策调成「求证」，选第三条路。第二幕可以点小猫找提示。通关后按「带回书桌」，回本地聊天发送「读读回信」。
 

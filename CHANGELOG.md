@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
 
+## V7 · Seven Nights in Chang’an
+
+Select **平行世界 → 长安 → 七夜灯会**. Spend lamp oil on seven consecutive nights. A market earns oil, a school teaches residents and a bridge brings people together. Your first night changes the request on night three. Watch the oil counter before confirming a choice. Read the closing letter after night seven. Replaying this campaign leaves your V6 travel collection intact. The campaign is saved after each decision. [Story and rules](frontend/src/companion/lantern.mjs).
+
 ## V6.1 · Compare and refine personalities
 
 Open **人格工坊** and press **记为对照** to freeze a trial reply. Change any of the eight rows, then use **换一句** to preview both sets in the same situation. The comparison remains local to that dialog. Lock individual rows to protect them from preset resets and card imports. The adjustment log stores up to 12 manual or confirmed changes per preset. Restore a prior profile or erase the log without losing chat.

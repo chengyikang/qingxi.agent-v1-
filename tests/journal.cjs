@@ -13,7 +13,7 @@ const assert=require('node:assert/strict')
   p.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())})
   p.on('dialog',d=>d.accept())
   const shot=async n=>{if(process.env.QX_SHOTS)await p.screenshot({path:join(process.env.QX_SHOTS,'journal-'+n+'.png')})}
-  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v6.1.local')))
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v7.local')))
   const tap=async(action,i)=>p.locator('[data-action="'+action+'"]'+(i===undefined?'':'[data-i="'+i+'"]')).first().click()
   const send=async text=>{await p.fill('.qx-compose textarea',text);await p.press('.qx-compose textarea','Enter');await p.waitForSelector('.qx-compose textarea:enabled')}
   const widths=async()=>{
@@ -23,7 +23,7 @@ const assert=require('node:assert/strict')
       assert.deepEqual(sizes,[w])
     }
   }
-  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v6.1_lite.html')).href)
+  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v7_lite.html')).href)
   await p.waitForSelector('.qx-shell')
   await shot('start')
   await widths()
@@ -34,7 +34,7 @@ const assert=require('node:assert/strict')
     s.sessions=[{task:'复习线性代数',mins:25,end:Date.now()},{task:'复习线性代数',mins:15,end:Date.now()-86400000}]
     s.checkins=[{date:localDate(),mood:3},{date:localDate(Date.now(),-8),mood:4}]
     s.plans=[{text:'看校庆演出',due:localDate(),done:localDate(),outcome:'赶上了最后一首歌'}]
-    localStorage.removeItem('qingxi.v6.1.local')
+    localStorage.removeItem('qingxi.v7.local')
     localStorage.setItem('qingxi.v4.local',JSON.stringify(s))
   })
   await p.reload()

@@ -9,7 +9,7 @@ SRC = BASE / 'frontend' / 'src' / 'companion'
 MODULES = ('story', 'personalities', 'daily', 'core', 'icons', 'art',
            'room', 'letters', 'studio', 'gallery', 'journal', 'spring', 'album', 'pairs', 'controls',
            'temper', 'journeys', 'trials', 'voyage', 'horizon', 'atlas',
-           'workshop', 'compare', 'travel-controls', 'app')
+           'workshop', 'compare', 'lantern', 'travel-controls', 'app')
 SHEETS = ('cast', 'moment', 'smile', 'worlds')
 
 
@@ -44,7 +44,7 @@ def render(lite=False):
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>青矖 · 平行来信 V6.1</title>
+<title>青矖 · 平行来信 V7</title>
 <style>body{margin:0;background:#f6f7f1}
 """ + css + text(TOOLS / 'starter.css') + """</style></head><body><div id="qingxi">""" + text(TOOLS / 'starter.html').strip() + """</div>
 <script>'use strict';
@@ -61,6 +61,6 @@ if __name__ == '__main__':
     output = BASE / 'offline'
     output.mkdir(exist_ok=True)
     for lite in (False, True):
-        out = output / ('Qingxi_v6.1_lite.html' if lite else 'Qingxi_v6.1.html')
+        out = output / ('Qingxi_v7_lite.html' if lite else 'Qingxi_v7.html')
         out.write_bytes(render(lite).encode('utf-8'))
         print(out.name, out.stat().st_size)

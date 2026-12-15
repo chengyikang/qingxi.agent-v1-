@@ -1,14 +1,20 @@
 # Qingxi · Parallel Letters
 
-**V6.1 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
+**V7 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
 
 Qingxi is a Chinese-language companion and a collection of short, playable stories. One evening, the night market and a reading class in Chang’an both ask for the last lantern. A cautious Qingxi suggests lighting the bridge. A curious one checks when the market closes and finds a way to share the light. You decide which idea to pursue.
 
-**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6.1/offline/Qingxi_v6.1_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6.1/offline/Qingxi_v6.1.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v6.1.zip)
+**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v7/offline/Qingxi_v7_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v7/offline/Qingxi_v7.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v7.zip)
 
 Save one HTML file, then open it in Chrome or Edge. If GitHub displays the source, use **Download raw file** or **Save link as**. The two editions have identical gameplay. Lite embeds WebP illustrations. The larger file embeds the original PNG sheets. The offline page needs no account, installation, server or API key. Its replies use local rules and authored dialogue. **The interface and stories are in Simplified Chinese.** The labels below match the buttons in the app.
 
 <img src="tools/lite/qingxi-worlds.webp" alt="Qingxi holding her cat in six outfits, from sky courier to sea chart maker" width="700">
+
+## V7 | Seven Nights in Chang’an
+
+Select **平行世界 → 长安 → 七夜灯会**. Spend lamp oil on seven consecutive nights. A market earns oil, a school teaches residents and a bridge brings people together. Your first night changes the request on night three. Watch the oil counter before confirming a choice. Read the closing letter after night seven. Replaying this campaign leaves your V6 travel collection intact. The campaign is saved after each decision. [Story and rules](frontend/src/companion/lantern.mjs).
+
+[Previous build · V6.1](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v6.1)
 
 ## V6.1 | Compare and refine personalities
 
@@ -57,7 +63,7 @@ The last three settings are historical fiction. Collect one letter from each cit
 ## Run from source
 
 ```bash
-git clone --branch qingxi-v6.1 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
+git clone --branch qingxi-v7 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
 cd qingxi
 python tools/build_demo.py
 ```

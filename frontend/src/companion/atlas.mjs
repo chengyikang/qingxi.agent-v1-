@@ -1,3 +1,4 @@
+import {lampPanel} from './lantern.mjs'
 import {icon} from './icons.mjs'
 import {journeys} from './journeys.mjs'
 import {tasksByWorld} from './trials.mjs'
@@ -89,7 +90,8 @@ export function atlasView(s){
  <div class="vx-land"><canvas data-sky="${w.art}" aria-hidden="true"></canvas><div>
  <small>${r.done?'回信':r.path<0?'第一幕':'第二幕'}　/　${w.game}</small><b>${ink6(w.title)}</b>
  <p>${ink6(w.rule)}</p></div></div>
- ${r.done?ending6(s,w,r,line):r.path<0?opening6(s,w,r,line):puzzle6(s,w,r,line)}
+ ${i===3?lampPanel(s):''}
+ ${i===3&&s.lantern.open?'':r.done?ending6(s,w,r,line):r.path<0?opening6(s,w,r,line):puzzle6(s,w,r,line)}
  <div class="vx-tools vx-footer">
  ${v.custom?travelButton('go',icon('spark',15)+ink6(v.custom.title),6,'vx-link',i===6):''}
  ${travelButton('author',icon('edit',15)+(v.custom?'编辑自创世界':'创造第七个世界'),'','vx-link')}

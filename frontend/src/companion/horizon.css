@@ -178,3 +178,14 @@
 #qingxi .vx-dials>div:has(.vx-lock input:checked) label:not(.vx-lock){opacity:.65}
 #qingxi .vx-demo .vx-tools small{flex:1}
 
+
+#qingxi .vx-quest{display:grid;gap:13px;min-width:0;grid-template-columns:minmax(0,1fr);background:#fbf6eb;border:1px solid #f1e2ce;padding:13px 16px;color:#674828;border-radius:14px;overflow-wrap:anywhere}
+#qingxi .vx-quest .vx-tools{font-size:13px}
+#qingxi .vx-nights{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#qingxi .vx-nights span{border:1px solid #debe8f;border-radius:12px;font-size:12px;text-align:center;line-height:32px}
+#qingxi .vx-nights .vx-lit{background:#aa4931;color:#fffbe9;border-color:#aa4931}
+#qingxi .vx-act{display:flex;flex-wrap:wrap;padding:10px 12px;border:1px solid #efdfcb;border-radius:10px;justify-content:space-between;background:#fff;text-align:left}
+#qingxi .vx-act:hover{border-color:#996531}
+#qingxi .vx-act small{color:#785124}
+@media(max-width:380px){#qingxi .vx-quest{padding:10px}#qingxi .vx-nights span{font-size:10px}}
+

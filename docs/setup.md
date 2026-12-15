@@ -1,12 +1,12 @@
-# V6.1 · 启动与配置
+# V7 · 启动与配置
 
 [返回首页](../README.md) · [玩法与存档](play.md) · [开发指南](development.md)
 
-首次使用请下载并完整解压 [V6 源码 ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v6.1.zip)。下文的项目根目录指包含 `docker-compose.yml` 的目录。**本机启动器使用 `ai.env`，Docker 使用 `.env`**。这两个文件都只保留在本机。
+首次使用请下载并完整解压 [V6 源码 ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v7.zip)。下文的项目根目录指包含 `docker-compose.yml` 的目录。**本机启动器使用 `ai.env`，Docker 使用 `.env`**。这两个文件都只保留在本机。
 
 | 方式 | 入口 | 对话与数据 |
 | --- | --- | --- |
-| 离线单文件 | `offline/Qingxi_v6.1.html` | 本地规则，聊天页不发网络请求 |
+| 离线单文件 | `offline/Qingxi_v7.html` | 本地规则，聊天页不发网络请求 |
 | 本机模型版 | `launcher/Start_AI.cmd` 或 `python -m launcher.start_ai` | 默认本地回复。手动启用后可自由聊天，浏览器保存进度 |
 | 完整版 | Docker Compose | 复用 Next.js、FastAPI 和 PostgreSQL，包含服务器记忆、画像、时间轴和资料导入 |
 
@@ -64,6 +64,6 @@ docker compose ps
 ## 找不到页面或进度？
 
 - 只看到源码或角色预览时，请[下载离线文件](../offline/)后打开。
-- 启动器无法读取页面时，检查 `offline/Qingxi_v6.1.html` 是否存在。缺失时请在根目录运行 `python tools/build_demo.py`。
+- 启动器无法读取页面时，检查 `offline/Qingxi_v7.html` 是否存在。缺失时请在根目录运行 `python tools/build_demo.py`。
 - Docker 报数据库变量缺失时，确认编辑的是根目录 `.env`，而且已经填写 `POSTGRES_USER` 和 `POSTGRES_PASSWORD`。
 - 换文件后没有进度时，请在原页面导出旧存档，再按[存档说明](play.md#存档和计时)迁移。

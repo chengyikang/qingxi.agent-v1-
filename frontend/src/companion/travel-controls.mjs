@@ -1,3 +1,4 @@
+import {lampAction} from './lantern.mjs'
 import {track} from './compare.mjs'
 import {traits,valuesOf,temperOf,makeCard,parseCard,resolveRequest,trimmed,renameLine} from './temper.mjs'
 import {getJourney,worldFields,readDesign,moveTravel,setCustom} from './voyage.mjs'
@@ -104,6 +105,7 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
        changed();save();paint()
        toast(({accept:'已调整，可在人格工坊撤销',decline:'已保留原样，并暂停磨合建议',once:'仅这次，下次照旧',undo:'已撤销上次调整'})[action]);return
    }
+   if(['lamp','light','lampReset'].includes(action))lampAction(s,action,n)
    if(action==='tile'&&v.index===2&&!v.runs[2].moves.includes(n))playNote(n)
    const message=moveTravel(s,action,n)
    showAtlas();save();paint()
