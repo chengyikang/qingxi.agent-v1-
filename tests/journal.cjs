@@ -23,7 +23,7 @@ const assert=require('node:assert/strict')
       assert.deepEqual(sizes,[w])
     }
   }
-  await p.goto(pathToFileURL(join(__dirname,'../Qingxi_v5_lite.html')).href)
+  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v5_lite.html')).href)
   await p.waitForSelector('.qx-shell')
   await shot('start')
   await widths()

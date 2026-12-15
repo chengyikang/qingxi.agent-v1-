@@ -12,7 +12,7 @@ const assert=require('node:assert/strict')
   p.on('pageerror',e=>errors.push(e.message))
   p.on('request',r=>{if(r.url().startsWith('http'))network.push(r.url())})
   p.on('dialog',d=>d.accept())
-  await p.goto(pathToFileURL(join(__dirname,'../Qingxi_v5.html')).href)
+  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v5.html')).href)
   const a=(key)=>p.locator('[data-action="'+key+'"]').first()
   const shot=async name=>{if(process.env.QX_SHOTS)await p.screenshot({path:join(process.env.QX_SHOTS,name+'.png'),fullPage:true})}
   const send=async message=>{

@@ -9,9 +9,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib import request
 from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+if __name__ == '__main__' and not __package__:
+    sys.path.insert(0, str(ROOT))
 from backend.qingxi_roles import role_prompt
 
-ROOT = Path(__file__).resolve().parent
 HOST = '127.0.0.1'
 PORT = 8765
 ORIGIN = f'http://{HOST}:{PORT}'
@@ -59,7 +62,7 @@ def load_provider(file=ROOT / 'ai.env'):
 
 
 def render_page(cfg):
-    src = (ROOT / 'Qingxi_v5.html').read_text(encoding='utf-8')
+    src = (ROOT / 'offline' / 'Qingxi_v5.html').read_text(encoding='utf-8')
     label = json.dumps(cfg.label, ensure_ascii=True).replace('<', r'\u003c')
     if src.count('/*LOCAL_PROVIDER*/null') != 1:
         raise ValueError('页面版本不匹配，请重新运行 tools/build_demo.py。')
@@ -147,8 +150,8 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     config = ROOT / 'ai.env'
     if not config.is_file():
-        config.write_bytes((ROOT / 'ai.env.example').read_bytes())
-        print('已创建 ai.env。用文本编辑器填写模型配置，保存后再次运行。')
+        config.write_bytes((ROOT / 'launcher' / 'ai.env.example').read_bytes())
+        print('已在项目根目录创建 ai.env。用文本编辑器填写模型配置，保存后再次运行。')
         return 1
     cfg = load_provider(config)
     page = render_page(cfg)
