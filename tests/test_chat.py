@@ -54,12 +54,14 @@ async def verify():
         for i in range(1, 24):
             msg = f"我有些压力，今天不开心，第{i:02d}次"
             llm_service.analysis.return_value = '[]'
-            result = await chat_service.process_message(uid, msg, db, tone=1, seed=3 if i==23 else 2, phase=2 if i==23 else 0)
+            result = await chat_service.process_message(uid, msg, db, tone=1, heart=(i==22), seed=3 if i==23 else 2, phase=2 if i==23 else 0)
             assert "error" not in result, result
             session.commit()
             assert result["emotion"]["emotion"] == "sad"
             ctx = llm_service.chat_completion.await_args.kwargs["messages"]
             assert "先听用户说" in ctx[0]["content"] and ("已经被哄好" if i==23 else "幽默") in ctx[0]["content"]
+            assert ("不使用恋爱话术" in ctx[0]["content"]) == (i != 22)
+            assert ("开启了心动模式" in ctx[0]["content"]) == (i == 22)
             assert ctx[-1] == {"role":"user","content":msg}
             assert sum(m["content"].count(msg) for m in ctx) == 1
             assert len(ctx) == min(20,(i-1)*2)+2
@@ -91,6 +93,38 @@ async def verify():
         result = await companion_engine.process_message(uid,'本次应当回滚',db)
         assert result["error"]=="chat_failed"
         assert before == [session.scalar(select(func.count()).select_from(m)) for m in [ChatHistory,EmotionLog,Memory]]
+        from datetime import datetime
+        from models.insight import Insight
+        from models.reflection import Reflection
+        from services.calendar_reviews import completed_windows, generate_completed
+        from engines.reflection.engine import reflection_engine
+        from engines.insight.engine import insight_engine
+        now = datetime(2024, 1, 1, 13)
+        assert completed_windows(datetime(2024,3,1))[1][2:] == (datetime(2024,2,1),datetime(2024,3,1))
+        new_uid = str(uuid.uuid4())
+        session.add(User(id=new_uid))
+        for date, role, owner in [(datetime(2023,12,25),'user',new_uid),
+                                  (datetime(2023,12,31,23,59),'user',new_uid),
+                                  (datetime(2023,12,30),'assistant',new_uid),
+                                  (datetime(2024,1,1),'user',other)]:
+            session.add(ChatHistory(user_id=owner,role=role,content="DO-NOT-COPY",created_at=date))
+        session.commit()
+        calls = (llm_service.analysis.await_count,llm_service.chat_completion.await_count)
+        assert await generate_completed(db,now) == 5
+        session.commit()
+        assert await generate_completed(db,now) == 0
+        assert len(await reflection_engine.get_reflections(new_uid,db=db)) == 3
+        insights = await insight_engine.get_insights(new_uid,db=db)
+        assert len(insights) == 2 and all('2 条消息' in i['content'] for i in insights)
+        assert not await reflection_engine.get_reflections(other,db=db)
+        assert "DO-NOT-COPY" not in str(insights)
+        assert calls == (llm_service.analysis.await_count,llm_service.chat_completion.await_count)
+        session.scalars(select(Insight)).first().is_active=False
+        session.commit()
+        assert await generate_completed(db,now) == 0
+        assert len(await insight_engine.get_insights(new_uid,db=db)) == 1
+        assert len(session.scalars(select(Reflection)).all()) == 3
+    print("PASS scheduled reports, UTC boundaries, isolation, restart, soft deletion, no AI calls, heart opt-in")
     print("PASS 23 turns, history cap, no duplication, extraction at 5/10/15/20, emotion trend, user isolation, lexical recall, deletion and rollback")
 
 

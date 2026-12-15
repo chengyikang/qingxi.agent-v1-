@@ -1,22 +1,24 @@
+import {startJournal,loadJournal,cardTurn} from './journal.mjs'
+import {sweetLine} from './spring.mjs'
 import {initialDay,loadDay,dailyReply} from './daily.mjs'
 import {chapters, souvenir} from './story.mjs'
 import {styles,newCast,restoreCast,characterTurn} from './personalities.mjs'
 
 export const tones = ['随便聊聊','听我说说','一起想想']
 export const stage = score => score>=600?'知己':score>=300?'朋友':score>=100?'熟悉':'初识'
-export const keyFor = user => user ? 'qingxi.v4.server.'+user : 'qingxi.v4.local'
+export const keyFor = user => user ? 'qingxi.v5.server.'+user : 'qingxi.v5.local'
 const clean = (s,n)=> typeof s==='string' ? s.slice(0,n) : ''
 const validIndex = i=> Number.isInteger(i) && i>=0 && i<3
 export function fresh(){
-  return {...initialDay(),v:4, cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
+  return {...initialDay(),...startJournal(),v:5, cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
 }
 export function restore(value,remote=false){
   const x=JSON.parse(value)
-  if(!x || ![2,3,4].includes(x.v) || !Array.isArray(x.route) || x.route.length>chapters.length || !x.route.every(validIndex)
+  if(!x || ![2,3,4,5].includes(x.v) || !Array.isArray(x.route) || x.route.length>chapters.length || !x.route.every(validIndex)
     || !Array.isArray(x.notes) || !x.notes.every(n=>typeof n==='string')
     || !Array.isArray(x.messages) || !x.messages.every(m=>m && ['user','assistant'].includes(m.role) && typeof m.content==='string' && Number.isFinite(m.time))
-    || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v===4?styles.length:3)) throw Error('存档格式有误')
-  return {...loadDay(x),v:4,cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
+    || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v>=4?styles.length:3)) throw Error('存档格式有误')
+  return {...loadDay(x),...loadJournal(x),v:5,cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
     seed:x.seed,tone:x.tone,route:x.route,notes:x.notes.slice(0,60).map(n=>clean(n,240)),
     messages:remote?[]:x.messages.slice(-200).map(m=>({role:m.role,content:clean(m.content,5000),time:m.time,...(m.role==='assistant'&&Number.isInteger(m.seed)&&styles[m.seed]?{seed:m.seed,phase:validIndex(m.phase)?m.phase:0}:{})})),
     trust:Number.isInteger(x.trust)?Math.min(1000,Math.max(10,x.trust)):10,
@@ -41,7 +43,9 @@ export function expression(text){
 // 离线聊天仅匹配本地意图和明确收藏的内容，不推断用户身份。
 export function reply(state,raw){
   const t=raw.trim().toLowerCase(), who=state.name ? state.name+'，' : ''
-  const follow=characterTurn(state,raw)||dailyReply(state,raw.trim())
+  const command=raw.trim()
+  const follow=sweetLine(state,command)||(/^((请|帮我)?(记下|存卡))/.test(command)?cardTurn(state,command):
+    dailyReply(state,command)||(!/^(?:请|帮我)?记住|《|我叫什么/.test(command)&&cardTurn(state,command))||characterTurn(state,raw))
   if(follow)return follow
   const pick=a=>a[(state.seed+state.rounds)%a.length]
   const mood=expression(t), last=souvenir(state.route)

@@ -1,0 +1,124 @@
+#qingxi nav button{padding:10px 15px}
+#qingxi .v5-invite{font-size:13px;color:#994559;background:#fff0f0;gap:5px;padding:5px 11px;border-radius:18px}
+#qingxi .v5-invite:hover,#qingxi .v5-invite[aria-pressed=true]{background:#f9dce1;color:#92364e}
+#qingxi .v5-head h2{margin-right:auto}
+#qingxi .v5-head .qx-primary{padding:8px 15px}
+#qingxi .v5-cover{border-radius:16px;overflow:hidden;position:relative;margin:18px 0;height:clamp(104px,14vh,155px)}
+#qingxi .v5-cover canvas{width:100%;height:100%;object-fit:cover}
+#qingxi .v5-cover>span{position:absolute;left:14px;bottom:12px;padding:5px 11px;background:#123835d9;color:white;border-radius:24px;font-size:13px;display:flex;align-items:center;gap:7px}
+#qingxi .v5-pick{display:flex;border-radius:14px;padding:4px;background:#eef3ee;gap:4px}
+#qingxi .v5-pick button{flex:1;border-radius:10px;padding:7px 16px;font-size:14px;color:#4c6b60}
+#qingxi .v5-pick button[aria-pressed=true]{background:white;color:#0e624e;font-weight:650;box-shadow:0 2px 6px #25483716}
+#qingxi .v5-pick button:hover{color:var(--green);background:#ffffffad}
+#qingxi .v5-search,#qingxi .v5-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:16px 0;align-items:center}
+#qingxi .v5-fields{margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+#qingxi .v5-fields label{min-width:0}
+#qingxi :is(.v5-form,.v5-choices,.v5-search,.v5-text) :is(textarea,select,input:not([type=checkbox])){min-width:0;width:100%;border-radius:11px;background:#fafbf8;padding:9px 12px;border:1px solid var(--line);font-size:14px;display:block;resize:vertical}
+#qingxi .v5-fields :is(input,select){margin-top:5px}
+#qingxi .v5-choices{overflow:auto;max-height:38dvh}
+#qingxi .v5-choices>div{display:grid;grid-template-columns:1fr 86px;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
+#qingxi .v5-check{display:flex;gap:9px;align-items:center}
+#qingxi :is(.v5-check,.v5-choices) input{appearance:auto;width:16px;height:16px;accent-color:var(--green);flex-shrink:0;vertical-align:middle}
+#qingxi .qx-options [role=alert]{color:#a63549}
+#qingxi .qx-options [role=alert]:empty{display:none}
+#qingxi .v5-track{border-left:1px dashed #b5d2c0;padding-left:21px;margin:16px 0 0 6px}
+#qingxi .v5-track h3{position:relative;color:var(--green);font-weight:600;font-size:14px;margin:18px 0 4px}
+#qingxi .v5-track h3:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#459478;box-shadow:0 0 0 4px #e6f4e9;left:-26.5px;top:6px}
+#qingxi .v5-entry{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #eef0eb;text-align:left;justify-content:start;font-size:14px}
+#qingxi .v5-entry span:nth-child(2),#qingxi .v5-card span:nth-child(2){flex:1;overflow-wrap:anywhere;white-space:pre-wrap}
+#qingxi .v5-entry>svg,#qingxi .v5-card svg{color:var(--muted)}
+#qingxi button.v5-entry:hover{color:var(--green);background:var(--light)}
+#qingxi .v5-type{border-radius:8px;display:flex;gap:5px;font-size:12px;background:#e7f4ea;color:#22674b;align-items:center;padding:4px 8px;flex-shrink:0}
+#qingxi .v5-k1{background:#ffefe6;color:#9c512e}
+#qingxi .v5-k2{background:#e9effb;color:#4b6496}
+#qingxi .v5-k3{background:#f2ebfa;color:#775193}
+#qingxi .v5-empty{display:grid;justify-items:center;gap:9px;background:#f8faf6;padding:28px 15px;border-radius:14px;text-align:center;color:var(--muted);font-size:14px}
+#qingxi .v5-empty b,#qingxi .v5-empty button{color:var(--green)}
+#qingxi .v5-empty b{font-size:16px}
+#qingxi .v5-more{margin:18px auto}
+#qingxi .v5-notice,#qingxi .v5-shelf{padding:13px 15px;background:#fff4e0;color:#855127;border-radius:12px;font-size:14px;margin:16px 0}
+#qingxi .v5-notice{width:100%;justify-content:start}
+#qingxi .v5-notice svg:last-child{margin-left:auto}
+#qingxi .v5-hint{font-size:13px;color:#506b63;margin:15px 0 0}
+#qingxi .v5-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#qingxi .v5-card{background:#f7faf5;border:1px solid #dfebdd;border-radius:14px;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:16px;gap:11px;font-size:15px}
+#qingxi .v5-card b{color:var(--green);font-size:13px}
+#qingxi .v5-card small,#qingxi .v5-review small{font-size:12px;color:#567167}
+#qingxi .v5-card small{display:flex;align-items:center;gap:5px}
+#qingxi .v5-card:hover{border-color:#76a58a}
+#qingxi .v5-review{margin-top:17px}
+#qingxi .v5-review .v5-pick button{line-height:19px}
+#qingxi .v5-link{font-size:13px;color:var(--green)}
+#qingxi .v5-range{margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+#qingxi .v5-range button:disabled{opacity:.3}
+#qingxi .v5-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#edf6ef;color:#516e61;text-align:center;font-size:12px;padding:14px 0;border-radius:13px}
+#qingxi .v5-stats b{font-size:23px;display:block;color:#166350;font-weight:600}
+#qingxi .v5-stats div+div{border-left:1px solid #d1e5d7}
+#qingxi .v5-chart{height:124px;background:repeating-linear-gradient(0deg,transparent 0 29px,#e6ebe6 29px 30px);display:flex;align-items:end;justify-content:space-around;margin-top:10px}
+#qingxi .v5-chart span{font-size:12px;color:#496a62;flex:1;text-align:center}
+#qingxi .v5-chart i{background:#489c7d;display:block;border-radius:5px 5px 2px 2px;margin:4px auto;width:55%;max-width:38px}
+#qingxi .v5-review>.v5-chart+small{display:block;text-align:center;margin-top:7px}
+#qingxi .v5-letter{display:flex;gap:14px;align-items:start;background:#fffaee;border-radius:16px;padding:19px;margin:18px 0;overflow-wrap:anywhere}
+#qingxi .v5-letter .v4-art{width:55px;border-radius:50%}
+#qingxi .v5-letter p,#qingxi .v5-shelf p{margin:5px 0 0;font-size:14px;line-height:1.85}
+#qingxi .v5-basis{max-height:290px;overflow:auto;margin:10px 0}
+#qingxi .v5-basis div{display:flex;gap:15px;align-items:baseline;overflow-wrap:anywhere;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}
+#qingxi .v5-basis small{flex-shrink:0}
+#qingxi .v5-spring,#qingxi .v5-shelf{display:grid;gap:12px;background:#fff7f6;color:#803e4d;overflow-wrap:anywhere}
+#qingxi .v5-spring{background:white;text-align:center;font-size:14px}
+#qingxi .v5-spring p{color:var(--ink);line-height:1.85}
+#qingxi .v5-spring p.qx-muted{font-size:13px;color:var(--muted)}
+#qingxi .v5-spring>strong{justify-content:center}
+#qingxi .v5-spring .qx-primary{background:#a5465b}
+#qingxi .v5-spring button{min-height:35px}
+#qingxi .v5-picture{border-radius:15px;overflow:hidden;margin:auto;width:min(100%,31dvh)}
+#qingxi .v5-shelf summary{cursor:pointer}
+#qingxi .v5-shelf button{justify-content:start;font-size:14px}
+@media(max-width:1060px){
+  #qingxi nav button{padding:9px 11px}
+  #qingxi .qx-logo span{display:none}
+  #qingxi .qx-dialog-head{gap:5px}
+  #qingxi .qx-dialog-head strong,#qingxi .v5-range{font-size:14px}
+}
+@media(max-width:900px){
+  #qingxi nav button{padding:8px 9px;gap:5px;font-size:14px}
+  #qingxi .v5-invite{padding:5px 7px}
+  #qingxi .qx-dialog-head strong svg{display:none}
+}
+@media(max-width:760px){
+  #qingxi nav button{flex-direction:column;font-size:12px;gap:2px;padding:6px 2px;border-radius:13px}
+  #qingxi nav button svg{display:block;width:17px;height:17px}
+  #qingxi .qx-logo span{display:inline}
+  #qingxi .v5-cover{height:98px;margin:12px 0}
+}
+@media(max-width:510px){
+  #qingxi .v5-cards{grid-template-columns:minmax(0,1fr)}
+  #qingxi .v5-letter{padding:13px;gap:9px}
+  #qingxi .v5-letter .v4-art{width:36px}
+  #qingxi .v5-pick button{padding:7px 9px;font-size:13px}
+  #qingxi .qx-dialog-head strong{font-size:13px}
+  #qingxi .v5-head h2{font-size:19px}
+  #qingxi .v5-head button{font-size:12px;padding:7px 10px}
+  #qingxi .v5-invite{font-size:12px}
+  #qingxi .qx-dialog-head button svg{display:none}
+  #qingxi .v5-entry{gap:7px}
+}
+@media(max-width:380px){
+  #qingxi .v5-range{font-size:12px;gap:0}
+  #qingxi .qx-dialog-head .qx-tone svg{display:none}
+  #qingxi .qx-dialog-head .v3-newplan{font-size:12px;padding:4px}
+  #qingxi .v5-head button{padding:6px}
+  #qingxi dialog:has(.v5-form,.v5-text,.v5-confirm,.v5-spring){padding:17px}
+}
+
+#qingxi .v5-storyphoto{position:relative}
+#qingxi .v5-gamebtn{position:absolute;top:10px;right:10px;background:#fffef3f5;padding:7px 12px;color:var(--green);border-radius:19px;font-size:13px;box-shadow:0 2px 7px #13252a25}
+#qingxi .v5-gamebtn:hover{background:var(--mint)}
+#qingxi .v5-game{display:grid;gap:12px}
+#qingxi .v5-game p{margin:0;text-align:center;color:#435d54;font-size:14px}
+#qingxi .v5-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#qingxi .v5-deck button{aspect-ratio:1;position:relative;color:#ffedd6;overflow:hidden;background:repeating-linear-gradient(45deg,#438677 0 5px,#397f70 5px 10px);border-radius:11px;box-shadow:inset 0 0 0 3px #357567,inset 0 0 0 4px #cce0cb}
+#qingxi .v5-deck button:enabled:hover{background:#2c6f62}
+#qingxi .v5-deck .paired svg{position:absolute;bottom:3px;right:3px;background:#1d6a52;border-radius:9px;color:#fff}
+#qingxi .v5-deck button:disabled{box-shadow:0 0 0 2px #65a289}
+#qingxi .v5-deck button.paired{box-shadow:none}

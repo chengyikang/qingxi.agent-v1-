@@ -80,7 +80,8 @@ class Settings(BaseSettings):
     
     # 应用配置
     APP_NAME: str = "Qingxi · 青矖"
-    APP_VERSION: str = "4.0.0"
+    APP_VERSION: str = "5.0.0"
+    CALENDAR_REVIEWS: bool = True
     DEBUG: bool = False
     
     # 分页配置

@@ -104,7 +104,7 @@ export function newCast(){
   return styles.map(()=>({phase:0,times:0,at:0}))
 }
 export function restoreCast(x){
-  if(x.v!==4)return newCast()
+  if(x.v<4)return newCast()
   if(!Array.isArray(x.cast)||x.cast.length!==styles.length)throw Error('性格记录有误')
   return x.cast.map(entry=>{
     const {phase,times,at}=entry

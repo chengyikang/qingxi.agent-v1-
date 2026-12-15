@@ -31,6 +31,7 @@ services:
       # 支持: openai / deepseek / moonshot / zhipu / qwen / siliconflow / custom
       - LLM_PROVIDER=${LLM_PROVIDER:-openai}
       # 通用 API Key（推荐使用，兼容所有提供商）
+      - CALENDAR_REVIEWS=${CALENDAR_REVIEWS:-true}
       - LLM_API_KEY=${LLM_API_KEY:-${OPENAI_API_KEY:-}}
       # 可选：覆盖提供商默认 Base URL（仅 custom 或特殊场景需要）
       - LLM_BASE_URL=${LLM_BASE_URL:-}

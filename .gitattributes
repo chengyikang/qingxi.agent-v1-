@@ -1,6 +1,6 @@
 * text=auto
 *.html text eol=lf
-/Qingxi_v4*.html -diff
+/Qingxi_v5*.html -diff
 *.png binary
 *.webp binary
 *.cmd text eol=crlf

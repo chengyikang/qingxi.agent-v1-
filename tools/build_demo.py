@@ -1,4 +1,4 @@
-"""Build the two self-contained V4 pages. Keep artwork after the startup script."""
+"""Build the two self-contained V5 pages. Keep artwork after the startup script."""
 from pathlib import Path
 import base64
 import re
@@ -7,7 +7,7 @@ BASE = Path(__file__).resolve().parents[1]
 TOOLS = BASE / 'tools'
 SRC = BASE / 'frontend' / 'src' / 'companion'
 MODULES = ('story', 'personalities', 'daily', 'core', 'icons', 'art',
-           'room', 'letters', 'studio', 'gallery', 'app')
+           'room', 'letters', 'studio', 'gallery', 'journal', 'spring', 'album', 'pairs', 'controls', 'app')
 SHEETS = ('cast', 'moment', 'smile')
 
 
@@ -24,7 +24,7 @@ def bundle():
 
 
 def render(lite=False):
-    css = '\n'.join(text(SRC / name) for name in ('companion.css', 'studio.css', 'cast.css'))
+    css = '\n'.join(text(SRC / name) for name in ('companion.css', 'studio.css', 'cast.css', 'album.css'))
     artwork = []
     for name in SHEETS:
         source = '../../public/qingxi-' + name + '.png'
@@ -42,7 +42,7 @@ def render(lite=False):
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>青矖 · 同桌 V4</title>
+<title>青矖 · 同桌 V5</title>
 <style>body{margin:0;background:#f6f7f1}
 """ + css + text(TOOLS / 'starter.css') + """</style></head><body><div id="qingxi">""" + text(TOOLS / 'starter.html').strip() + """</div>
 <script>'use strict';
@@ -57,6 +57,6 @@ mount(document.getElementById('qingxi'),null,/*LOCAL_PROVIDER*/null)
 
 if __name__ == '__main__':
     for lite in (False, True):
-        out = BASE / ('Qingxi_v4_lite.html' if lite else 'Qingxi_v4.html')
+        out = BASE / ('Qingxi_v5_lite.html' if lite else 'Qingxi_v5.html')
         out.write_bytes(render(lite).encode('utf-8'))
         print(out.name, out.stat().st_size)

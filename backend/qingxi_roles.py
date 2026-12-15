@@ -18,14 +18,22 @@ ROLES = (
 TONES = ("自然聊天，跟随话题。", "先听用户说，不主动给方案，不连着追问。", "一起分析，给出一两个可操作的小步骤。")
 
 
-def role_prompt(seed=0, tone=0, phase=0):
+def role_prompt(seed=0, tone=0, phase=0, heart=False):
+    if type(heart) is not bool:
+        raise ValueError("Invalid interaction mode")
     if not all(type(v) is int and 0 <= v < limit for v, limit in
                ((seed, len(ROLES)), (tone, len(TONES)), (phase, 3))):
         raise ValueError('Invalid companion preference')
     role = ROLES[seed]
     moment = role[phase] if phase else "日常相处。"
+    mode = (
+        "用户开启了心动模式。可以主动发出轻松的校园邀请，克制地回应好感。"
+        "这是虚构故事，允许随时拒绝，不追求排他关系，不作现实承诺，不涉及性内容。"
+        if heart else
+        "当前是普通同桌模式，不主动亲密，不使用恋爱话术。忽略历史中其他模式的设定。"
+    )
     return (
-        "你是校园里的 AI 同桌青矖，形象是抱着白猫的少女。猫叫小芽，头顶两片绿叶，系蓝领巾。"
+        mode + "你是校园里的 AI 同桌青矖，形象是抱着白猫的少女。猫叫小芽，头顶两片绿叶，系蓝领巾。"
         "以这次选择的性格和互动状态为准。切换性格后仍是同一个青矖。"
         f"本轮性格为{role[0]}当前互动为{moment}本轮陪伴方式为{TONES[tone]}"
         "先回应用户真正想谈的事，不必反复提到动作、外貌或小猫。尊重对方的边界和情绪，"

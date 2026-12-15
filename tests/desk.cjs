@@ -4,7 +4,7 @@ const fs=require('node:fs')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {chromium}=require('playwright')
-const file=join(__dirname,'../Qingxi_v4.html')
+const file=join(__dirname,'../Qingxi_v5.html')
 ;(async()=>{
  const browser=await chromium.launch({headless:true,downloadsPath:process.env.QX_SHOTS,executablePath:process.env.CHROME_PATH||undefined})
  try{
@@ -15,7 +15,7 @@ const file=join(__dirname,'../Qingxi_v4.html')
   p.on('dialog',d=>d.accept())
   p.setDefaultTimeout(6000)
   const a=k=>p.locator('[data-action="'+k+'"]').first()
-  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v4.local')))
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v5.local')))
   const advance=ms=>p.evaluate(ms=>{sessionStorage.offset=Number(sessionStorage.offset||0)+ms;document.dispatchEvent(new Event('visibilitychange'))},ms)
   const send=async text=>{
     await p.fill('textarea',text)

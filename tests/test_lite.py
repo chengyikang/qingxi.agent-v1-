@@ -30,7 +30,16 @@ with TemporaryDirectory() as tmp:
 page = ai.render_page(cfg)
 assert b"connect-src 'self'" in page and b'/*LOCAL_PROVIDER*/' not in page
 assert b'abc</script>' not in page and cfg.key.encode() not in page and cfg.key not in repr(cfg)
-assert b"connect-src 'none'" in (ai.ROOT / 'Qingxi_v4.html').read_bytes()
+assert b"connect-src 'none'" in (ai.ROOT / 'Qingxi_v5.html').read_bytes()
+assert "不使用恋爱话术" in ai.messages(BODY)[0]['content']
+assert "开启了心动模式" in ai.messages(dict(BODY, heart=True))[0]['content']
+for value in (1, "false", None):
+    try:
+        ai.messages(dict(BODY, heart=value))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid heart setting accepted")
 assert ai.messages(BODY)[1:-1] == BODY['history']
 for seed, name in enumerate(('慢热系','好奇系','俏皮系','傲娇系','三无系','元气系')):
     prompts = {ai.messages(dict(BODY, seed=seed, phase=p))[0]['content'] for p in range(3)}

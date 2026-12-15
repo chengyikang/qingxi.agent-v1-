@@ -4,6 +4,6 @@ interface Remote {
   since?:string
   history():Promise<ChatMessage[]>
   trust():Promise<TrustProfile>
-  send(text:string, preferences:{tone:number;seed:number;phase?:number}):Promise<SendMessageResponse>
+  send(text:string, preferences:{tone:number;seed:number;phase?:number;heart?:boolean}):Promise<SendMessageResponse>
 }
 export function mount(root:HTMLElement,remote?:Remote):()=>void

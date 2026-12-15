@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>青矖 · 同桌 V4</title>
+<title>青矖 · 同桌 V5</title>
 <style>body{margin:0;background:#f6f7f1}
 #qingxi {
   --ink:#233e3d;--green:#176958;--mint:#e0f1e9;--line:#dfe6df;--light:#f6f8f4;--muted:#657b76;
@@ -555,6 +555,131 @@
 }
 @media(prefers-reduced-motion:reduce){#qingxi .v4-effect{animation:none}}
 
+#qingxi nav button{padding:10px 15px}
+#qingxi .v5-invite{font-size:13px;color:#994559;background:#fff0f0;gap:5px;padding:5px 11px;border-radius:18px}
+#qingxi .v5-invite:hover,#qingxi .v5-invite[aria-pressed=true]{background:#f9dce1;color:#92364e}
+#qingxi .v5-head h2{margin-right:auto}
+#qingxi .v5-head .qx-primary{padding:8px 15px}
+#qingxi .v5-cover{border-radius:16px;overflow:hidden;position:relative;margin:18px 0;height:clamp(104px,14vh,155px)}
+#qingxi .v5-cover canvas{width:100%;height:100%;object-fit:cover}
+#qingxi .v5-cover>span{position:absolute;left:14px;bottom:12px;padding:5px 11px;background:#123835d9;color:white;border-radius:24px;font-size:13px;display:flex;align-items:center;gap:7px}
+#qingxi .v5-pick{display:flex;border-radius:14px;padding:4px;background:#eef3ee;gap:4px}
+#qingxi .v5-pick button{flex:1;border-radius:10px;padding:7px 16px;font-size:14px;color:#4c6b60}
+#qingxi .v5-pick button[aria-pressed=true]{background:white;color:#0e624e;font-weight:650;box-shadow:0 2px 6px #25483716}
+#qingxi .v5-pick button:hover{color:var(--green);background:#ffffffad}
+#qingxi .v5-search,#qingxi .v5-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:16px 0;align-items:center}
+#qingxi .v5-fields{margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+#qingxi .v5-fields label{min-width:0}
+#qingxi :is(.v5-form,.v5-choices,.v5-search,.v5-text) :is(textarea,select,input:not([type=checkbox])){min-width:0;width:100%;border-radius:11px;background:#fafbf8;padding:9px 12px;border:1px solid var(--line);font-size:14px;display:block;resize:vertical}
+#qingxi .v5-fields :is(input,select){margin-top:5px}
+#qingxi .v5-choices{overflow:auto;max-height:38dvh}
+#qingxi .v5-choices>div{display:grid;grid-template-columns:1fr 86px;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:center;overflow-wrap:anywhere}
+#qingxi .v5-check{display:flex;gap:9px;align-items:center}
+#qingxi :is(.v5-check,.v5-choices) input{appearance:auto;width:16px;height:16px;accent-color:var(--green);flex-shrink:0;vertical-align:middle}
+#qingxi .qx-options [role=alert]{color:#a63549}
+#qingxi .qx-options [role=alert]:empty{display:none}
+#qingxi .v5-track{border-left:1px dashed #b5d2c0;padding-left:21px;margin:16px 0 0 6px}
+#qingxi .v5-track h3{position:relative;color:var(--green);font-weight:600;font-size:14px;margin:18px 0 4px}
+#qingxi .v5-track h3:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#459478;box-shadow:0 0 0 4px #e6f4e9;left:-26.5px;top:6px}
+#qingxi .v5-entry{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #eef0eb;text-align:left;justify-content:start;font-size:14px}
+#qingxi .v5-entry span:nth-child(2),#qingxi .v5-card span:nth-child(2){flex:1;overflow-wrap:anywhere;white-space:pre-wrap}
+#qingxi .v5-entry>svg,#qingxi .v5-card svg{color:var(--muted)}
+#qingxi button.v5-entry:hover{color:var(--green);background:var(--light)}
+#qingxi .v5-type{border-radius:8px;display:flex;gap:5px;font-size:12px;background:#e7f4ea;color:#22674b;align-items:center;padding:4px 8px;flex-shrink:0}
+#qingxi .v5-k1{background:#ffefe6;color:#9c512e}
+#qingxi .v5-k2{background:#e9effb;color:#4b6496}
+#qingxi .v5-k3{background:#f2ebfa;color:#775193}
+#qingxi .v5-empty{display:grid;justify-items:center;gap:9px;background:#f8faf6;padding:28px 15px;border-radius:14px;text-align:center;color:var(--muted);font-size:14px}
+#qingxi .v5-empty b,#qingxi .v5-empty button{color:var(--green)}
+#qingxi .v5-empty b{font-size:16px}
+#qingxi .v5-more{margin:18px auto}
+#qingxi .v5-notice,#qingxi .v5-shelf{padding:13px 15px;background:#fff4e0;color:#855127;border-radius:12px;font-size:14px;margin:16px 0}
+#qingxi .v5-notice{width:100%;justify-content:start}
+#qingxi .v5-notice svg:last-child{margin-left:auto}
+#qingxi .v5-hint{font-size:13px;color:#506b63;margin:15px 0 0}
+#qingxi .v5-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#qingxi .v5-card{background:#f7faf5;border:1px solid #dfebdd;border-radius:14px;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:16px;gap:11px;font-size:15px}
+#qingxi .v5-card b{color:var(--green);font-size:13px}
+#qingxi .v5-card small,#qingxi .v5-review small{font-size:12px;color:#567167}
+#qingxi .v5-card small{display:flex;align-items:center;gap:5px}
+#qingxi .v5-card:hover{border-color:#76a58a}
+#qingxi .v5-review{margin-top:17px}
+#qingxi .v5-review .v5-pick button{line-height:19px}
+#qingxi .v5-link{font-size:13px;color:var(--green)}
+#qingxi .v5-range{margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+#qingxi .v5-range button:disabled{opacity:.3}
+#qingxi .v5-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#edf6ef;color:#516e61;text-align:center;font-size:12px;padding:14px 0;border-radius:13px}
+#qingxi .v5-stats b{font-size:23px;display:block;color:#166350;font-weight:600}
+#qingxi .v5-stats div+div{border-left:1px solid #d1e5d7}
+#qingxi .v5-chart{height:124px;background:repeating-linear-gradient(0deg,transparent 0 29px,#e6ebe6 29px 30px);display:flex;align-items:end;justify-content:space-around;margin-top:10px}
+#qingxi .v5-chart span{font-size:12px;color:#496a62;flex:1;text-align:center}
+#qingxi .v5-chart i{background:#489c7d;display:block;border-radius:5px 5px 2px 2px;margin:4px auto;width:55%;max-width:38px}
+#qingxi .v5-review>.v5-chart+small{display:block;text-align:center;margin-top:7px}
+#qingxi .v5-letter{display:flex;gap:14px;align-items:start;background:#fffaee;border-radius:16px;padding:19px;margin:18px 0;overflow-wrap:anywhere}
+#qingxi .v5-letter .v4-art{width:55px;border-radius:50%}
+#qingxi .v5-letter p,#qingxi .v5-shelf p{margin:5px 0 0;font-size:14px;line-height:1.85}
+#qingxi .v5-basis{max-height:290px;overflow:auto;margin:10px 0}
+#qingxi .v5-basis div{display:flex;gap:15px;align-items:baseline;overflow-wrap:anywhere;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}
+#qingxi .v5-basis small{flex-shrink:0}
+#qingxi .v5-spring,#qingxi .v5-shelf{display:grid;gap:12px;background:#fff7f6;color:#803e4d;overflow-wrap:anywhere}
+#qingxi .v5-spring{background:white;text-align:center;font-size:14px}
+#qingxi .v5-spring p{color:var(--ink);line-height:1.85}
+#qingxi .v5-spring p.qx-muted{font-size:13px;color:var(--muted)}
+#qingxi .v5-spring>strong{justify-content:center}
+#qingxi .v5-spring .qx-primary{background:#a5465b}
+#qingxi .v5-spring button{min-height:35px}
+#qingxi .v5-picture{border-radius:15px;overflow:hidden;margin:auto;width:min(100%,31dvh)}
+#qingxi .v5-shelf summary{cursor:pointer}
+#qingxi .v5-shelf button{justify-content:start;font-size:14px}
+@media(max-width:1060px){
+  #qingxi nav button{padding:9px 11px}
+  #qingxi .qx-logo span{display:none}
+  #qingxi .qx-dialog-head{gap:5px}
+  #qingxi .qx-dialog-head strong,#qingxi .v5-range{font-size:14px}
+}
+@media(max-width:900px){
+  #qingxi nav button{padding:8px 9px;gap:5px;font-size:14px}
+  #qingxi .v5-invite{padding:5px 7px}
+  #qingxi .qx-dialog-head strong svg{display:none}
+}
+@media(max-width:760px){
+  #qingxi nav button{flex-direction:column;font-size:12px;gap:2px;padding:6px 2px;border-radius:13px}
+  #qingxi nav button svg{display:block;width:17px;height:17px}
+  #qingxi .qx-logo span{display:inline}
+  #qingxi .v5-cover{height:98px;margin:12px 0}
+}
+@media(max-width:510px){
+  #qingxi .v5-cards{grid-template-columns:minmax(0,1fr)}
+  #qingxi .v5-letter{padding:13px;gap:9px}
+  #qingxi .v5-letter .v4-art{width:36px}
+  #qingxi .v5-pick button{padding:7px 9px;font-size:13px}
+  #qingxi .qx-dialog-head strong{font-size:13px}
+  #qingxi .v5-head h2{font-size:19px}
+  #qingxi .v5-head button{font-size:12px;padding:7px 10px}
+  #qingxi .v5-invite{font-size:12px}
+  #qingxi .qx-dialog-head button svg{display:none}
+  #qingxi .v5-entry{gap:7px}
+}
+@media(max-width:380px){
+  #qingxi .v5-range{font-size:12px;gap:0}
+  #qingxi .qx-dialog-head .qx-tone svg{display:none}
+  #qingxi .qx-dialog-head .v3-newplan{font-size:12px;padding:4px}
+  #qingxi .v5-head button{padding:6px}
+  #qingxi dialog:has(.v5-form,.v5-text,.v5-confirm,.v5-spring){padding:17px}
+}
+
+#qingxi .v5-storyphoto{position:relative}
+#qingxi .v5-gamebtn{position:absolute;top:10px;right:10px;background:#fffef3f5;padding:7px 12px;color:var(--green);border-radius:19px;font-size:13px;box-shadow:0 2px 7px #13252a25}
+#qingxi .v5-gamebtn:hover{background:var(--mint)}
+#qingxi .v5-game{display:grid;gap:12px}
+#qingxi .v5-game p{margin:0;text-align:center;color:#435d54;font-size:14px}
+#qingxi .v5-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#qingxi .v5-deck button{aspect-ratio:1;position:relative;color:#ffedd6;overflow:hidden;background:repeating-linear-gradient(45deg,#438677 0 5px,#397f70 5px 10px);border-radius:11px;box-shadow:inset 0 0 0 3px #357567,inset 0 0 0 4px #cce0cb}
+#qingxi .v5-deck button:enabled:hover{background:#2c6f62}
+#qingxi .v5-deck .paired svg{position:absolute;bottom:3px;right:3px;background:#1d6a52;border-radius:9px;color:#fff}
+#qingxi .v5-deck button:disabled{box-shadow:0 0 0 2px #65a289}
+#qingxi .v5-deck button.paired{box-shadow:none}
+
 #qingxi .qx-starter{max-width:736px;margin:24px auto;padding:clamp(14px,4vw,28px);background:#fff;border-radius:20px;border:1px solid #e0ebe1;line-height:1.6;color:#1b443c}
 #qingxi .qx-starter h1{margin:0;font-size:22px}
 #qingxi .qx-starter p{color:#52675e;font-size:14px;margin:8px 0 16px}
@@ -764,7 +889,7 @@ function newCast(){
   return styles.map(()=>({phase:0,times:0,at:0}))
 }
 function restoreCast(x){
-  if(x.v!==4)return newCast()
+  if(x.v<4)return newCast()
   if(!Array.isArray(x.cast)||x.cast.length!==styles.length)throw Error('性格记录有误')
   return x.cast.map(entry=>{
     const {phase,times,at}=entry
@@ -961,21 +1086,23 @@ function dailyReply(s,text){
 
 
 
+
+
 const tones = ['随便聊聊','听我说说','一起想想']
 const stage = score => score>=600?'知己':score>=300?'朋友':score>=100?'熟悉':'初识'
-const keyFor = user => user ? 'qingxi.v4.server.'+user : 'qingxi.v4.local'
+const keyFor = user => user ? 'qingxi.v5.server.'+user : 'qingxi.v5.local'
 const clean = (s,n)=> typeof s==='string' ? s.slice(0,n) : ''
 const validIndex = i=> Number.isInteger(i) && i>=0 && i<3
 function fresh(){
-  return {...initialDay(),v:4, cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
+  return {...initialDay(),...startJournal(),v:5, cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
 }
 function restore(value,remote=false){
   const x=JSON.parse(value)
-  if(!x || ![2,3,4].includes(x.v) || !Array.isArray(x.route) || x.route.length>chapters.length || !x.route.every(validIndex)
+  if(!x || ![2,3,4,5].includes(x.v) || !Array.isArray(x.route) || x.route.length>chapters.length || !x.route.every(validIndex)
     || !Array.isArray(x.notes) || !x.notes.every(n=>typeof n==='string')
     || !Array.isArray(x.messages) || !x.messages.every(m=>m && ['user','assistant'].includes(m.role) && typeof m.content==='string' && Number.isFinite(m.time))
-    || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v===4?styles.length:3)) throw Error('存档格式有误')
-  return {...loadDay(x),v:4,cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
+    || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v>=4?styles.length:3)) throw Error('存档格式有误')
+  return {...loadDay(x),...loadJournal(x),v:5,cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
     seed:x.seed,tone:x.tone,route:x.route,notes:x.notes.slice(0,60).map(n=>clean(n,240)),
     messages:remote?[]:x.messages.slice(-200).map(m=>({role:m.role,content:clean(m.content,5000),time:m.time,...(m.role==='assistant'&&Number.isInteger(m.seed)&&styles[m.seed]?{seed:m.seed,phase:validIndex(m.phase)?m.phase:0}:{})})),
     trust:Number.isInteger(x.trust)?Math.min(1000,Math.max(10,x.trust)):10,
@@ -1000,7 +1127,9 @@ function expression(text){
 // 离线聊天仅匹配本地意图和明确收藏的内容，不推断用户身份。
 function reply(state,raw){
   const t=raw.trim().toLowerCase(), who=state.name ? state.name+'，' : ''
-  const follow=characterTurn(state,raw)||dailyReply(state,raw.trim())
+  const command=raw.trim()
+  const follow=sweetLine(state,command)||(/^((请|帮我)?(记下|存卡))/.test(command)?cardTurn(state,command):
+    dailyReply(state,command)||(!/^(?:请|帮我)?记住|《|我叫什么/.test(command)&&cardTurn(state,command))||characterTurn(state,raw))
   if(follow)return follow
   const pick=a=>a[(state.seed+state.rounds)%a.length]
   const mood=expression(t), last=souvenir(state.route)
@@ -1785,6 +1914,521 @@ function recollect(i){
 
 
 
+const layers=['身份','偏好','关系','事件','情绪','成长']
+const periods=['周','月','年']
+const sourceNames=['手写','聊天','便签','文本']
+const cardDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>='1900-01-01'&&d<=localDate()&&localDate(d+'T12:00:00')===d
+const cardIndex=i=>Number.isInteger(i)&&!!layers[i]
+function startJournal(){
+  return {cards:[],heart:false,keepsakes:Array(6).fill(null)}
+}
+function loadJournal(x){
+  if(x.v<5)return startJournal()
+  function ensure(ok){if(!ok)throw Error('时光册存档有误')}
+  ensure(typeof x.heart==='boolean'&&Array.isArray(x.keepsakes)&&x.keepsakes.length===6)
+  const keepsakes=x.keepsakes.map(item=>{
+    if(item===null)return null
+    ensure(cardDate(item.date)&&[0,1].includes(item.pick))
+    return {date:item.date,pick:item.pick}
+  })
+  ensure(Array.isArray(x.cards)&&x.cards.length<=300)
+  const seen=new Set()
+  const cards=x.cards.map(({text,date,layer,source,private:personal})=>{
+    ensure(typeof text==='string'&&text.trim()===text&&text.length>0&&text.length<=240&&!seen.has(text))
+    ensure(cardDate(date)&&cardIndex(layer)&&sourceNames.includes(source)&&typeof personal==='boolean')
+    seen.add(text)
+    return {text,date,layer,source,private:personal}
+  })
+  return {cards,heart:x.heart,keepsakes}
+}
+function classify(text){
+  return [/我叫|我的名字|我是|我的专业|我住|我来自/,/喜欢|爱吃|偏爱|不爱|讨厌|最爱|习惯/,/朋友|同学|家人|爸|妈|室友|同桌|老师/,null,/心情|开心|紧张|高兴|累|难过|难受|焦虑|期待/,/学会|进步|坚持|突破|掌握|终于|打算|目标|第一次/].findIndex(re=>re?.test(text))
+}
+const guessLayer=t=>{const i=classify(t);return i<0?3:i}
+function storeCard(s,entry,i=-1){
+  const {date=localDate(),source='手写',layer=guessLayer(entry.text),private:personal=false}=entry
+  const text=entry.text.trim()
+  if(!text||text.length>240)return '请写下 1 到 240 个字。'
+  if(!cardDate(date))return '请选择 1900 年以来、截至今天的日期。'
+  if(!cardIndex(layer)||!sourceNames.includes(source)||typeof personal!=='boolean')return '请选择分类。'
+  if(s.cards.some((c,n)=>n!==i&&c.text===text))return '这句话已经有一张卡片了。'
+  const card={text,date,layer,source,private:personal}
+  if(i!==-1){
+    if(!s.cards[i])return '找不到这张卡片。'
+    s.cards[i]=card
+  }else{
+    if(s.cards.length>=300)return '已满 300 张，请先整理一下。'
+    s.cards.unshift(card)
+  }
+  return ''
+}
+// Import is always a preview. Store only the lines the user selects, never the source file.
+function candidates(s,lines){
+  const seen=new Set(s.cards.map(c=>c.text)),items=[]
+  for(const line of lines.split(/\r?\n/)){
+    const text=line.trim().replace(/^(?:[-*+] |#{1,6} )/,'').trim()
+    if(!text||text.length>240||seen.has(text))continue
+    seen.add(text);items.push({text,layer:guessLayer(text)})
+    if(items.length===30)break
+  }
+  return items
+}
+function cardTurn(s,raw){
+  const add=raw.match(/^(?:请|帮我)?(?:记下|存卡)[：:，,\s]*([\s\S]*)$/u)
+  if(add){
+    const error=storeCard(s,{source:'聊天',text:add[1]})
+    return error||'放进「时光册 · '+layers[s.cards[0].layer]+'」了。点卡片可以改分类，或者设为仅自己看。'
+  }
+  if(!/记得|还记|记忆卡|上次提到|我喜欢什么|我最爱什么|我叫什么|我的专业|我的目标|我学会了什么/.test(raw))return ''
+  const t=raw.toLowerCase().replace(/你还记得|记忆卡|你记得|还记得|记得|上次提到|什么|之前|那件事|[，,。？?！!吗呢呀啊\s]/gu,'')
+  const category=layers.findIndex(k=>t.includes(k))
+  const layer=category>=0?category:classify(t)
+  const keys=t.replace(/我最爱|我喜欢|我学会了|我叫|我的|关于|那次|说过|的事|身份|偏好|关系|事件|情绪|成长/g,'').match(/[\p{L}\p{N}]/gu)||[]
+  const words=keys.length<2?keys:keys.slice(1).map((k,i)=>keys[i]+k)
+  const wantsTaste=/我喜欢什么|我最爱什么/.test(raw)
+  const visible=s.cards.filter(c=>!c.private&&(!wantsTaste||
+    (c.layer===1&&/喜欢|最爱|爱吃|偏爱/.test(c.text)&&!/(?:不|没那么|讨厌|从不)喜欢|不爱/.test(c.text))))
+  const best=visible.map(c=>{
+    const hits=words.filter(k=>c.text.toLowerCase().includes(k)).length
+    const score=words.length?hits*10+(hits&&layer===c.layer?1:0):layer<0||c.layer===layer?1:0
+    return {c,score}
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.c.date.localeCompare(a.c.date))[0]?.c
+  if(!best)return wantsTaste?'还没找到你喜欢的东西。可以说「记下我喜欢桂花茶」。':/记忆卡/.test(raw)?'没找到相符的记忆卡。试试发「记下我喜欢桂花茶」。':''
+  return '我翻到了你留下的这句话：“'+best.text+'”\n'+best.date+' · '+layers[best.layer]+' · '+best.source+'记忆卡'
+}
+function timeline(s){
+  const list=[]
+  s.cards.forEach((c,i)=>{if(!c.private)list.push({date:c.date,kind:0,title:layers[c.layer],text:c.text,index:i})})
+  for(const c of s.checkins)list.push({date:c.date,kind:1,title:'心情',text:moods[c.mood]})
+  for(const c of s.sessions)list.push({date:localDate(c.end),kind:2,title:'自习',text:c.task+' · '+c.mins+' 分钟',mins:c.mins,task:c.task})
+  for(const p of s.plans)if(p.done)list.push({date:p.done,kind:3,title:'赴约',text:p.text+(p.outcome?' · '+p.outcome:'')})
+  return list.sort((a,b)=>b.date.localeCompare(a.date))
+}
+// Calendar boundaries in the browser's timezone, using noon for daylight-saving changes.
+function bounds(date,period,step=0){
+  const d=new Date(date+'T12:00:00')
+  if(period===0)d.setDate(d.getDate()-(d.getDay()+6)%7+step*7)
+  else if(period===1)d.setMonth(d.getMonth()+step,1)
+  else d.setFullYear(d.getFullYear()+step,0,1)
+  const start=localDate(d)
+  if(period===0)d.setDate(d.getDate()+7)
+  else if(period===1)d.setMonth(d.getMonth()+1)
+  else d.setFullYear(d.getFullYear()+1)
+  return {start,end:localDate(d,-1)}
+}
+const inPeriod=(items,range)=>items.filter(x=>x.date>=range.start&&x.date<=range.end)
+const totalTime=rows=>rows.reduce((a,x)=>a+(x.mins||0),0)
+function topCounts(values){
+  const counts=new Map()
+  for(const v of values)counts.set(v,(counts.get(v)||0)+1)
+  const max=Math.max(0,...counts.values())
+  return {max,names:[...counts.keys()].filter(v=>counts.get(v)===max)}
+}
+const signoffs=['我把这页折了个角，下次从这里翻起。','如果只留下一条线索，你想选哪一件？','小芽提议给这页盖一枚梅花爪印。我投赞成票！','我才没有把每一行都读了两遍呢。……好吧，有。','……这一页，我想和你再看一会儿。','下一圈，按你舒服的速度跑吧。']
+function review(s,period=0,step=0,today=localDate(),items=timeline(s)){
+  const range=bounds(today,period,step)
+  const rows=inPeriod(items,range),prev=inPeriod(items,bounds(today,period,step-1))
+  const of=kind=>rows.filter(r=>r.kind===kind)
+  const days=new Set(rows.map(r=>r.date)).size,minutes=totalTime(rows),done=of(3).length
+  const fragments=[]
+  if(rows.length){
+    const topic=topCounts(of(2).map(r=>r.task)),mood=topCounts(of(1).map(r=>r.text))
+    fragments.push('这'+periods[period]+'有 '+days+' 天留下了记录，共 '+rows.length+' 条。')
+    if(topic.max>1)fragments.push('专注过的主题有「'+topic.names[0]+'」，共 '+topic.max+' 次。')
+    if(step<0&&prev.some(x=>x.mins)&&of(2).length){
+      const delta=minutes-totalTime(prev)
+      fragments.push('记录到的专注时间'+(delta===0?'与上一'+periods[period]+'持平。':'比上一'+periods[period]+(delta>0?'多 ':'少 ')+Math.abs(delta)+' 分钟。'))
+    }
+    if(mood.max)fragments.push('你记录了 '+of(1).length+' 次心情，其中「'+mood.names.join('」「')+'」'+(mood.names.length>1?'各':'有')+mood.max+' 次。')
+    const excerpt=of(0)[0]||of(3)[0]
+    if(excerpt)fragments.push(excerpt.date.slice(5)+' 这天，你留下了「'+excerpt.text+'」。')
+    fragments.push(signoffs[s.seed])
+  }
+  const bars=Array.from({length:[7,Math.ceil((Number(range.end.slice(-2)))/7),12][period]},()=>0)
+  for(const r of rows){
+    const index=period===2?Number(r.date.slice(5,7))-1:period===1?Math.floor((Number(r.date.slice(-2))-1)/7):(new Date(r.date+'T12:00:00').getDay()+6)%7
+    bars[index]++
+  }
+  return {...range,days,minutes,done,bars,rows,prose:fragments.join('')}
+}
+function latestReviews(s,day=localDate()){
+  const records=timeline(s)
+  return periods.map((_,p)=>review(s,p,-1,day,records))
+}
+function asLetter(r,p){
+  return ['青矖 · '+periods[p]+'回顾',r.start+' 至 '+r.end,'',r.days+' 天有记录 · 专注 '+r.minutes+' 分钟 · 完成 '+r.done+' 个约定','',r.prose,'','这一页的记录',...r.rows.map(x=>x.date+'  '+x.title+'  '+x.text)].join('\n')
+}
+
+
+
+
+
+
+// A short scene for each personality. Declining an invitation never changes trust or progress.
+const scenes=[
+  ['折纸的背面','一只纸鹤停在桌角。青矖轻声说，“背面写了句话……可以等我转过去再读吗？”',
+    ['轻轻展开纸鹤','纸上写着「风吹过来时，我偷偷看了你一眼」。窗边的人悄悄红了耳朵。','窗边纸鹤'],
+    ['折一只纸鹤回信','她把两只纸鹤挨着放好。“嗯……这样，飞走的时候也有个伴。”','成双的纸鹤'],
+    '我也喜欢你。这句……这次不用折起来了。','窗边留了一盏小灯。晚安，做个柔软的梦。'],
+  ['借书卡上的谜题','书里掉出一张借书卡。“谜面是，见到某个人，心跳会变快。你觉得谜底有几个字？”',
+    ['写下「喜欢」','她把答案圈住。“推理正确。还有一道附加题，明天要不要一起去找这本书的下册？”','红笔圈出的答案'],
+    ['把卡片翻过来','背面只有你的座位号。“侦探同学，你怎么连底牌都翻到了。”','座位号书签'],
+    '我也有同样的感觉。这个谜题，终于有两个人知道答案了。','今晚的最后一个谜底是，梦里见。晚安。'],
+  ['猫语的第七个音节','“小芽说喵、喵喵、喵。”青矖一本正经地拿起铅笔当话筒，“这次轮到你翻译。”',
+    ['翻译成「一起看星星」','“得分十颗星！”她把椅子拖到你旁边。“现在开始数，第一颗归你。”','一号星星'],
+    ['请翻译官公布答案','她凑近话筒，小声说，“我喜欢你。咳，最后这句是翻译官自己加的。”','猫语小抄'],
+    '喵！翻译一下，青矖也喜欢你。这句小芽可以作证。','小芽值夜班，我负责送你一颗星星。晚安啦。'],
+  ['绕远的那条路','“我今天想绕个远，去看看河边的晚霞。你……顺不顺路？”她把书包换到另一边。',
+    ['说「那就一起走吧」','“嗯，慢一点也没关系。”她在第一个路口就停下来，指给你看天上粉红色的云。','粉云车票'],
+    ['问她是不是在等我','“等了那么一小会儿。”她举起手比了一下，又笑着把两指拉远了一点。','迟到的夕阳'],
+    '……听清楚了。我也喜欢你。好啦，别笑得这么明显嘛。','晚安。我只是刚好也在看月亮，才想到你的。'],
+  ['耳机的另一边','她摘下一边耳机，掌心向上。“这首歌，想和你听。可以吗？”',
+    ['接过耳机','前奏是一段雨声。副歌响起来时，她轻轻说，“这句，很像我想对你说的话。”','雨声前奏'],
+    ['请她哼一小段','她哼错了一个音，低头笑了。“……没练好。不过，想唱给你听。”','跑调的音符'],
+    '……我也喜欢你。刚才停了一会儿，是因为高兴。','……晚安。今天有你在，很好。'],
+  ['跑道外的四叶草','她从终点线跑回来，手心里躺着一株四叶草。“今天有一份好运，想和你平分！”',
+    ['一起许个愿','“我许好了！愿下次看到这么漂亮的天空，还能和你一起。”她忽然捂住嘴，说漏了。','四叶草书签'],
+    ['把好运留给接力赛','“那就一人跑一棒！”她在起点回头喊，“我最期待的，还是和你并肩的这一段。”','绿色接力棒'],
+    '太好啦！那我也要大声说，我喜欢你！','晚安！把今天最开心的那一秒，带进梦里吧。']
+]
+function sweetLine(s,text){
+  if(!s.heart)return ''
+  const r=scenes[s.seed]
+  if(/^(?:青矖[，, ]*)?(?:我)?(?:好|很|也|真的)?(?:喜欢你|想你|想你了|爱你)[呀啊啦哦么吗。！!？?~～\s]*$/.test(text))return r[4]
+  if(/^(?:青矖[，, ]*)?晚安[呀啦哦。！!~～\s]*$/.test(text))return r[5]
+  if(/^(?:还记得|想起)(?:我们的)?心动片段/.test(text)&&s.keepsakes[s.seed])return r[2+s.keepsakes[s.seed].pick][1]
+  return ''
+}
+function springDialog(s,pick=-1){
+  const r=scenes[s.seed],result=pick===0||pick===1,found=s.keepsakes[s.seed]
+  const headline=!s.heart?'一封心动邀请':r[0]
+  return `<div class="v5-spring">
+    <div class="qx-row"><strong>${icon('heart',16)} ${styles[s.seed].label} · ${s.heart?'心动片段':'相处方式'}</strong>${closeBtn}</div>
+    <div class="v5-picture">${portrait(s.seed,result?2:s.heart?1:0)}</div>
+    <h2>${headline}</h2>
+    ${!s.heart?`<p>开启后，青矖会主动递来一张小纸条，也会回应「我喜欢你」。六种性格各有一段校园故事，两个不同的结尾。</p>
+      <p class="qx-muted">这是虚构的 AI 互动。你可以跳过邀请或随时切回同桌模式，默契不变。设置对六种性格生效。</p>
+      <button class="qx-primary" data-action="unlockHeart">开启心动模式</button><button data-action="close">还是做同桌</button>`:
+    result?`<p>${r[2+pick][1]}</p><strong>${icon('bookmark')} ${r[2+pick][2]} · 已收进回忆簿</strong><button class="qx-primary" data-action="close">合上纸条</button><button data-action="spring">换个选择</button>`:
+    `<p>${r[1]}</p>${[0,1].map(i=>`<button class="qx-ghost" data-action="heartChoice" data-i="${i}">${r[i+2][0]} ${icon('arrow',15)}</button>`).join('')}
+    ${found?'<small>再次选择会替换这段故事的结尾。</small>':''}<div class="qx-row"><button data-action="lockHeart">切回同桌模式</button><button data-action="close">下次吧</button></div>`}
+    </div>`
+}
+function mementos(s){
+  if(!s.heart)return ''
+  return `<div class="v5-shelf"><strong>${icon('heart',16)} 心动纸条 · ${s.keepsakes.filter(Boolean).length} / 6</strong>
+  ${s.keepsakes.map((c,i)=>c?`<details><summary>${c.date}　${styles[i].label} · ${scenes[i][2+c.pick][2]}</summary><p>${scenes[i][1]}</p><p>${scenes[i][2+c.pick][1]}</p></details>`:'').join('')}
+  <button data-action="spring">读一读「${scenes[s.seed][0]}」${icon('arrow',15)}</button></div>`
+}
+
+
+
+
+
+
+
+function newAlbum(){
+  return {page:0,filter:-1,period:0,step:0,search:'',limit:25,selection:[]}
+}
+const kindNames=['记忆卡','心情','自习','赴约']
+const kindIcons=['bookmark','smile','desk','check']
+function segmented(action,names,selected){
+  return `<div class="v5-pick">${names.map((n,i)=>`<button data-action="${action}" data-i="${i}" aria-pressed="${i===selected}">${n}</button>`).join('')}</div>`
+}
+function filterOptions(list,selected){
+  return list.map((n,i)=>`<option value="${i}" ${selected===i?'selected':''}>${n}</option>`).join('')
+}
+function rowView(r){
+  const tag=r.kind===0?'button':'div'
+  return `<${tag} class="v5-entry" ${r.kind===0?'data-action="editCard" data-i="'+r.index+'"':''}>
+    <span class="v5-type v5-k${r.kind}">${icon(kindIcons[r.kind],15)} ${r.title}</span><span>${html(r.text)}</span>
+    ${r.kind===0?icon('edit',14):''}</${tag}>`
+}
+function filtered(s,a){
+  const cards=a.page===1,match=text=>text.toLowerCase().includes(a.search.trim().toLowerCase())
+  const list=cards?s.cards.map((c,index)=>({...c,index})).sort((x,y)=>y.date.localeCompare(x.date)):timeline(s)
+  const rows=list.filter(x=>(a.filter===-1||(cards?x.layer:x.kind)===a.filter)&&match(x.text))
+  if(!rows.length){
+    if(a.search||a.filter!==-1)return '<div class="v5-empty">没有匹配的记录。<button data-action="clearFilter">清除筛选</button></div>'
+    return `<div class="v5-empty">${icon(cards?'bookmark':'leaf',25)}<b>${cards?'留一件想让青矖记得的小事':'今天有什么值得留下？'}</b>
+    <span>${cards?'可以写一张卡，也可以从便签或日记里挑几句话。':'记一张卡、选个心情，或完成一次自习和约定。'}</span>
+    <button class="qx-ghost" data-action="editCard">${icon('plus',15)}写第一张卡</button></div>`
+  }
+  let prev=''
+  return `<div class="${cards?'v5-cards':'v5-track'}">${rows.slice(0,a.limit).map(r=>{
+    if(cards)return `<button data-action="editCard" data-i="${r.index}" class="v5-card">
+      <span class="qx-row"><b>${layers[r.layer]}</b>${r.private?'<small>'+icon('lock',13)+' 仅自己看</small>':icon('edit',15)}</span>
+      <span>${html(r.text)}</span><small>${r.date} · ${r.source} · 已确认</small></button>`
+    const date=r.date===prev?'':`<h3>${r.date===localDate()?'今天　':''}${r.date}</h3>`
+    prev=r.date
+    return date+rowView(r)
+  }).join('')}</div>${rows.length>a.limit?'<button class="qx-ghost v5-more" data-action="older">再看一些 · 剩余 '+(rows.length-a.limit)+' 条</button>':''}`
+}
+function chart(r,p){
+  const max=Math.max(1,...r.bars)
+  return `<div class="v5-chart">${r.bars.map((n,i)=>{
+    const label=p===0?'一二三四五六日'[i]:p===1?(i*7+1)+'日':String(i+1)
+    return `<span title="${label} · ${n} 条记录"><small>${n||'·'}</small><i style="height:${n?Math.max(5,Math.round(n*64/max)):2}px"></i>${label}</span>`
+  }).join('')}</div><small>${['每天的记录数 · 周一至周日','从标注日期起每 7 天的记录数 · 末段截至月底','每月的记录数 · 1 至 12 月'][p]}</small>`
+}
+function report(s,a,latest){
+  const p=a.period,r=a.step===-1?latest[p]:review(s,p,a.step)
+  const previous=timeline(s).filter(x=>x.date<r.start).at(0)
+  return `<div class="v5-review"><div class="qx-row">${segmented('period',periods,p)}
+    <button data-action="now" class="v5-link">回到本${periods[p]}</button></div>
+    <div class="qx-row v5-range"><button class="qx-icon" aria-label="上一${periods[p]}" data-action="shift" data-i="-1" ${!previous?'disabled':''}>${icon('back',17)}</button>
+    <strong>${r.start.replaceAll('-','.')} – ${r.end.replaceAll('-','.')}</strong><button class="qx-icon" aria-label="下一${periods[p]}" data-action="shift" data-i="1" ${a.step===0?'disabled':''}>${icon('arrow',17)}</button></div>
+    ${r.rows.length?`<div class="v5-stats">${[[r.days,'记录天数'],[r.minutes,'专注分钟'],[r.done,'已赴约']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
+    ${chart(r,p)}
+    <div class="v5-letter">${portrait(s.seed,2)}<div><strong>青矖写给${html(s.name||'你')}的${periods[p]}记</strong><p>${html(r.prose)}</p></div></div>
+    <div class="qx-row"><strong>依据 · ${r.rows.length} 条</strong><button class="qx-ghost" data-action="downloadReview">${icon('download',15)}保存回顾</button></div>
+    <div class="v5-basis">${r.rows.map(x=>`<div><small>${x.date.slice(5)} · ${x.title}</small><span>${html(x.text)}</span></div>`).join('')}</div>`:
+    `<div class="v5-empty">${icon('mail',25)}<b>这一${periods[p]}还没有记录</b>有记录时，青矖就能写一封回顾。${previous?'<button data-action="previousRecord">上次有记录的日期 · '+previous.date+'</button>':''}</div>`}
+    <div class="v5-hint">按本地日历整理，打开应用时自动汇总上一周、月和年。只统计仍保留的记录，当前周期随记录更新。</div>
+  </div>`
+}
+function albumView(s,a,latest){
+  const isCard=a.page===1,prev=latest.findIndex(x=>x.rows.length)
+  return `<section class="qx-paper v5-album">
+  <div class="qx-row v5-head"><h2>时光册</h2><button class="qx-ghost" data-action="readText">导入文字</button><button class="qx-primary" data-action="editCard">${icon('plus',16)}写一张</button></div>
+  <div class="v5-cover"><canvas data-scene="${[4,1,5][a.page]}" aria-hidden="true"></canvas>
+    <span>${icon(a.page===2?'mail':'time',15)} ${['一起走过的日子','你愿意留下的事','写给这段时光'][a.page]}</span>
+  </div>
+  ${segmented('leaf',['时间轴','记忆卡','回顾'],a.page)}
+  ${a.page===2?report(s,a,latest):`
+    ${!isCard&&prev>=0?`<button class="v5-notice" data-action="lastReport" data-i="${prev}">${icon('mail',16)} 上${periods[prev]}的回顾已写好 · ${latest[prev].days} 天有记录 ${icon('arrow',15)}</button>`:''}
+    ${isCard?`<div class="v5-hint">${s.cards.length} / 300 张 · 只收下你确认的内容。本地聊天可问「我喜欢什么？」<br>仅自己看的卡片只出现在这里和明文备份中。</div>`:''}
+    <div class="v5-search"><input type="search" id="v5-search" aria-label="搜索记录" placeholder="搜索${isCard?'卡片':'这段时光'}…" value="${html(a.search)}" maxlength="100">
+    <select id="v5-filter" aria-label="筛选记录"><option value="-1">全部${isCard?'分类':'记录'}</option>${filterOptions(isCard?layers:kindNames,a.filter)}</select></div>
+    <div id="v5-results">${filtered(s,a)}</div>`}
+  </section>`
+}
+function cardDialog(s,index,note){
+  const c=s.cards[index],text=c?.text??s.notes[note]??'',source=c?.source??(text?'便签':'手写')
+  return `<form class="qx-options v5-form" data-index="${index}" data-source="${source}">
+  <div class="qx-row"><h2>${c?'编辑':'新建'}记忆卡</h2>${closeBtn}</div>
+  <textarea name="content" rows="4" maxlength="240" aria-label="想记住的事" placeholder="比如，我喜欢桂花茶，少糖。" required>${html(text)}</textarea>
+  <div class="v5-fields"><label>分类<select name="layer">${filterOptions(layers,c?.layer??guessLayer(text))}</select></label>
+    <label>日期<input type="date" name="date" value="${c?.date??localDate()}" min="1900-01-01" max="${localDate()}" required></label></div>
+  <label class="v5-check"><input name="private" type="checkbox" ${c?.private?'checked':''}>仅自己看</label>
+  <p>来源 · ${source}。仅自己看的卡片不用于聊天、时间轴和回顾。${['聊天','便签'].includes(source)?'原消息或便签会单独保留。':''}本机存档和导出的备份都是明文。</p>
+  <span role="alert"></span>
+  <div class="qx-controls">${c?'<button type="button" class="qx-ghost" data-action="dropCard" data-i="'+index+'">删除卡片</button>':'<span></span>'}
+  <button class="qx-primary" type="submit">确认保存</button></div></form>`
+}
+function textDialog(){
+  return `<form class="qx-options v5-text"><div class="qx-row"><h2>从文字中挑选</h2>${closeBtn}</div>
+  <p>粘贴日记或选取 UTF-8 的 TXT、Markdown 文件。每行一张卡，跳过空行、重复内容和超过 240 字的行，每次预览前 30 条。</p>
+  <input id="v5-file" type="file" accept=".txt,.md,text/plain,text/markdown">
+  <textarea name="lines" maxlength="200000" rows="6" aria-label="要导入的文字" placeholder="只选自己的话，每句话占一行。" required></textarea>
+  <p>只在本机处理，不保存原文件。请跳过他人的隐私信息。</p>
+  <span role="alert"></span><button class="qx-primary">预览卡片</button></form>`
+}
+function candidateDialog(items){
+  return `<form class="qx-options v5-confirm"><div class="qx-row"><h2>逐条确认</h2>${closeBtn}</div>
+  <p>仅勾选要保存的句子。分类由关键词推荐，可以手动更改。记录日期为今天。</p>
+  <div class="v5-choices">${items.map((x,i)=>`<div><label><input type="checkbox" name="take" value="${i}"> ${html(x.text)}</label>
+  <select aria-label="第${i+1}条的分类" name="kind${i}">${filterOptions(layers,x.layer)}</select></div>`).join('')}</div>
+  <label class="v5-check"><input type="checkbox" name="private">所选卡片仅自己看</label>
+  <span role="alert"></span><button class="qx-primary">保存选中项</button></form>`
+}
+
+
+
+
+
+
+function deal(random=Math.random){
+  const deck=Array.from({length:12},(_,i)=>i)
+  for(let i=deck.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1))
+    ;[deck[i],deck[j]]=[deck[j],deck[i]]
+  }
+  return {deck,turns:0,open:[],found:[],line:'翻开两张，找出同一性格的日常和笑脸。'}
+}
+function flip(game,i){
+  if(!Number.isInteger(i)||i<0||i>11||game.open.includes(i)||game.found.includes(i)||game.open.length===2)return false
+  game.open.push(i)
+  const seed=game.deck[i]%6
+  if(game.open.length===1){
+    game.line=styles[seed].label+' · '+(game.deck[i]<6?'找找她的笑脸吧。':'哪张是平时的她？')
+    return true
+  }
+  game.turns++
+  if(seed===game.deck[game.open[0]]%6){
+    game.found.push(...game.open);game.open=[]
+    game.line=['纸鹤落在一起了。','两枚猫爪印，对上了。','猫语翻译正确！','哼，眼力还不错嘛。','……找到我了。','漂亮！击个掌！'][seed]
+    if(game.found.length===12)game.line=game.turns===6?'刚好六次，全对啦！':'六张笑脸都找到啦，共用了 '+game.turns+' 次。'
+  }else game.line='小芽翻错了。记住位置，再试一次。'
+  return true
+}
+function pairBoard(g){
+  return `<section class="v5-game">
+  <div class="qx-row"><strong>${icon('grid')} 小芽翻翻乐</strong>${closeBtn}</div>
+  <div class="qx-row"><small>已配对 ${g.found.length/2} / 6</small><small>尝试 ${g.turns} 次</small></div>
+  <div class="v5-deck">${g.deck.map((id,i)=>{
+    const matched=g.found.includes(i),shown=matched||g.open.includes(i)
+    return `<button data-action="flip" data-i="${i}" ${shown?'disabled':''} aria-label="第 ${i+1} 张，${shown?styles[id%6].label+(id<6?'日常':'笑脸'):'未翻开'}" class="${matched?'paired':''}">${shown?portrait(id%6,id<6?0:2):icon('leaf',24)}${matched?icon('check',15):''}</button>`
+  }).join('')}</div>
+  <p aria-live="polite">${g.line}</p>
+  <button class="qx-ghost" data-action="deal">${g.found.length===12?'再来一局':'重新洗牌'}</button>
+  </section>`
+}
+
+
+
+
+
+
+
+function journalActions({$,album,state,save,paint,toast,setHeart,isBusy,goCards}){
+  let game
+  function modal(label,markup){
+    const dialog=$('dialog')
+    dialog.setAttribute('aria-label',label);dialog.innerHTML=markup
+    if(!dialog.open)dialog.showModal()
+    dialog.scrollTop=0
+  }
+  function redraw(){ $('#v5-results').innerHTML=filtered(state(),album) }
+  function click(action,i){
+    const s=state()
+    switch(action){
+      case 'deal':
+        game=deal();modal('小芽翻翻乐',pairBoard(game));break
+      case 'flip':{
+        if(!game||!flip(game,i))break
+        const current=game,dialog=$('dialog')
+        const renderBoard=()=>{
+          modal('小芽翻翻乐',pairBoard(game))
+          const playable=[...dialog.querySelectorAll('[data-action=flip]:enabled')]
+          const next=playable.find(b=>Number(b.dataset.i)>i)||playable[0]||dialog.querySelector('[data-action=deal]')
+          next.focus({preventScroll:true})
+        }
+        renderBoard()
+        if(game.open.length===2)setTimeout(()=>{
+          if(current!==game||!dialog.isConnected||!dialog.open||!dialog.querySelector('.v5-game'))return
+          game.open=[];renderBoard()
+        },950)
+        break
+      }
+      case 'spring':
+        if(isBusy()){toast('请等本次对话结束');break}
+        modal('心动模式',springDialog(s));break
+      case 'unlockHeart':
+      case 'lockHeart':
+        setHeart(action==='unlockHeart');save();paint()
+        if(s.heart)modal('心动纸条',springDialog(s))
+        else toast('已切回同桌模式，默契和故事进度保留。')
+        break
+      case 'heartChoice':
+        if(!s.heart||![0,1].includes(i))break
+        s.keepsakes[s.seed]={date:localDate(),pick:i};save()
+        modal('心动纸条',springDialog(s,i));break
+      case 'leaf':
+        Object.assign(album,newAlbum(),{page:i});paint();break
+      case 'period':album.period=i;album.step=0;paint();break
+      case 'now':album.step=0;paint();break
+      case 'lastReport':album.page=2;album.period=i;album.step=-1;paint();break
+      case 'shift':album.step=Math.min(0,album.step+i);paint();break
+      case 'previousRecord':{
+        const start=bounds(localDate(),album.period,album.step).start
+        const last=timeline(s).find(x=>x.date<start)
+        if(last){
+          const d=new Date(last.date+'T12:00:00'),now=new Date()
+          const years=d.getFullYear()-now.getFullYear()
+          const dateToUTC=day=>Date.parse(day+'T00:00:00Z')
+          album.step=album.period===2?years:album.period===1?years*12+d.getMonth()-now.getMonth():
+            (dateToUTC(bounds(last.date,0).start)-dateToUTC(bounds(localDate(),0).start))/604800000
+          paint()
+        }
+        break
+      }
+      case 'downloadReview':{
+        const r=review(s,album.period,album.step)
+        if(!r.rows.length)break
+        const link=document.createElement('a')
+        link.download='Qingxi-'+r.start+'-'+r.end+'.txt'
+        link.href=URL.createObjectURL(new Blob([asLetter(r,album.period)],{type:'text/plain;charset=utf-8'}))
+        link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break
+      }
+      case 'clearFilter':album.search='';album.filter=-1;album.limit=25;paint();break
+      case 'older':album.limit+=25;redraw();break
+      case 'editCard':
+      case 'fromNote':
+        modal('记忆卡',cardDialog(s,action==='editCard'&&Number.isInteger(i)?i:-1,action==='fromNote'?i:-1))
+        break
+      case 'dropCard':
+        if(s.cards[i]&&confirm('移除这张记忆卡？已保存的聊天、便签和备份会保留。')){
+          s.cards.splice(i,1);save();paint();toast('已删除记忆卡')
+        }
+        break
+      case 'readText':modal('从文字中挑选',textDialog());break
+      default:return false
+    }
+    return true
+  }
+  function input(target){
+    if(target.id==='v5-search'){album.search=target.value;album.limit=25;redraw()}
+    if(target.matches('.v5-form select'))target.dataset.chosen='1'
+    if(target.matches('.v5-form textarea')&&target.form.dataset.index==='-1'){
+      const list=target.form.elements.layer
+      if(!list.dataset.chosen)list.value=String(guessLayer(target.value))
+    }
+  }
+  async function change(target){
+    if(target.id==='v5-filter'){
+      album.filter=Number(target.value);album.limit=25;redraw();return
+    }
+    if(target.id==='v5-file'){
+      const form=target.form,file=target.files[0]
+      if(!file)return
+      form.elements.lines.value=''
+      try{
+        if(file.size>800000)throw Error()
+        const content=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+        if(content.length>200000)throw Error()
+        if(target.files[0]===file)form.elements.lines.value=content
+        form.querySelector('[role=alert]').textContent=''
+      }catch{
+        form.querySelector('[role=alert]').textContent='请选择不超过 20 万字的 UTF-8 文本。'
+      }
+    }
+  }
+  function submit(form){
+    if(!form.matches('.v5-form,.v5-text,.v5-confirm'))return false
+    const s=state(),data=new FormData(form)
+    const warn=error=>{form.querySelector('[role=alert]').textContent=error;return true}
+    if(form.matches('.v5-text')){
+      album.selection=candidates(s,form.elements.lines.value)
+      if(!album.selection.length)return warn('没有新的可用句子。请检查长度或重复项。')
+      modal('逐条确认',candidateDialog(album.selection));return true
+    }
+    let message='已经收进时光册'
+    if(form.matches('.v5-form')){
+      const error=storeCard(s,{text:data.get('content'),date:data.get('date'),layer:Number(data.get('layer')),
+        source:form.dataset.source,private:data.has('private')},Number(form.dataset.index))
+      if(error)return warn(error)
+    }else{
+      const chosen=data.getAll('take'),staged={cards:s.cards.slice()}
+      if(!chosen.length)return warn('请至少勾选一条。')
+      for(const idx of chosen){
+        const error=storeCard(staged,{text:album.selection[idx].text,layer:Number(data.get('kind'+idx)),source:'文本',private:data.has('private')})
+        if(error)return warn(error)
+      }
+      s.cards=staged.cards;message='已保存 '+chosen.length+' 张记忆卡'
+    }
+    goCards();save();paint();toast(message)
+    return true
+  }
+  return {click,input,change,submit}
+}
+
+
+
+
+
+
+
 
 
 
@@ -1801,8 +2445,8 @@ const stamp=t=>new Date(t).toLocaleDateString('zh-CN',{month:'long',day:'numeric
 const day=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const smallBtn=(action,label,symbol)=>'<button type="button" class="qx-icon" data-action="'+action+'" aria-label="'+label+'" title="'+label+'">'+icon(symbol)+'</button>'
-const actions=['chat','train','book','desk']
-const tabs=['聊天','放学后','回忆簿','自习室']
+const actions=['chat','train','book','desk','time']
+const tabs=['聊天','放学后','回忆簿','自习室','时光册']
 
 /** Shared UI for Next.js and the self-contained offline edition.
  * remote has userId, history(), trust() and send(text, settings). No key reaches the UI.
@@ -1812,7 +2456,7 @@ function mount(root,remote=null,provider=null){
   const key=keyFor(remote?.userId)
   let s=fresh(), status='', blocked=false
   try{
-    const value=localStorage.getItem(key)??localStorage.getItem(key.replace('.v4.','.v3.'))??localStorage.getItem(key.replace('.v4.','.v2.'))
+    const value=[5,4,3,2].map(v=>localStorage.getItem(key.replace('.v5.','.v'+v+'.'))).find(v=>v!==null)
     if(value)s=restore(value,!!remote)
   }catch(e){blocked=true;status=e?.name==='SecurityError'?'当前为临时预览，进度不会自动保存。下载后用浏览器打开可保存。':'无法读取本地存档。当前仅临时使用，可在设置中导出或重置。'}
   let tab=0,view=-1, busy=false,loading=!!remote,failed=false, disposed=false
@@ -1820,6 +2464,8 @@ function mount(root,remote=null,provider=null){
   let currentDate=localDate(),audio=false,completed=!!finishStudy(s),task='',timer,postIndex=-1
   let preview=s.seed,samplePhase=0,spontaneous='',announcedPhase=currentPhase(s)
   let lastVisit=!!s.messages.length, useAI=false, recent=[],stale=false
+  const album=newAlbum()
+  let latest=latestReviews(s)
   const player=rainSound()
   const greeting=()=>spontaneous||welcomeLine(s)||(currentPhase(s)===2?styles[s.seed].memory:'')||[s.route.length?'还记得“'+chapters[s.route.length-1].paths[s.route.at(-1)][2]+'”吗？':'', '你回来了。上次的话题，还想接着聊吗？'].filter(Boolean)[0]
   const updateAcrossTabs=event=>{
@@ -1828,6 +2474,7 @@ function mount(root,remote=null,provider=null){
     if($('.qx-alert'))$('.qx-alert').textContent=status
   }
   function save(){
+    latest=latestReviews(s)
     if(blocked)return
     try{localStorage.setItem(key,serialize(s,!!remote))}
     catch{status='浏览器无法保存。关闭前请从设置导出存档。';if($('.qx-alert'))$('.qx-alert').textContent=status}
@@ -1865,6 +2512,7 @@ function mount(root,remote=null,provider=null){
     setTimeout(()=>pop.remove(),1100)
   }
   function quiet(){
+    if(s.heart&&currentPhase(s)===0&&!s.study)return ['我在纸鹤里藏了句话。','有一道谜题，只给你猜。','请你当一次猫语翻译官！','今天……要不要一起绕个远？','……一起听首歌？','我找到一株四叶草！'][s.seed]
     const phase=currentPhase(s),r=styles[s.seed]
     if(phase===1)return ['船底藏了一句话。','白毛、印泥，还有五个小圆点。','猫语翻译官，准备就绪。','哼。……你倒是哄哄我呀。','……那，明天呢？','三、二、一，就等你啦！'][s.seed]
     if(s.study)return r.study
@@ -1929,6 +2577,7 @@ function mount(root,remote=null,provider=null){
       ${!s.messages.length&&!loading&&!failed&&!nextPlan(s)?invitation(s):''}
       ${planLine(s)}
       <div class="qx-dialog-head"><strong>${icon('chat',17)} 和青矖聊聊</strong>
+        <button class="v5-invite" data-action="spring" aria-label="${s.heart?'查看心动纸条':'了解心动模式'}" aria-pressed="${s.heart}">${icon('heart',14)} ${s.heart?'纸条':'心动'}</button>
         <button class="v3-newplan" data-action="plan">${icon('plus',14)} 约定</button>
         <label class="qx-tone">${icon('leaf',15)}<select aria-label="聊天方式" id="qx-mode">${tones.map((t,i)=>`<option value="${i}" ${i===s.tone?'selected':''}>${t}</option>`).join('')}</select>${icon('chevron',14)}</label>
       </div>
@@ -1938,7 +2587,7 @@ function mount(root,remote=null,provider=null){
         <textarea rows="1" aria-label="聊天消息" placeholder="想说什么都可以…" maxlength="5000" ${busy||loading||failed?'disabled':''}>${esc(draft)}</textarea>
         <button class="qx-send" type="submit" aria-label="发送消息" title="发送消息" disabled>${icon('send',21)}</button>
       </form>
-      <div class="qx-caption">${remote?'模型对话 · 消息会交给配置的服务商':useAI?'AI 对话 · 本段最近 6 轮、当前输入与角色设置':'本地回复 · 试试「明天问我答辩怎么样」'}<span>Enter 发送　Shift + Enter 换行</span></div>
+      <div class="qx-caption">${remote?'模型对话 · 消息会交给配置的服务商':useAI?'AI 对话 · 本段最近 6 轮、当前输入与角色设置':'本地回复 · 试试「记下我喜欢桂花茶」'}<span>Enter 发送　Shift + Enter 换行</span></div>
     </section>`
   }
   function storyView(){
@@ -1946,7 +2595,7 @@ function mount(root,remote=null,provider=null){
     const item=chapters[idx]
     const head=`<div class="qx-row"><strong class="qx-over">${icon('train')} 放学后　/　${item?pad(idx+1)+' 　·　 '+item.place:'尾声'}</strong>
        <span class="qx-muted">${item?.time||'17:46'}</span></div>
-       <div class="qx-photo"><canvas data-scene="${idx}" aria-hidden="true"></canvas></div>`
+       <div class="qx-photo v5-storyphoto"><button class="v5-gamebtn" data-action="deal">${icon("grid",15)} 小芽翻翻乐</button><canvas data-scene="${idx}" aria-hidden="true"></canvas></div>`
     let body
     if(!item){
       const [title,words]=ending(s.route)
@@ -1972,12 +2621,13 @@ function mount(root,remote=null,provider=null){
         `<button data-action="train" ${i>s.route.length?'disabled':''}>${icon(i===s.route.length?'arrow':'lock',16)}<span>${pad(i+1)} · ${i===s.route.length?'去解锁':ch.title}</span></button>`).join('')}</div>
       ${s.route.length===6?'<button class="qx-primary" data-action="train">重读结局 '+icon('arrow')+'</button>':''}
       ${memories(s)}
+      ${mementos(s)}
       ${mailList(s)}
       ${historyOfPlans(s)}
       <div class="qx-row qx-notes-title"><strong>${icon('bookmark')} 我的便签</strong><span class="qx-muted">${s.notes.length} / 60</span></div>
       <p class="qx-muted">${remote||useAI?'便签与故事保存在本机，不会自动发送给模型。':'点聊天消息旁的书签收藏原话，问「还记得什么？」可以回想。'}</p>
       <form class="qx-new"><input aria-label="新便签" maxlength="240" placeholder="留一句想记住的话…" required><button class="qx-primary" type="submit">收好</button></form>
-      ${s.notes.map((note,i)=>`<div class="qx-note"><span>${esc(note)}</span><button type="button" class="qx-icon" data-action="unpin" data-i="${i}" title="移除便签" aria-label="移除便签">${icon('bin',16)}</button></div>`).join('')}
+      ${s.notes.map((note,i)=>`<div class="qx-note"><span>${esc(note)}</span><button data-action="fromNote" title="复制为记忆卡" aria-label="复制为记忆卡" data-i="${i}" class="qx-icon">${icon('plus',15)}</button><button type="button" class="qx-icon" data-action="unpin" data-i="${i}" title="移除便签" aria-label="移除便签">${icon('bin',16)}</button></div>`).join('')}
     </section>`
   }
   function settings(){
@@ -1987,8 +2637,10 @@ function mount(root,remote=null,provider=null){
       <label>你的本地昵称<input name="name" value="${esc(s.name)}" placeholder="你的昵称" maxlength="16"></label>
       <fieldset><legend>青矖的性格</legend><div class="qx-styles">${styles.map((p,i)=>`<label><input type="radio" name="seed" value="${i}" ${i===s.seed?'checked':''}><span>${p.label}</span></label>`).join('')}</div></fieldset>
       <p>在头像旁点「换性格」可预览立绘和互动。不同性格共用聊天、故事、约定和自习，分别记录小互动。每章首次选择增加 8 点本地默契。</p>
+      <label class="v5-check"><input type="checkbox" name="heart" ${s.heart?'checked':''}>心动模式 · 六种性格共用</label>
+      <p>允许青矖表达好感和邀请你读纸条。关闭后隐藏纸条，保留结尾和过去的聊天。记忆卡最多 300 张，含私密卡，均存于本机和明文备份中。</p>
       <button class="qx-primary" type="submit">保存设置</button>
-      <hr><strong>本地存档 · 支持 V2、V3 和 V4</strong>
+      <hr><strong>本地存档 · 支持 V2 至 V5</strong>
       <p>${remote?'导出本机偏好、剧情、便签、自习、心情与约定。服务器聊天和信任记录独立保留。':'本机保留最近 200 条消息、60 张便签、60 条约定、90 天心情和 400 次自习。换浏览器或移动文件前请先导出，备份是明文。'}</p>
       <div class="qx-controls"><button class="qx-ghost" data-action="export" type="button">${icon('download',16)}导出</button><button class="qx-ghost" type="button" data-action="import">导入</button><button type="button" data-action="reset" class="qx-danger">清除本地</button></div>
       <input hidden type="file" accept=".json" id="qx-file"></form>`
@@ -2064,6 +2716,7 @@ function mount(root,remote=null,provider=null){
     if(disposed||stale)return
     const changed=localDate()!==currentDate
     currentDate=localDate()
+    if(changed)latest=latestReviews(s)
     if(rememberCompletion()||changed||announcedPhase!==currentPhase(s)){
       if(!$('dialog[open]')&&!$('form:focus-within:not(.qx-compose)')){
         paint()
@@ -2085,12 +2738,13 @@ function mount(root,remote=null,provider=null){
   }
   function paint(){
     if(disposed)return
+    album.selection=[]
     root.innerHTML=`<div class="qx-shell">
       <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi</span></div>
       <nav aria-label="主导航">${tabs.map((v,i)=>`<button data-action="${actions[i]}" aria-pressed="${tab===i}">${icon(actions[i])}<span>${v}</span></button>`).join('')}</nav>
       <div class="qx-end">${remote?'<button data-action="more" class="qx-more">'+icon('grid',17)+' <span>更多</span></button>':provider?'<button class="qx-status v3-ai" data-action="model"><i></i>'+(useAI?'AI 对话':'启用 AI')+'</button>':'<span class="qx-status"><i></i>本地模式</span>'}${smallBtn('settings','陪伴设置','gear')}</div></header>
       <div class="qx-alert" role="status">${esc(status)}</div>
-      <main class="qx-wrap">${profile()}<div class="qx-main">${tab===3?deskView(s,task||s.lastTopic,audio,completed):[chat,storyView,book][tab]()}</div></main>
+      <main class="qx-wrap">${profile()}<div class="qx-main">${tab===4?albumView(s,album,latest):tab===3?deskView(s,task||s.lastTopic,audio,completed):[chat,storyView,book][tab]()}</div></main>
       <dialog aria-label="青矖设置"></dialog><div class="qx-toast" role="status" hidden></div>
       </div>`
     face()
@@ -2129,7 +2783,7 @@ function mount(root,remote=null,provider=null){
         phase=currentPhase(staged)
       }
       if(remote){
-        const data=await remote.send(value,{tone,seed,phase})
+        const data=await remote.send(value,{tone,seed,phase,...(s.heart?{heart:true}:{})})
         if(!data?.reply)throw Error('empty')
         answer=data.reply
         if(Number.isFinite(data.score))s.trust=data.score
@@ -2139,7 +2793,7 @@ function mount(root,remote=null,provider=null){
         if(useAI){
           // Only the explicitly started conversation is sent. Never attach previous local chats.
           const res=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({seed,tone,phase,text:value,history:recent.slice(-12)}),signal:AbortSignal.timeout(50000)})
+            body:JSON.stringify({seed,tone,phase,...(s.heart?{heart:true}:{}),text:value,history:recent.slice(-12)}),signal:AbortSignal.timeout(50000)})
           if(!res.ok)throw Error('model')
           answer=(await res.json()).reply
           if(typeof answer!=='string'||!answer.trim())throw Error('empty')
@@ -2199,6 +2853,11 @@ function mount(root,remote=null,provider=null){
     const log=$('.qx-log'),pos=log?.scrollTop
     save();paint();if(log)$('.qx-log').scrollTop=pos;toast(message)
   }
+  function setHeart(next){
+    s.heart=next;recent=[];reaction='';spontaneous=''
+  }
+  const bookActions=journalActions({$,album,state:()=>s,save,paint,toast,setHeart,
+    isBusy:()=>busy||loading,goCards:()=>{tab=4;Object.assign(album,newAlbum(),{page:1})}})
   const clicks=e=>{
     const btn=e.target.closest('[data-action]')
     if(!btn||btn.disabled)return
@@ -2210,6 +2869,7 @@ function mount(root,remote=null,provider=null){
       if(tab!==3&&audio){player.stop();audio=false}
       paint();return
     }
+    if(bookActions.click(action,i))return
     switch(action){
       case 'gallery':showGallery(i);break
       case 'select':showGallery(i);break
@@ -2225,7 +2885,7 @@ function mount(root,remote=null,provider=null){
         if(!provider||busy)return
         if(useAI){
           useAI=false;recent=[];paint();toast('已切回本地，下次启用会从空白上下文开始。')
-        }else if(confirm('启用 '+provider+'？本次启用后，新发送的消息及本段最近 6 轮会发送给配置的模型，可能产生费用。同时携带选择的性格、当前互动阶段和语气。旧聊天、约定和便签不会自动发送。刷新后关闭。')){
+        }else if(confirm('启用 '+provider+'？本次启用后，新发送的消息及本段最近 6 轮会发送给配置的模型，可能产生费用。同时携带选择的性格、当前互动阶段、心动开关和语气。旧聊天、约定和便签不会自动发送。刷新后关闭。')){
           useAI=true;recent=[];paint();toast('已启用模型。点击「AI 对话」可关闭。')
         }
         break
@@ -2331,7 +2991,7 @@ function mount(root,remote=null,provider=null){
       case 'close':$('dialog').close();paint();break
       case 'export':{
         const link=document.createElement('a')
-        link.download='Qingxi-v4-'+new Date().toISOString().slice(0,10)+'.json'
+        link.download='Qingxi-v5-'+new Date().toISOString().slice(0,10)+'.json'
         link.href=URL.createObjectURL(new Blob([serialize(s,!!remote)],{type:'application/json'}))
         link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break
       }
@@ -2346,10 +3006,11 @@ function mount(root,remote=null,provider=null){
   function reset(next,erase=false){
     if(remote)Object.assign(next,{messages:s.messages,trust:s.trust,since:Date.parse(remote.since)||s.since})
     if(erase){try{localStorage.removeItem(key)}catch{alert('浏览器禁止清除存档');return}}
-    s=next;spontaneous='';completed=!!finishStudy(s);audio=false;player.stop();task='';lastVisit=!!s.messages.length;recent=[];useAI=false;draft='';tab=0;view=-1;blocked=false;status='';reaction='';mood='still'
+    Object.assign(album,newAlbum());s=next;spontaneous='';completed=!!finishStudy(s);audio=false;player.stop();task='';lastVisit=!!s.messages.length;recent=[];useAI=false;draft='';tab=0;view=-1;blocked=false;status='';reaction='';mood='still'
     save();paint()
   }
   async function change(e){
+    if(e.target.id.startsWith("v5-"))return bookActions.change(e.target)
     if(e.target.id==='qx-mode'){s.tone=Number(e.target.value);save();return}
     if(e.target.id!=='qx-file')return
     const file=e.target.files[0];e.target.value=''
@@ -2358,12 +3019,13 @@ function mount(root,remote=null,provider=null){
       if(file.size>5000000)throw Error()
       const next=restore(await file.text(),!!remote)
       if(!disposed&&!busy&&confirm('用这个存档覆盖当前的本地数据？'))reset(next)
-    }catch{alert('无法读取这个存档，请选择青矖 V2、V3 或 V4 导出的 JSON。')}
+    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V5 导出的 JSON。')}
   }
   function submit(e){
     e.preventDefault()
     const form=e.target
     if(stale){toast('请先刷新，读取最新存档。');return}
+    if(bookActions.submit(form))return
     if(form.matches('.v3-start')){
       const data=new FormData(form)
       task=String(data.get('task')).trim().slice(0,60)
@@ -2397,15 +3059,17 @@ function mount(root,remote=null,provider=null){
     if(form.matches('.qx-new'))keep(form.querySelector('input').value)
     if(form.matches('.qx-options')){
       const data=new FormData(form);s.name=String(data.get('name')).trim().slice(0,16)
+      if(s.heart!==data.has('heart'))setHeart(data.has('heart'))
       changeStyle(Number(data.get('seed')))
     }
   }
   function type(e){
+    bookActions.input(e.target)
     if(e.target.name==='task')task=e.target.value
     if(e.target.name==='minutes'&&e.target.validity.valid){s.minutes=Number(e.target.value);updateClock();root.querySelectorAll('[data-action="duration"]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.i)===s.minutes)))}
-    if(e.target.matches('textarea')){draft=e.target.value;resize()}}
+    if(e.target.matches('.qx-compose textarea')){draft=e.target.value;resize()}}
   function keydown(e){
-    if(e.target.matches('textarea')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
+    if(e.target.matches('.qx-compose textarea')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
       e.preventDefault();send(e.target.value)
     }
   }

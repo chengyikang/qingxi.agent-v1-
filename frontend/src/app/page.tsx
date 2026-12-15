@@ -7,6 +7,7 @@ import {useUser} from '@/hooks/useUser'
 import '@/companion/companion.css'
 import '@/companion/studio.css'
 import '@/companion/cast.css'
+import '@/companion/album.css'
 
 function Local() {
   const root = useRef<HTMLDivElement>(null)

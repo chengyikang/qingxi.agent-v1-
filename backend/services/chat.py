@@ -7,8 +7,8 @@ from engines.companion.engine import companion_engine
 class ChatService:
     """聊天服务 - V1 使用 CompanionEngine"""
     
-    async def process_message(self, user_id: str, message: str, db: AsyncSession, *, seed=0, tone=0, phase=0) -> Dict[str, Any]:
-        return await companion_engine.process_message(user_id, message, db, seed=seed, tone=tone, phase=phase)
+    async def process_message(self, user_id: str, message: str, db: AsyncSession, *, seed=0, tone=0, phase=0, heart=False) -> Dict[str, Any]:
+        return await companion_engine.process_message(user_id, message, db, seed=seed, tone=tone, phase=phase, heart=heart)
     
     async def get_recent_history(self, user_id, db, limit=50):
         from models.chat import ChatHistory
