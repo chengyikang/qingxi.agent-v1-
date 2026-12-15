@@ -189,3 +189,9 @@
 #qingxi .vx-act small{color:#785124}
 @media(max-width:380px){#qingxi .vx-quest{padding:10px}#qingxi .vx-nights span{font-size:10px}}
 
+
+#qingxi .vx-quest.vx-rail{color:#373766;background:#f2f1fa;border-color:#e0deef}
+#qingxi .vx-rail .vx-act{border-color:#d6d5ec;color:#38385e}
+#qingxi .vx-rail .vx-demo{background:#e6e5f5}
+#qingxi .vx-rail .vx-link{color:#494588}
+

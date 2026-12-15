@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
 
+## V7.1 · Midnight at Station Thirteen
+
+Open **平行世界 → 十三站 → 进入循环**. Two investigations take you from 23:58 to midnight. Switch between your companion and her cat to search different places. Carry exactly one clue into the next loop, then find its counterpart before the clock strikes. Both endings remain in the case log. Closing the page resumes the current loop. [Rules and clues](frontend/src/companion/rail.mjs).
+
 ## V7 · Seven Nights in Chang’an
 
 Select **平行世界 → 长安 → 七夜灯会**. Spend lamp oil on seven consecutive nights. A market earns oil, a school teaches residents and a bridge brings people together. Your first night changes the request on night three. Watch the oil counter before confirming a choice. Read the closing letter after night seven. Replaying this campaign leaves your V6 travel collection intact. The campaign is saved after each decision. [Story and rules](frontend/src/companion/lantern.mjs).

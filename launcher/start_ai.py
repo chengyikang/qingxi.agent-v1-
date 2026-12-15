@@ -62,7 +62,7 @@ def load_provider(file=ROOT / 'ai.env'):
 
 
 def render_page(cfg):
-    src = (ROOT / 'offline' / 'Qingxi_v7.html').read_text(encoding='utf-8')
+    src = (ROOT / 'offline' / 'Qingxi_v7.1.html').read_text(encoding='utf-8')
     label = json.dumps(cfg.label, ensure_ascii=True).replace('<', r'\u003c')
     if src.count('/*LOCAL_PROVIDER*/null') != 1:
         raise ValueError('页面版本不匹配，请重新运行 tools/build_demo.py。')

@@ -1,3 +1,4 @@
+import {railMove} from './rail.mjs'
 import {lampAction} from './lantern.mjs'
 import {track} from './compare.mjs'
 import {traits,valuesOf,temperOf,makeCard,parseCard,resolveRequest,trimmed,renameLine} from './temper.mjs'
@@ -107,6 +108,7 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
    }
    if(['lamp','light','lampReset'].includes(action))lampAction(s,action,n)
    if(action==='tile'&&v.index===2&&!v.runs[2].moves.includes(n))playNote(n)
+   railMove(s.rail,action,n)
    const message=moveTravel(s,action,n)
    showAtlas();save();paint()
    if(message)toast(message)
