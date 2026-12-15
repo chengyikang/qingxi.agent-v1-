@@ -1,8 +1,23 @@
-# V9 · 源码索引与开发
+# V10 · 源码索引与开发
 
 [返回首页](../README.md) · [运行配置](setup.md) · [更新记录](../CHANGELOG.md)
 
 先看 [前端入口](../frontend/src/app/page.tsx)。Next.js 首页把聊天和界面交给 [app.mjs](../frontend/src/companion/app.mjs) 的 `mount`。两个离线版也使用这个入口，构建时会把脚本、样式和立绘打包到同一个 HTML 中。
+
+## V6.1 至 V10 的独立模块
+
+以下模块在 [frontend/src/companion](../frontend/src/companion/) 中，每个主模块都有对应的 Node 测试。
+
+| 功能 | 文件 |
+| --- | --- |
+| 试聊对照、锁定、历史 | [compare.mjs](../frontend/src/companion/compare.mjs) |
+| 灯油与七夜事件 | [lantern.mjs](../frontend/src/companion/lantern.mjs) |
+| 轮回、双视角、证物 | [rail.mjs](../frontend/src/companion/rail.mjs) |
+| 家具位置和收藏 | [cabin.mjs](../frontend/src/companion/cabin.mjs) |
+| 多剧本和节点校验 | [library.mjs](../frontend/src/companion/library.mjs) |
+| 记忆检索、引用和今日手记 | [recall.mjs](../frontend/src/companion/recall.mjs) |
+
+V6 至 V10 各自有版本化的本机存储键，JSON 外层仍保留 v=6 以兼容导入。后续版本读取时先检查本版本的键，然后按版本倒序查找旧存档。不要把新备份交给老版本保存。
 
 ## 平行来信
 
@@ -38,7 +53,7 @@
 python tools/build_demo.py
 ```
 
-构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v9.html` 和 `Qingxi_v9_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
+构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v10.html` 和 `Qingxi_v10_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
 
 ### 如何修改「记下」指令
 
@@ -54,6 +69,13 @@ python tools/build_demo.py
 - `docker compose config --quiet` 需要先在根目录设置数据库变量，步骤见[部署说明](setup.md#docker)。此命令只校验配置，不启动服务。
 
 ```bash
+node tests/compare.mjs
+node tests/lantern.mjs
+node tests/rail.mjs
+node tests/cabin.mjs
+node tests/library.mjs
+node tests/recall.mjs
+node tests/releases.cjs
 node tests/voyage.mjs
 node tests/voyage.cjs
 node tests/story.mjs

@@ -27,7 +27,7 @@ class CompanionEngine:
         user_id: str,
         message: str,
         db,
-        *, seed: int = 0, tone: int = 0, phase: int = 0, heart: bool = False, traits=None,
+        *, seed: int = 0, tone: int = 0, phase: int = 0, heart: bool = False, traits=None, reference="",
     ) -> Dict[str, Any]:
         """
         处理用户消息 - 完整的 V1 流程
@@ -85,7 +85,7 @@ class CompanionEngine:
                 relationship_contexts=relationship_contexts,
                 timeline_entries=timeline_entries,
                 recent_insights=recent_insights,
-                recent_history=recent_history, seed=seed, tone=tone, phase=phase, heart=heart, traits=traits,
+                recent_history=recent_history, seed=seed, tone=tone, phase=phase, heart=heart, traits=traits, reference=reference,
             )
             if not response or not response.strip():
                 raise ValueError("empty response")
@@ -256,7 +256,7 @@ class CompanionEngine:
         timeline_entries: List[Dict],
         recent_insights: List[Dict],
         recent_history: List[Dict],
-        seed: int = 0, tone: int = 0, phase: int = 0, heart: bool = False, traits=None,
+        seed: int = 0, tone: int = 0, phase: int = 0, heart: bool = False, traits=None, reference="",
     ) -> str:
         """构建 Prompt 并调用 LLM"""
         from prompt.builder import prompt_builder
@@ -276,7 +276,7 @@ class CompanionEngine:
             timeline_entries=timeline_entries,
             recent_insights=recent_insights,
             emotion=emotion,
-            recent_history=recent_history, seed=seed, tone=tone, phase=phase, heart=heart, traits=traits,
+            recent_history=recent_history, seed=seed, tone=tone, phase=phase, heart=heart, traits=traits, reference=reference,
         )
         
         return await llm_service.chat_completion(

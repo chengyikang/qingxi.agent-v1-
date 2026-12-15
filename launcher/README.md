@@ -1,8 +1,8 @@
-# V9 · 本机模型启动器
+# V10 · 本机模型启动器
 
-[返回 V6 首页](../README.md) · [模型配置与常见问题](../docs/setup.md)
+[返回 V10 首页](../README.md) · [模型配置与常见问题](../docs/setup.md)
 
-需要 Python 3.10 或以上版本，请先解压[整个源码包](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v9.zip)，保留 `backend/` 和 `offline/`。
+需要 Python 3.10 或以上版本，请先解压[整个源码包](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v10.zip)，保留 `backend/` 和 `offline/`。
 
 - Windows 用户可以双击 [Start_AI.cmd](Start_AI.cmd)。
 - 其他系统可在项目根目录运行 `python -m launcher.start_ai`。

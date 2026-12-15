@@ -1,14 +1,30 @@
 # Qingxi · Parallel Letters
 
-**V9 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
+**V10 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
 
 Qingxi is a Chinese-language companion and a collection of short, playable stories. One evening, the night market and a reading class in Chang’an both ask for the last lantern. A cautious Qingxi suggests lighting the bridge. A curious one checks when the market closes and finds a way to share the light. You decide which idea to pursue.
 
-**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v9/offline/Qingxi_v9_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v9/offline/Qingxi_v9.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v9.zip)
+**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v10/offline/Qingxi_v10_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v10/offline/Qingxi_v10.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v10.zip)
 
 Save one HTML file, then open it in Chrome or Edge. If GitHub displays the source, use **Download raw file** or **Save link as**. The two editions have identical gameplay. Lite embeds WebP illustrations. The larger file embeds the original PNG sheets. The offline page needs no account, installation, server or API key. Its replies use local rules and authored dialogue. **The interface and stories are in Simplified Chinese.** The labels below match the buttons in the app.
 
 <img src="tools/lite/qingxi-worlds.webp" alt="Qingxi holding her cat in six outfits, from sky courier to sea chart maker" width="700">
+
+## Start here
+
+| Goal | Navigation |
+| --- | --- |
+| Try a story without setting anything up | **平行世界 → 云鲸**, then pick a letter route |
+| Play a longer game | **平行世界 → 长安 → 七夜灯会** for resource management, or **平行世界 → 十三站 → 进入循环** for the time loop |
+| Create a character | **人格工坊** for eight traits, **换性格** for presets, **旅行衣橱** for outfits |
+| Write a story | **平行世界 → 故事工坊 → 写一部故事** for the editable sample |
+| Move a save | Gear menu → **导出** in the old build, then **导入** in this build |
+
+## V10 | Memory on your terms
+
+Open **时光册 → 写一张** to save a memory. In **聊天**, use **选记忆** below the composer to search by keyword or review recent entries. You can also use the current draft as the search query. Pick one card, check its source, and remove it at any point before sending. Cards marked **仅自己看** (private) never appear here. Editing or deleting a selected card, or marking it private, detaches it. Offline chat quotes the selected record locally. If a model is enabled, a separate confirmation shows the exact text and the one-turn scope before sending. The model may quote it in its answer. Chat history and backups can retain those answers. Server-side retrieval in the full application remains separate. **今日手记** in the study room reflects the local day, completed study, and your displayed travel keepsake. [Selection and consent](frontend/src/companion/recall.mjs).
+
+[Previous build · V9](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v9)
 
 ## V9 | Story library and branching editor
 
@@ -39,6 +55,17 @@ Select **平行世界 → 长安 → 七夜灯会**. Spend lamp oil on seven con
 Open **人格工坊** and press **记为对照** to freeze a trial reply. Change any of the eight rows, then use **换一句** to preview both sets in the same situation. The comparison remains local to that dialog. Lock individual rows to protect them from preset resets and card imports. The adjustment log stores up to 12 manual or confirmed changes per preset. Restore a prior profile or erase the log without losing chat.
 
 [Previous build · V6](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v6)
+
+## Which file should I share?
+
+| File | Export from | Includes |
+| --- | --- | --- |
+| Personality card | 人格工坊 | Preset number and eight choices |
+| Two-ending world | 创造第七个世界 | One setting, two actions, two letters and an art index |
+| Branching script | 故事工坊 | Scene graph, text, clue and any attached illustration |
+| Full save | Gear menu | Personal progress and local data. Keep this one private. |
+
+The first three formats have separate import buttons. The story library can also open a two-ending world. Up to six scripts can coexist with the original custom world.
 
 ## A first trip in three minutes
 
@@ -81,7 +108,7 @@ The last three settings are historical fiction. Collect one letter from each cit
 ## Run from source
 
 ```bash
-git clone --branch qingxi-v9 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
+git clone --branch qingxi-v10 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
 cd qingxi
 python tools/build_demo.py
 ```
@@ -113,10 +140,11 @@ Run the following from the project root. Use Node.js 22.18+ for the JavaScript s
 ```bash
 node tests/voyage.mjs
 node tests/voyage.cjs
+node tests/releases.cjs
 python -X utf8 tests/test_lite.py
 ```
 
-The first test covers migration, 30 built-in routes, both custom endings, saves and consent. The browser test exercises the UI, local chat, outfit selection, exports and imports. See [all regression checks](docs/development.md) and [the roadmap](docs/roadmap.md).
+The integrated browser suite runs the workshop, both campaigns, room, library and recall flow together. The first test covers migration, 30 built-in routes, both custom endings, saves and consent. The browser test exercises the UI, local chat, outfit selection, exports and imports. See [all regression checks](docs/development.md) and [the version index](docs/roadmap.md).
 
 ## License
 

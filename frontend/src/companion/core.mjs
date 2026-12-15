@@ -12,7 +12,7 @@ import {styles,newCast,restoreCast,characterTurn} from './personalities.mjs'
 
 export const tones = ['随便聊聊','听我说说','一起想想']
 export const stage = score => score>=600?'知己':score>=300?'朋友':score>=100?'熟悉':'初识'
-export const keyFor = user => user ? 'qingxi.v9.server.'+user : 'qingxi.v9.local'
+export const keyFor = user => user ? 'qingxi.v10.server.'+user : 'qingxi.v10.local'
 const clean = (s,n)=> typeof s==='string' ? s.slice(0,n) : ''
 const validIndex = i=> Number.isInteger(i) && i>=0 && i<3
 export function fresh(){

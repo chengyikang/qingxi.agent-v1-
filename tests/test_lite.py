@@ -30,9 +30,11 @@ with TemporaryDirectory() as tmp:
 page = ai.render_page(cfg)
 assert b"connect-src 'self'" in page and b'/*LOCAL_PROVIDER*/' not in page
 assert b'abc</script>' not in page and cfg.key.encode() not in page and cfg.key not in repr(cfg)
-assert b"connect-src 'none'" in (ai.ROOT / 'offline' / 'Qingxi_v9.html').read_bytes()
+assert b"connect-src 'none'" in (ai.ROOT / 'offline' / 'Qingxi_v10.html').read_bytes()
 assert "不使用恋爱话术" in ai.messages(BODY)[0]['content']
 assert "开启了心动模式" in ai.messages(dict(BODY, heart=True))[0]['content']
+assert '旅行纪念物' in ai.messages(dict(BODY, reference='旅行纪念物'))[-1]['content']
+assert '旅行纪念物' not in ai.messages(BODY)[-1]['content']
 assert '先倾听' in ai.messages(dict(BODY, traits=[0]*8))[0]['content']
 for invalid in ([1]*7, [3]*8, [True]*8, 'not a list'):
     try:

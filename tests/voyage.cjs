@@ -13,7 +13,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
   p.setDefaultTimeout(7000)
   const tap=(a,i)=>p.locator('[data-action="'+a+'"]'+(i===undefined?'':'[data-i="'+i+'"]')).first().click()
   const type=(k,v)=>p.fill('[name="'+k+'"]',v)
-  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v9.local')))
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v10.local')))
   const apply=()=>p.click('dialog [type=submit]')
   const photo=async n=>{if(process.env.QX_SHOTS)await p.screenshot({path:join(process.env.QX_SHOTS,'V6-'+n+'.png'),fullPage:true})}
   const widths=async target=>{
@@ -33,7 +33,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
    await p.waitForSelector('dialog[open]',{state:'hidden'})
   }
   await p.context().setOffline(true)
-  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v9_lite.html')).href)
+  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v10_lite.html')).href)
   await widths('home')
   await tap('vx-studio');await widths('studio')
   await type('buddy','云苓');await type('cat','汤圆');await type('nickname','行舟')

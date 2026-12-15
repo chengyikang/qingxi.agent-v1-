@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
 
+## V10 · Memory on your terms
+
+Open **时光册 → 写一张** to save a memory. In **聊天**, use **选记忆** below the composer to search by keyword or review recent entries. You can also use the current draft as the search query. Pick one card, check its source, and remove it at any point before sending. Only public-to-you cards appear. A deleted, changed or private card is automatically detached. Offline chat quotes the selected record locally. If a model is enabled, a separate confirmation shows the exact text and the one-turn scope before sending. The model may quote it in its answer. Chat history and backups can retain those answers. Server-side retrieval in the full application remains separate. **今日手记** in the study room reflects the local day, completed study, and your displayed travel keepsake. [Selection and consent](frontend/src/companion/recall.mjs).
+
 ## V9 · Story library and branching editor
 
 Open **平行世界 → 故事工坊** for a library of six playable scripts. The original seventh-world editor remains available. Start from the sample or import its older two-ending world pack. Write one scene per line, for example `1 | The bell rings | Follow > 2 | Wait > 3`. A line with only an ID and text is an ending. Prefix an action with `?` to reveal it after inspecting the cat’s clue. The editor checks the start scene, unique IDs, destinations, reachability and cycles. PNG, JPEG or WebP artwork up to 100 KB is optional. Exported scripts include authored text and artwork but omit play progress. [Format and validation](frontend/src/companion/library.mjs).

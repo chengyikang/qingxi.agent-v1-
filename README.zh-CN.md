@@ -1,10 +1,14 @@
-# 青矖 · 平行来信 V9
+# 青矖 · 平行来信 V10
 
-[English](README.md) · [试玩](offline/)　/　[玩法与迁移](docs/play.md)　/　[接入模型](docs/setup.md)　/　[开发索引](docs/development.md)　/　[后续计划](docs/roadmap.md)　/　[更新记录](CHANGELOG.md)
+[English](README.md) · [试玩](offline/)　/　[玩法与迁移](docs/play.md)　/　[接入模型](docs/setup.md)　/　[开发索引](docs/development.md)　/　[版本索引](docs/roadmap.md)　/　[更新记录](CHANGELOG.md)
 
 她在校园里是你的同桌，在长安是掌灯人，在鲸背上的浮岛之间是领航员。给她和猫起个名字，选一种相处方式，再一起决定长安的最后一盏灯该挂在哪里。
 
 <img src="tools/lite/qingxi-worlds.webp" alt="六套旅行立绘。上排为云鲸邮局、零点十三站、借梦书店，下排为长安夜驿、汴京早报、万里海图局" width="720">
+
+## V10 · Memory on your terms
+
+在「聊天 → 选记忆」预览来源或用草稿查找一张时光册记忆。私密、被删除或已修改的卡片不能随消息送出。离线模式下在本地引用，模型模式下逐次确认。自习室新增今日手记。
 
 ## V9 · Story library and branching editor
 
@@ -28,13 +32,13 @@
 
 ## 第一次打开
 
-1. 解压整个项目，进入 [offline](offline/) 文件夹。双击 [Qingxi_v9_lite.html](offline/Qingxi_v9_lite.html) 或 [Qingxi_v9.html](offline/Qingxi_v9.html)。可以单独复制一个 HTML，用 Chrome 或 Edge 打开。
+1. 解压整个项目，进入 [offline](offline/) 文件夹。双击 [Qingxi_v10_lite.html](offline/Qingxi_v10_lite.html) 或 [Qingxi_v10.html](offline/Qingxi_v10.html)。可以单独复制一个 HTML，用 Chrome 或 Edge 打开。
 2. 在「人格工坊」改名并试聊。用「换性格」切换校园预设，每套人格分别保留八项微调。
 3. 打开「平行世界 → 长安」。把决策调成「求证」，选第三条路。第二幕可以点小猫找提示。通关后按「带回书桌」，回本地聊天发送「读读回信」。
 
 **有旧存档时**，先回原版右上角齿轮导出 JSON，再到 V6 齿轮导入。整份备份含明文聊天或个人记录。分享创意时，请使用人格工坊或世界编辑器里的专用导出。
 
-## 保留的 V6 玩法
+## 从 V6 延续的玩法
 
 | 入口 | 可以做的事 |
 | --- | --- |

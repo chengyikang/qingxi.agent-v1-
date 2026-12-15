@@ -1,3 +1,4 @@
+import {usable,citeCard,openRecall,drawRecall,localReference} from './recall.mjs'
 import {libraryActions} from './library.mjs'
 import {valuesOf,renameLine,isTuned} from './temper.mjs'
 import {getJourney} from './voyage.mjs'
@@ -5,7 +6,7 @@ import {travelLook,atlasView,worn,portal,accessory,studyShelf} from './atlas.mjs
 import {scenery} from './horizon.mjs'
 import {tryReply6,proposal6} from './workshop.mjs'
 import {travelControls} from './travel-controls.mjs'
-import {latestReviews} from './journal.mjs'
+import {layers,latestReviews} from './journal.mjs'
 import {mementos} from './spring.mjs'
 import {newAlbum,albumView} from './album.mjs'
 import {journalActions} from './controls.mjs'
@@ -38,7 +39,7 @@ export function mount(root,remote=null,provider=null){
   const key=keyFor(remote?.userId)
   let s=fresh(), status='', blocked=false
   try{
-    const value=["9","8","7.1","7","6.1",6,5,4,3,2].map(v=>localStorage.getItem(key.replace('.v9.','.v'+v+'.'))).find(v=>v!==null)
+    const value=["10","9","8","7.1","7","6.1",6,5,4,3,2].map(v=>localStorage.getItem(key.replace('.v10.','.v'+v+'.'))).find(v=>v!==null)
     if(value)s=restore(value,!!remote)
   }catch(e){blocked=true;status=e?.name==='SecurityError'?'当前为临时预览，进度不会自动保存。下载后用浏览器打开可保存。':'无法读取本地存档。当前仅临时使用，可在设置中导出或重置。'}
   let tab=0,view=-1, busy=false,loading=!!remote,failed=false, disposed=false
@@ -46,6 +47,7 @@ export function mount(root,remote=null,provider=null){
   let currentDate=localDate(),audio=false,completed=!!finishStudy(s),task='',timer,postIndex=-1
   let preview=s.seed,samplePhase=0,spontaneous='',announcedPhase=currentPhase(s)
   let lastVisit=!!s.messages.length, useAI=false, recent=[],stale=false
+  let selectedCard=null
   const album=newAlbum()
   let latest=latestReviews(s)
   const player=rainSound()
@@ -143,6 +145,7 @@ export function mount(root,remote=null,provider=null){
     </div>`
   }
   function chat(){
+    selectedCard=usable(s,selectedCard)
     let body='',lastDay
     if(loading)body='<p class="qx-muted">正在读取最近的对话…</p>'
     else if(!s.messages.length && !failed) {
@@ -167,11 +170,12 @@ export function mount(root,remote=null,provider=null){
       <div class="qx-log" role="log" aria-live="polite">${body}</div>
       ${!busy&&!failed&&!loading?`<div class="qx-suggest">${['今天有点累','你喜欢什么？',remote||useAI?'翻开回忆簿':s.voyage.home?'读读回信':'还记得什么？'].map((v,i)=>`<button data-action="chip" data-i="${i}">${icon(['moon','smile','spark'][i],15)} ${v}</button>`).join('')}</div>`:''}
       ${!remote&&!useAI&&!busy?proposal6(s):''}
+      ${selectedCard?'<div class="mx-preview"><span>仅本轮 · '+esc(citeCard(selectedCard))+'</span><button type="button" data-action="vx-removeRef">移除</button></div>':''}
       <form class="qx-compose">
         <textarea rows="1" aria-label="聊天消息" placeholder="想说什么都可以…" maxlength="5000" ${busy||loading||failed?'disabled':''}>${esc(draft)}</textarea>
         <button class="qx-send" type="submit" aria-label="发送消息" title="发送消息" disabled>${icon('send',21)}</button>
       </form>
-      <div class="qx-caption">${remote?'模型对话 · 消息与性格会交给配置的服务商':useAI?'AI 对话 · 本段最近 6 轮、当前输入与角色设置':'本地回复 · 试试「记下我喜欢桂花茶」'}<span>Enter 发送　Shift + Enter 换行</span></div>
+      <div class="qx-caption">${remote?'模型对话 · 消息与性格会交给配置的服务商':useAI?'AI 对话 · 本段最近 6 轮、当前输入与角色设置':'本地回复 · 试试「记下我喜欢桂花茶」'}<button class="vx-link" data-action="vx-memory" ${busy||loading?'disabled':''}>${icon('book',13)}选记忆</button></div>
     </section>`
   }
   function storyView(){
@@ -225,7 +229,7 @@ export function mount(root,remote=null,provider=null){
       <label class="v5-check"><input type="checkbox" name="heart" ${s.heart?'checked':''}>心动模式 · 六种性格共用</label>
       <p>允许${esc(s.studio.buddy)}表达好感和邀请你读纸条。关闭后隐藏纸条，保留结尾和过去的聊天。记忆卡最多 300 张，含私密卡，均存于本机和明文备份中。</p>
       <button class="qx-primary" type="submit">保存设置</button>
-      <hr><strong>本地存档 · 支持 V2 至 V9</strong>
+      <hr><strong>本地存档 · 支持 V2 至 V10</strong>
       <p>${remote?'导出本机偏好、剧情、便签、自习、心情与约定。服务器聊天和信任记录独立保留。':'本机保留最近 200 条消息、60 张便签、60 条约定、90 天心情和 400 次自习。换浏览器或移动文件前请先导出，备份是明文。'}</p>
       <div class="qx-controls"><button class="qx-ghost" data-action="export" type="button">${icon('download',16)}导出</button><button class="qx-ghost" type="button" data-action="import">导入</button><button type="button" data-action="reset" class="qx-danger">清除本地</button></div>
       <input hidden type="file" accept=".json" id="qx-file"></form>`
@@ -325,7 +329,7 @@ export function mount(root,remote=null,provider=null){
     if(disposed)return
     album.selection=[]
     root.innerHTML=`<div class="qx-shell">
-      <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi · V9</span></div>
+      <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi · V10</span></div>
       <nav aria-label="主导航">${tabs.map((v,i)=>`<button data-action="${actions[i]}" aria-pressed="${tab===i}">${icon(actions[i])}<span>${v}</span></button>`).join('')}</nav>
       <div class="qx-end">${remote?'<button data-action="more" class="qx-more">'+icon('grid',17)+' <span>更多</span></button>':provider?'<button class="qx-status v3-ai" data-action="model"><i></i>'+(useAI?'AI 对话':'启用 AI')+'</button>':'<span class="qx-status"><i></i>本地模式</span>'}${smallBtn('settings','陪伴设置','gear')}</div></header>
       <div class="qx-alert" role="status">${esc(status)}</div>
@@ -354,6 +358,11 @@ export function mount(root,remote=null,provider=null){
   async function send(text){
     const value=text.trim()
     if(!value||busy||loading||failed||stale)return
+    const ref=usable(s,selectedCard)
+    const online=remote||useAI
+    if(online&&ref&&!confirm('仅为本次回复将下面的卡片发送给所选模型？模型可能在回复中引用它，引用可能留在聊天记录和备份中。取消将保留草稿。\n\n'+citeCard(ref)))return
+    const reference=ref?{reference:citeCard(ref)}:{}
+    selectedCard=null
     busy=true;draft='';lastVisit=false;spontaneous=''
     const own={role:'user',content:value,time:Date.now()}
     const tone=s.tone,seed=s.seed,announcedAtSend=currentPhase(s)
@@ -370,7 +379,7 @@ export function mount(root,remote=null,provider=null){
         phase=currentPhase(staged)
       }
       if(remote){
-        const data=await remote.send(value,{tone,seed,phase,...(isTuned(s)?{traits:valuesOf(s).slice()}:{}),...(s.heart?{heart:true}:{})})
+        const data=await remote.send(value,{tone,seed,phase,...reference,...(isTuned(s)?{traits:valuesOf(s).slice()}:{}),...(s.heart?{heart:true}:{})})
         if(!data?.reply)throw Error('empty')
         answer=data.reply
         if(Number.isFinite(data.score))s.trust=data.score
@@ -380,19 +389,20 @@ export function mount(root,remote=null,provider=null){
         if(useAI){
           // Only the explicitly started conversation is sent. Never attach previous local chats.
           const res=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({seed,tone,phase,...(isTuned(s)?{traits:valuesOf(s).slice()}:{}),...(s.heart?{heart:true}:{}),text:value,history:recent.slice(-12)}),signal:AbortSignal.timeout(50000)})
+            body:JSON.stringify({seed,tone,phase,...reference,...(isTuned(s)?{traits:valuesOf(s).slice()}:{}),...(s.heart?{heart:true}:{}),text:value,history:recent.slice(-12)}),signal:AbortSignal.timeout(50000)})
           if(!res.ok)throw Error('model')
           answer=(await res.json()).reply
           if(typeof answer!=='string'||!answer.trim())throw Error('empty')
           recent=[...recent,{role:'user',content:value},{role:'assistant',content:answer}].slice(-12)
         }else{
           const prev=s.lastTopic
-          answer=reply(s,value)
+          answer=ref?localReference(s,ref,value):reply(s,value)
           if(prev!==s.lastTopic)task=s.lastTopic
         }
         if(s.messages.at(-2)?.content!==value)s.trust=Math.min(1000,s.trust+(value.length>=12?4:2))
       }
       if(disposed)return
+      if(ref)answer+='\n\n引用　'+ref.date+' · '+layers[ref.layer]+' · '+ref.source
       if(nextCast)s.cast=nextCast
       s.rounds++;s.messages.push(own,{role:'assistant',content:answer,time:Date.now(),seed,phase:currentPhase(s)})
       s.messages=s.messages.slice(-200);save()
@@ -456,6 +466,10 @@ export function mount(root,remote=null,provider=null){
     if(!btn||btn.disabled)return
     const action=btn.dataset.action,i=Number(btn.dataset.i)
     if(stale && !['close','export','settings'].includes(action)){toast('存档有更新，请刷新页面。');return}
+    if(action==='vx-memory'){if(!busy&&!loading)openRecall($('dialog'),s,draft,!!remote||useAI);return}
+    if(action==='vx-findDraft'){$('#mx-query').value=draft.slice(0,120);drawRecall($('dialog'),s);return}
+    if(action==='vx-attach'){selectedCard=usable(s,s.cards[i]);paint();$('.qx-compose textarea')?.focus();return}
+    if(action==='vx-removeRef'){selectedCard=null;paint();return}
     if(action.startsWith('vx-lib'))return library.click(btn)
     if(action.startsWith('vx-'))return travel.click(btn)
     if(action==='chat')lastVisit=!!s.messages.length
@@ -586,7 +600,7 @@ export function mount(root,remote=null,provider=null){
       case 'close':$('dialog').close();paint();break
       case 'export':{
         const link=document.createElement('a')
-        link.download='Qingxi-v9-'+new Date().toISOString().slice(0,10)+'.json'
+        link.download='Qingxi-v10-'+new Date().toISOString().slice(0,10)+'.json'
         link.href=URL.createObjectURL(new Blob([serialize(s,!!remote)],{type:'application/json'}))
         link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break
       }
@@ -601,7 +615,7 @@ export function mount(root,remote=null,provider=null){
   function reset(next,erase=false){
     if(remote)Object.assign(next,{messages:s.messages,trust:s.trust,since:Date.parse(remote.since)||s.since})
     if(erase){try{localStorage.removeItem(key)}catch{alert('浏览器禁止清除存档');return}}
-    Object.assign(album,newAlbum());s=next;spontaneous='';completed=!!finishStudy(s);audio=false;player.stop();task='';lastVisit=!!s.messages.length;recent=[];useAI=false;draft='';tab=0;view=-1;blocked=false;status='';reaction='';mood='still'
+    Object.assign(album,newAlbum());s=next;selectedCard=null;spontaneous='';completed=!!finishStudy(s);audio=false;player.stop();task='';lastVisit=!!s.messages.length;recent=[];useAI=false;draft='';tab=0;view=-1;blocked=false;status='';reaction='';mood='still'
     save();paint()
   }
   async function change(e){
@@ -616,7 +630,7 @@ export function mount(root,remote=null,provider=null){
       if(file.size>5000000)throw Error()
       const next=restore(await file.text(),!!remote)
       if(!disposed&&!busy&&confirm('用这个存档覆盖当前的本地数据？'))reset(next)
-    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V9 导出的 JSON。')}
+    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V10 导出的 JSON。')}
   }
   function submit(e){
     e.preventDefault()
@@ -663,6 +677,7 @@ export function mount(root,remote=null,provider=null){
     }
   }
   function type(e){
+    if(e.target.id==='mx-query')return drawRecall($('dialog'),s)
     if(e.target.closest('.vx-studio')){tryReply6(e.target.form);return}
     bookActions.input(e.target)
     if(e.target.name==='task')task=e.target.value

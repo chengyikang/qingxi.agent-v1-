@@ -143,7 +143,7 @@ export async function getUserProfile(userId: string): Promise<User> {
 // ==================== 聊天 API ====================
 
 /** 发送聊天消息 */
-export async function sendMessage(userId: string, message: string, preferences?: {tone:number;seed:number;phase?:number;heart?:boolean;traits?:number[]}): Promise<SendMessageResponse> {
+export async function sendMessage(userId: string, message: string, preferences?: {tone:number;seed:number;phase?:number;heart?:boolean;traits?:number[];reference?:string}): Promise<SendMessageResponse> {
   if (USE_MOCK) {
     const responses = [
       '嗯，我听到了。',
