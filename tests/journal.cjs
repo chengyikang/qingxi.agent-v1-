@@ -13,7 +13,7 @@ const assert=require('node:assert/strict')
   p.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())})
   p.on('dialog',d=>d.accept())
   const shot=async n=>{if(process.env.QX_SHOTS)await p.screenshot({path:join(process.env.QX_SHOTS,'journal-'+n+'.png')})}
-  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v5.local')))
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v6.local')))
   const tap=async(action,i)=>p.locator('[data-action="'+action+'"]'+(i===undefined?'':'[data-i="'+i+'"]')).first().click()
   const send=async text=>{await p.fill('.qx-compose textarea',text);await p.press('.qx-compose textarea','Enter');await p.waitForSelector('.qx-compose textarea:enabled')}
   const widths=async()=>{
@@ -23,7 +23,7 @@ const assert=require('node:assert/strict')
       assert.deepEqual(sizes,[w])
     }
   }
-  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v5_lite.html')).href)
+  await p.goto(pathToFileURL(join(__dirname,'../offline/Qingxi_v6_lite.html')).href)
   await p.waitForSelector('.qx-shell')
   await shot('start')
   await widths()
@@ -34,7 +34,7 @@ const assert=require('node:assert/strict')
     s.sessions=[{task:'复习线性代数',mins:25,end:Date.now()},{task:'复习线性代数',mins:15,end:Date.now()-86400000}]
     s.checkins=[{date:localDate(),mood:3},{date:localDate(Date.now(),-8),mood:4}]
     s.plans=[{text:'看校庆演出',due:localDate(),done:localDate(),outcome:'赶上了最后一首歌'}]
-    localStorage.removeItem('qingxi.v5.local')
+    localStorage.removeItem('qingxi.v6.local')
     localStorage.setItem('qingxi.v4.local',JSON.stringify(s))
   })
   await p.reload()
@@ -119,6 +119,6 @@ const assert=require('node:assert/strict')
   await p.click('dialog [data-action=deal]');assert.equal(await p.locator('.v5-deck .paired').count(),0)
   await tap('close')
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[])
-  console.log('PASS V5 Lite offline, V4 import, private cards, editor, filters, file import, XSS escaping, calendar, download, notes, opt-in, skip, replay, complete game, reshuffle, 5 widths')
+  console.log('PASS V6 Lite offline, V4 import, private cards, editor, filters, file import, XSS escaping, calendar, download, notes, opt-in, skip, replay, complete game, reshuffle, 5 widths')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

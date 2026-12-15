@@ -1,6 +1,13 @@
 # 版本记录
 
-[返回 V5 首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
+[返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
+
+## V6 · Parallel Letters · 2026-12-15
+
+- Added a personality workshop with eight choices per preset, four dialogue previews, editable names, consent prompts and portable cards.
+- Added six travel outfits, three fantasy and three alternate-history stories, 30 follow-up puzzles, collectible letters and a two-ending world editor.
+- Connected a selected travel keepsake to the study room and offline chat. Added a separate V6 save namespace and a reader for V2–V5 exports.
+- Kept offline builds self-contained. Optional model paths validate eight numeric preferences. The repository now has English and Chinese entry guides.
 
 ## 2026-12-15 · 目录调整
 

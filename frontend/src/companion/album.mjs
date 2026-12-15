@@ -27,7 +27,7 @@ export function filtered(s,a){
   const rows=list.filter(x=>(a.filter===-1||(cards?x.layer:x.kind)===a.filter)&&match(x.text))
   if(!rows.length){
     if(a.search||a.filter!==-1)return '<div class="v5-empty">没有匹配的记录。<button data-action="clearFilter">清除筛选</button></div>'
-    return `<div class="v5-empty">${icon(cards?'bookmark':'leaf',25)}<b>${cards?'留一件想让青矖记得的小事':'今天有什么值得留下？'}</b>
+    return `<div class="v5-empty">${icon(cards?'bookmark':'leaf',25)}<b>${cards?'留一件想让'+html(s.studio.buddy)+'记得的小事':'今天有什么值得留下？'}</b>
     <span>${cards?'可以写一张卡，也可以从便签或日记里挑几句话。':'记一张卡、选个心情，或完成一次自习和约定。'}</span>
     <button class="qx-ghost" data-action="editCard">${icon('plus',15)}写第一张卡</button></div>`
   }
@@ -57,10 +57,10 @@ function report(s,a,latest){
     <strong>${r.start.replaceAll('-','.')} – ${r.end.replaceAll('-','.')}</strong><button class="qx-icon" aria-label="下一${periods[p]}" data-action="shift" data-i="1" ${a.step===0?'disabled':''}>${icon('arrow',17)}</button></div>
     ${r.rows.length?`<div class="v5-stats">${[[r.days,'记录天数'],[r.minutes,'专注分钟'],[r.done,'已赴约']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
     ${chart(r,p)}
-    <div class="v5-letter">${portrait(s.seed,2)}<div><strong>青矖写给${html(s.name||'你')}的${periods[p]}记</strong><p>${html(r.prose)}</p></div></div>
+    <div class="v5-letter">${portrait(s.seed,2)}<div><strong>${html(s.studio.buddy)}写给${html(s.name||'你')}的${periods[p]}记</strong><p>${html(r.prose)}</p></div></div>
     <div class="qx-row"><strong>依据 · ${r.rows.length} 条</strong><button class="qx-ghost" data-action="downloadReview">${icon('download',15)}保存回顾</button></div>
     <div class="v5-basis">${r.rows.map(x=>`<div><small>${x.date.slice(5)} · ${x.title}</small><span>${html(x.text)}</span></div>`).join('')}</div>`:
-    `<div class="v5-empty">${icon('mail',25)}<b>这一${periods[p]}还没有记录</b>有记录时，青矖就能写一封回顾。${previous?'<button data-action="previousRecord">上次有记录的日期 · '+previous.date+'</button>':''}</div>`}
+    `<div class="v5-empty">${icon('mail',25)}<b>这一${periods[p]}还没有记录</b>有记录时，${html(s.studio.buddy)}就能写一封回顾。${previous?'<button data-action="previousRecord">上次有记录的日期 · '+previous.date+'</button>':''}</div>`}
     <div class="v5-hint">按本地日历整理，打开应用时自动汇总上一周、月和年。只统计仍保留的记录，当前周期随记录更新。</div>
   </div>`
 }

@@ -1,29 +1,92 @@
-# 青矖 · 同桌 V5
+# Qingxi · Parallel Letters
 
-[全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)　/　V5 · 当前版本　/　[V4 同桌版](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v4)
+**V6 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
 
-青矖会把你确认过的记忆卡、心情、自习和约定整理进时光册。六种性格各有一封心动纸条，你也可以一直留在普通同桌模式。
+Qingxi is a Chinese-language companion and a collection of short, playable stories. One evening, the night market and a reading class in Chang’an both ask for the last lantern. A cautious Qingxi suggests lighting the bridge. A curious one checks when the market closes and finds a way to share the light. You decide which idea to pursue.
 
-**[下载轻量版 · 526 KB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v5/offline/Qingxi_v5_lite.html)**　·　[下载高清版 · 12 MB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v5/offline/Qingxi_v5.html)　·　[下载 V5 源码 ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v5.zip)
+**[Download Lite · 1.34 MB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6/offline/Qingxi_v6_lite.html)** · [Download original artwork edition · 16.6 MB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6/offline/Qingxi_v6.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v6.zip)
 
-两个离线版的玩法相同，画面清晰度不同。任选一个 HTML 文件，用 Chrome 或 Edge 打开。离线聊天使用本地规则，无需密钥。若浏览器直接显示源码，右键点击下载链接，选择「链接另存为」，保留 `.html` 后缀。
+Save one HTML file, then open it in Chrome or Edge. If GitHub displays the source, use **Download raw file** or **Save link as**. The two editions have identical gameplay. Lite embeds WebP illustrations. The larger file embeds the original PNG sheets. The offline page needs no account, installation, server or API key. Its replies use local rules and authored dialogue. **The interface and stories are in Simplified Chinese.** The labels below match the buttons in the app.
 
-<img src="docs/images/home.jpg" alt="青矖 V5 的实际聊天界面，左侧可换性格和记录心情，右侧可进入自习室" width="660">
+<img src="tools/lite/qingxi-worlds.webp" alt="Qingxi holding her cat in six outfits, from sky courier to sea chart maker" width="700">
 
-## 第一次见面
+## A first trip in three minutes
 
-在本地聊天里发送「记下我喜欢桂花茶」，再问「我喜欢什么？」打开「时光册」能看到回答引用的卡片。点「放学后」右上角，还能玩小芽翻翻乐。
+1. Open **人格工坊** (personality workshop) under the portrait. Give your companion and her cat names. Choose **求证** (investigate) on the **决策** row. Click **保存设定** to save.
+2. Open **平行世界 → 长安** (Parallel Worlds → Chang’an). If the third option is hidden, ask the cat to find a clue. Choose the option to move the light when the market closes.
+3. Read the second scene, select the three locations in order, and press **确认答案**. A wrong guess costs nothing. Use the cat’s perspective for a hint.
+4. Choose **带回书桌**. Open **自习室** (study room) and click the new desktop ornament. In local chat, send `读读回信` to hear about the trip. Other souvenirs stay in **旅行收藏**.
 
-## 你想做什么？
+## What changed in V6
 
-| 目标 | 入口 |
+| Feature | How it works |
 | --- | --- |
-| 直接玩，或从旧版带回存档 | [离线文件](offline/) · [玩法与存档](docs/play.md) |
-| 在本机使用自己的模型 | [启动器](launcher/) · [配置步骤](docs/setup.md) |
-| 运行前端、后端和数据库 | [Docker 部署](docs/setup.md#docker) · [后端说明](backend/README.md) |
-| 修改台词、画面或功能 | [源码索引、构建与测试](docs/development.md) · [版本记录](CHANGELOG.md) |
+| Six personality presets | **换性格** opens the original campus gallery. Each preset remembers its own choices for tone, support style, initiative, decision style, expressiveness, personal space, humor and cooling off. Names are shared. |
+| Preference suggestions | In local chat, request the same different support style twice. Try `先听我说` (just listen), `问问我` (ask me a question) or `给点建议` (give advice). You can accept, apply only to that turn, lock the current preference, or undo an accepted change in the workshop. There is no background model training. |
+| Outfits | **旅行衣橱** changes the travel outfit automatically or pins one for daily use. Rename the current world and outfit there. Returning to campus restores the selected campus portrait unless a travel outfit is pinned. |
+| Replay | Each built-in world offers two regular choices and a third one that depends on decision style. Replay with three different decision styles to collect all five outcomes. Each choice has a follow-up puzzle. Letters remain in the collection after replay. |
+| Study together | Complete a focus session to add one page to the companion’s project. Three pages form a volume. Progress is calculated from retained study sessions. |
+| Your own world | **创造第七个世界** opens an editor for one user story with a rule, a job, an outfit description, a clue and two playable endings. Use **试填** for a working example. Choose from six portraits. Editing story content resets just that story’s collection. |
 
-换文件或更新前，请先在齿轮菜单导出 JSON。存档保存在浏览器中，备份包含明文内容。
+## Six settings and their rules
+
+| Select | Setting and Qingxi’s role | Second scene |
+| --- | --- | --- |
+| 云鲸 | **Cloud Whale Post**. A navigator in a mint cape charts routes between moving islands. | Stamp the stops in travel order. |
+| 十三站 | **Station Thirteen**. A conductor with a pocket watch rides a train that resets at midnight. | Keep the one piece of evidence that resolves this route. |
+| 借梦 | **Dream Bookshop**. A bookbinder in a violet cloak joins two sounds into a dream. | Arrange two sound cues. Text labels make sound optional. |
+| 长安 | **Lanterns of Chang’an**. In an alternate Tang capital with open nights, a keeper in a scarlet skirt distributes light. | Schedule the market, school and bridge across three watches. |
+| 汴京 | **Bianjing Gazette**. A proofreader in a bamboo-green jacket works for an alternate Song daily. | Select two independent sources to verify a report. |
+| 海图 | **Maritime Atlas Office**. A surveyor in indigo maps ports with local pilots in an alternate Ming setting. | Pick two terms that honor both parties’ commitments. |
+
+The last three settings are historical fiction. Collect one letter from each city to unlock a note, then all 30 for a final message. The optional custom story has two separate keepsakes.
+
+## Save files, sharing and privacy
+
+- Before moving the page, open the gear menu and choose **导出** (export). In the new page choose **导入** (import). V6 reads V2 through V6 local backups. Keep the old JSON if you may go back. Moving an HTML file or switching browser profiles can change which storage is accessible.
+- **Full backups are plaintext.** They can include chat, notes, private cards, goals, settings and story state. Keep them private. A browser backup does not replace a server database.
+- A **personality card** from the workshop contains only the base preset and eight values. A **world pack** from the editor contains the authored text and an illustration index. Review what you wrote before sharing. Each format has its own import button.
+- The offline build blocks network connections. Local replies recognize a limited set of Chinese phrases. In the optional model modes, the eight custom choices can be sent as numbers. Custom names, travel saves and journal cards are not automatically included as new profile fields. Anything you type into a connected chat can reach the configured service.
+
+## Run from source
+
+```bash
+git clone --branch qingxi-v6 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
+cd qingxi
+python tools/build_demo.py
+```
+
+Python 3.10+ and the standard library are enough for the offline build. Open the generated HTML in [offline/](offline/). Make changes in the source files first. Rebuilding replaces both generated pages.
+
+| Mode | Entry point | Data and costs |
+| --- | --- | --- |
+| Offline | One HTML file | Browser storage. No model calls. |
+| Local launcher | `python -m launcher.start_ai` or [Start_AI.cmd](launcher/Start_AI.cmd) | On first run edit the generated `ai.env` using [the example](launcher/ai.env.example), then restart. Open the local URL and confirm **启用 AI**. The launcher sends the current message, settings and up to six recent turns from this session. Provider charges may apply. |
+| Full application | [Setup guide](docs/setup.md#docker) · [Docker Compose](docker-compose.yml) | Next.js, FastAPI and PostgreSQL. The connected backend may add retrieved context and call the model for memory and profile updates. Intended for local use. Browser IDs do not provide authentication. |
+
+Keep local configuration and exported data out of Git. For more detail see [setup](docs/setup.md), [gameplay](docs/play.md) and the [backend notes](backend/README.md) in Chinese.
+
+## Where to make changes
+
+| Task | Files |
+| --- | --- |
+| Change personality or feedback | [Trait rules](frontend/src/companion/temper.mjs) · [Workshop UI](frontend/src/companion/workshop.mjs) · [Model preferences](backend/qingxi_roles.py) |
+| Write a route or puzzle | [World text](frontend/src/companion/journeys.mjs) · [Puzzle data and validation](frontend/src/companion/trials.mjs) |
+| Change saves or story progress | [Save migration](frontend/src/companion/core.mjs) · [World state](frontend/src/companion/voyage.mjs) |
+| Edit travel screens | [Views](frontend/src/companion/atlas.mjs) · [Events](frontend/src/companion/travel-controls.mjs) · [Pixel scenes](frontend/src/companion/horizon.mjs) · [Styles](frontend/src/companion/horizon.css) |
+| Work on campus features | [App entry](frontend/src/companion/app.mjs) · [Campus story](frontend/src/companion/story.mjs) · [Journal](frontend/src/companion/journal.mjs) · [Developer index](docs/development.md) |
+
+### Checks
+
+Run the following from the project root. Use Node.js 22.18+ for the JavaScript suite. Browser checks use Playwright with Chromium or a local Chrome executable specified by `CHROME_PATH`. The launcher test uses a simulated upstream service.
+
+```bash
+node tests/voyage.mjs
+node tests/voyage.cjs
+python -X utf8 tests/test_lite.py
+```
+
+The first test covers migration, 30 built-in routes, both custom endings, saves and consent. The browser test exercises the UI, local chat, outfit selection, exports and imports. See [all regression checks](docs/development.md) and [the roadmap](docs/roadmap.md).
 
 ## License
 

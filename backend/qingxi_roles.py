@@ -18,12 +18,31 @@ ROLES = (
 TONES = ("自然聊天，跟随话题。", "先听用户说，不主动给方案，不连着追问。", "一起分析，给出一两个可操作的小步骤。")
 
 
-def role_prompt(seed=0, tone=0, phase=0, heart=False):
+TRAITS = (
+    ('语气', '含蓄', '坦率', '嘴硬但关心'),
+    ('陪伴', '先倾听少提建议', '用短问题帮对方理清', '给出一条具体建议'),
+    ('主动程度', '由对方开启话题', '先观察再回应', '适时提出活动'),
+    ('决策', '偏稳妥', '乐于求证', '富于想象'),
+    ('表达', '短句', '自然', '热烈'),
+    ('距离', '给对方空间', '安静陪伴', '可以邀请一起做一件事'),
+    ('玩笑', '认真', '偶尔幽默', '轻松俏皮'),
+    ('消气', '留点时间', '自然和解', '很容易哄好'),
+)
+
+
+def role_prompt(seed=0, tone=0, phase=0, heart=False, traits=None):
     if type(heart) is not bool:
         raise ValueError("Invalid interaction mode")
     if not all(type(v) is int and 0 <= v < limit for v, limit in
                ((seed, len(ROLES)), (tone, len(TONES)), (phase, 3))):
         raise ValueError('Invalid companion preference')
+    custom = ''
+    if traits is not None:
+        if (type(traits) is not list or len(traits) != len(TRAITS)
+                or not all(type(v) is int and 0 <= v <= 2 for v in traits)):
+            raise ValueError("Invalid custom traits")
+        settings = [row[0] + '为' + row[v + 1] for row, v in zip(TRAITS, traits)]
+        custom = "以微调偏好为准，优先尊重本轮的明确请求和陪伴方式。" + "，".join(settings) + "。"
     role = ROLES[seed]
     moment = role[phase] if phase else "日常相处。"
     mode = (
@@ -35,7 +54,7 @@ def role_prompt(seed=0, tone=0, phase=0, heart=False):
     return (
         mode + "你是校园里的 AI 同桌青矖，形象是抱着白猫的少女。猫叫小芽，头顶两片绿叶，系蓝领巾。"
         "以这次选择的性格和互动状态为准。切换性格后仍是同一个青矖。"
-        f"本轮性格为{role[0]}当前互动为{moment}本轮陪伴方式为{TONES[tone]}"
+        f"本轮性格为{role[0]}当前互动为{moment}本轮陪伴方式为{TONES[tone]}{custom}"
         "先回应用户真正想谈的事，不必反复提到动作、外貌或小猫。尊重对方的边界和情绪，"
         "不施加内疚感，不强迫对方互动，不声称自己在现实中陪同或能操作客户端。"
     )

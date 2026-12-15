@@ -5,7 +5,7 @@ import {letter} from '../frontend/src/companion/letters.mjs'
 
 const fixture={v:2,name:'小舟',seed:1,tone:0,route:[0,2],notes:['桂花茶'],messages:[{role:'user',content:'明天见',time:12345}],trust:33,since:111,rounds:2}
 const s=restore(JSON.stringify(fixture))
-assert.equal(s.v,5)
+assert.equal(s.v,6)
 for(const k of Object.keys(fixture).filter(k=>k!=='v')) assert.deepEqual(s[k],fixture[k])
 assert.equal(s.study,null)
 assert.equal(s.plans.length,0)

@@ -1,3 +1,4 @@
+import {studyShelf} from './atlas.mjs'
 import {remaining,timeText,week,localDate,moods,moodLines,nextPlan,tomorrow} from './daily.mjs'
 import {icon} from './icons.mjs'
 import {styles} from './personalities.mjs'
@@ -28,7 +29,7 @@ export function planLine(s){
 }
 export function planForm(s,i){
   const p=s.plans[i]
-  return `<form class="qx-options v3-form"><div class="qx-row"><h2>${p?'修改约定':'和青矖约好'}</h2>${closeBtn}</div>
+  return `<form class="qx-options v3-form"><div class="qx-row"><h2>${p?'修改约定':'和'+html(s.studio.buddy)+'约好'}</h2>${closeBtn}</div>
   <label>到那天，想让我问你什么？<input name="text" required type="text" maxlength="80" placeholder="比如，线代考得怎么样" value="${html(p?.text||'')}"></label>
   <label>日期<input type="date" name="due" required min="${localDate()}" max="9999-12-31" value="${p&&p.due>=localDate()?p.due:tomorrow()}"></label>
   <p>到期后打开聊天页就能看见。约定只存在本机，不会发送系统通知。回忆簿里可以查看全部约定。</p>
@@ -55,7 +56,7 @@ export function historyOfPlans(s){
     <button class="qx-icon" data-action="${p.done?'dropPlan':'plan'}" data-i="${p.i}" aria-label="${p.done?'删除':'修改'}">${icon(p.done?'bin':'edit',16)}</button></div>`).join('')}`
 }
 export function mailList(s){
-  return `<div class="qx-row qx-notes-title"><strong>${icon('mail')} 青矖的来信</strong><span class="qx-muted">${Math.floor(s.route.length/2)} / 3</span></div>
+  return `<div class="qx-row qx-notes-title"><strong>${icon('mail')} ${html(s.studio.buddy)}的来信</strong><span class="qx-muted">${Math.floor(s.route.length/2)} / 3</span></div>
     <div class="v3-letters">${[0,1,2].map(i=>{
       const m=letter(s,i)
       return `<button data-action="postcard" data-i="${i}" ${m?'':'disabled'}>${icon(m?'mail':'lock',18)}<span>${m?m.title:'完成第 '+(2*i+2)+' 章解锁'}</span>${m?icon('arrow',16):''}</button>`
@@ -76,7 +77,7 @@ export function invitation(s){
   const title=ongoing?(ongoing.end?'我在帮你看时间':'等你回来继续'):s.sessions.length?'给你留了老位置':'要一起自习吗？'
   const line=ongoing?ongoing.task:styles[s.seed].study
   return `<button class="qx-banner v3-banner" data-action="desk"><canvas data-room></canvas><span class="qx-banner-text">
-    <small>${icon('desk',17)} 青矖的自习室</small><b>${title}</b><span class="qx-teaser">${html(line)}</span>
+    <small>${icon('desk',17)} ${html(s.studio.buddy)}的自习室</small><b>${title}</b><span class="qx-teaser">${html(line)}</span>
     <span class="qx-go">${ongoing?'回到书桌':'去坐坐'} ${icon('arrow',16)}</span></span></button>`
 }
 export function deskView(s,task,audio,completed){
@@ -90,11 +91,12 @@ export function deskView(s,task,audio,completed){
   const story=letter(s,pair)
   return `<section class="qx-paper v3-desk">
     <div class="qx-row v3-heading"><h2>自习室</h2><button class="qx-ghost" data-action="sound" aria-pressed="${audio}">${icon(audio?'sound':'silent',16)}${audio?'关闭雨声':'听雨声'}</button></div>
-    <div class="v3-room"><canvas data-room aria-label="青矖在窗边的书桌旁陪你"></canvas>
+    <div class="v3-room"><canvas data-room aria-label="${html(s.studio.buddy)}在窗边的书桌旁陪你"></canvas>
       <div class="v3-timer"><span>${f?(f.end?'陪你专注中':'暂停一下'):completed?'这一段完成啦':'准备好了就开始'}</span>
       <b data-tick>${timeText(remaining(s))}</b>
       <div class="v3-progress"><div></div></div></div>
-      ${gift?`<button data-action="review" data-i="${idx}" title="回看${gift}" aria-label="回看${gift}"></button>`:''}
+        ${s.voyage.home?'<button class="vx-stand" data-action="vx-read" data-i="'+(s.voyage.home.index*10+s.voyage.home.path)+'" aria-label="打开桌上的旅行回信" title="打开桌上的旅行回信"></button>':''}
+        ${gift?`<button data-action="review" data-i="${idx}" title="回看${gift}" aria-label="回看${gift}"></button>`:''}
     </div>
     ${gift?`<div class="v3-keep"><button data-action="review" data-i="${idx}">${icon('bookmark',15)} ${gift}</button>
     ${s.route.length>1?`<button data-action="cycle">换一件</button>`:''}
@@ -107,6 +109,7 @@ export function deskView(s,task,audio,completed){
     <div class="v3-actions"><label><input name="minutes" aria-label="专注分钟" value="${s.minutes}" type="number" required min="1" max="120" step="1">分钟</label>
     ${[5,25,45].map(n=>`<button type="button" data-action="duration" data-i="${n}" aria-pressed="${s.minutes===n}">${n}′</button>`).join('')}
     <button type="submit" class="qx-primary">${icon('play',16)}开始专注</button></div></form>`}
+    ${studyShelf(s)}
     <div class="v3-report"><div class="qx-row"><strong>这一周的陪伴</strong><span>近 7 天 · ${days} 天 · ${total} 分钟</span></div>
     <div class="v3-week">${stats.map((d,i)=>`<div><small>${d.mins?d.mins+'′':'—'}</small><i style="height:${Math.max(3,Math.round(38*d.mins/height))}px"></i><span>${i===6?'今天':d.date.slice(5).replace('-','/')}</span><small>${moods[d.mood]||'·'}</small></div>`).join('')}</div></div>
     ${last?`<div class="v3-sessions"><strong>最近完成</strong>${s.sessions.slice(0,5).map((r,i)=>`<button data-action="reuse" data-i="${i}" ${f?'disabled':''}><span>${html(r.task)}</span><small>${localDate(r.end).slice(5)} · ${r.mins} 分钟</small>${f?'':icon('arrow',14)}</button>`).join('')}</div>`:''}

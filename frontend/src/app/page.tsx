@@ -8,6 +8,7 @@ import '@/companion/companion.css'
 import '@/companion/studio.css'
 import '@/companion/cast.css'
 import '@/companion/album.css'
+import '@/companion/horizon.css'
 
 function Local() {
   const root = useRef<HTMLDivElement>(null)

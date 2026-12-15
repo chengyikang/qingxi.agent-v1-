@@ -30,9 +30,17 @@ with TemporaryDirectory() as tmp:
 page = ai.render_page(cfg)
 assert b"connect-src 'self'" in page and b'/*LOCAL_PROVIDER*/' not in page
 assert b'abc</script>' not in page and cfg.key.encode() not in page and cfg.key not in repr(cfg)
-assert b"connect-src 'none'" in (ai.ROOT / 'offline' / 'Qingxi_v5.html').read_bytes()
+assert b"connect-src 'none'" in (ai.ROOT / 'offline' / 'Qingxi_v6.html').read_bytes()
 assert "不使用恋爱话术" in ai.messages(BODY)[0]['content']
 assert "开启了心动模式" in ai.messages(dict(BODY, heart=True))[0]['content']
+assert '先倾听' in ai.messages(dict(BODY, traits=[0]*8))[0]['content']
+for invalid in ([1]*7, [3]*8, [True]*8, 'not a list'):
+    try:
+        ai.messages(dict(BODY, traits=invalid))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('invalid traits accepted')
 for value in (1, "false", None):
     try:
         ai.messages(dict(BODY, heart=value))

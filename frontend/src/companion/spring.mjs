@@ -1,3 +1,5 @@
+import {renameLine} from './temper.mjs'
+import {ink6} from './atlas.mjs'
 import {portrait} from './gallery.mjs'
 import {styles} from './personalities.mjs'
 import {icon} from './icons.mjs'
@@ -33,8 +35,8 @@ export const scenes=[
 export function sweetLine(s,text){
   if(!s.heart)return ''
   const r=scenes[s.seed]
-  if(/^(?:青矖[，, ]*)?(?:我)?(?:好|很|也|真的)?(?:喜欢你|想你|想你了|爱你)[呀啊啦哦么吗。！!？?~～\s]*$/.test(text))return r[4]
-  if(/^(?:青矖[，, ]*)?晚安[呀啦哦。！!~～\s]*$/.test(text))return r[5]
+  if(/^(?:青矖[，, ]*)?(?:我)?(?:好|很|也|真的)?(?:喜欢你|想你|想你了|爱你)[呀啊啦哦么吗。！!？?~～\s]*$/.test(text))return renameLine(s,r[4])
+  if(/^(?:青矖[，, ]*)?晚安[呀啦哦。！!~～\s]*$/.test(text))return renameLine(s,r[5])
   if(/^(?:还记得|想起)(?:我们的)?心动片段/.test(text)&&s.keepsakes[s.seed])return r[2+s.keepsakes[s.seed].pick][1]
   return ''
 }
@@ -45,17 +47,17 @@ export function springDialog(s,pick=-1){
     <div class="qx-row"><strong>${icon('heart',16)} ${styles[s.seed].label} · ${s.heart?'心动片段':'相处方式'}</strong>${closeBtn}</div>
     <div class="v5-picture">${portrait(s.seed,result?2:s.heart?1:0)}</div>
     <h2>${headline}</h2>
-    ${!s.heart?`<p>开启后，青矖会主动递来一张小纸条，也会回应「我喜欢你」。六种性格各有一段校园故事，两个不同的结尾。</p>
+    ${!s.heart?`<p>开启后，${ink6(s.studio.buddy)}会主动递来一张小纸条，也会回应「我喜欢你」。六种性格各有一段校园故事，两个不同的结尾。</p>
       <p class="qx-muted">这是虚构的 AI 互动。你可以跳过邀请或随时切回同桌模式，默契不变。设置对六种性格生效。</p>
       <button class="qx-primary" data-action="unlockHeart">开启心动模式</button><button data-action="close">还是做同桌</button>`:
     result?`<p>${r[2+pick][1]}</p><strong>${icon('bookmark')} ${r[2+pick][2]} · 已收进回忆簿</strong><button class="qx-primary" data-action="close">合上纸条</button><button data-action="spring">换个选择</button>`:
-    `<p>${r[1]}</p>${[0,1].map(i=>`<button class="qx-ghost" data-action="heartChoice" data-i="${i}">${r[i+2][0]} ${icon('arrow',15)}</button>`).join('')}
+    `<p>${ink6(renameLine(s,r[1]))}</p>${[0,1].map(i=>`<button class="qx-ghost" data-action="heartChoice" data-i="${i}">${r[i+2][0]} ${icon('arrow',15)}</button>`).join('')}
     ${found?'<small>再次选择会替换这段故事的结尾。</small>':''}<div class="qx-row"><button data-action="lockHeart">切回同桌模式</button><button data-action="close">下次吧</button></div>`}
     </div>`
 }
 export function mementos(s){
   if(!s.heart)return ''
   return `<div class="v5-shelf"><strong>${icon('heart',16)} 心动纸条 · ${s.keepsakes.filter(Boolean).length} / 6</strong>
-  ${s.keepsakes.map((c,i)=>c?`<details><summary>${c.date}　${styles[i].label} · ${scenes[i][2+c.pick][2]}</summary><p>${scenes[i][1]}</p><p>${scenes[i][2+c.pick][1]}</p></details>`:'').join('')}
+  ${s.keepsakes.map((c,i)=>c?`<details><summary>${c.date}　${styles[i].label} · ${scenes[i][2+c.pick][2]}</summary><p>${ink6(renameLine(s,scenes[i][1]))}</p><p>${scenes[i][2+c.pick][1]}</p></details>`:'').join('')}
   <button data-action="spring">读一读「${scenes[s.seed][0]}」${icon('arrow',15)}</button></div>`
 }

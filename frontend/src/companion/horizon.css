@@ -1,0 +1,171 @@
+#qingxi .v3-room button.vx-stand{left:75%;top:73%;width:10%;height:18%}
+#qingxi .qx-toast{pointer-events:none}
+#qingxi .vx-bar button[title]{overflow:hidden}
+/* V6 · shared travel shell and chat invitation */
+#qingxi .vx-outfit{background-image:url('../../public/qingxi-worlds.png')}
+#qingxi .v4-name h2,#qingxi .qx-dialog-head strong span,#qingxi .vx-bar button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#qingxi .v4-name .qx-style,#qingxi .v4-name>span,#qingxi .qx-dialog-head button{white-space:nowrap;flex:none}
+#qingxi .qx-dialog-head strong{min-width:0}
+#qingxi .qx-dialog-head .qx-tone{flex:none}
+#qingxi nav button{padding-inline:12px}
+#qingxi nav [data-action=atlas]{order:-1}
+#qingxi .vx-bar{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0}
+#qingxi .vx-bar button{gap:5px;min-width:0;border-radius:10px;font-weight:600;font-size:13px;background:#f3f6f3;color:#4e665f;padding:7px 6px;white-space:nowrap}
+#qingxi .vx-bar button:first-child{color:#206455;background:#e6f3ea}
+#qingxi .vx-bar button:hover{box-shadow:0 0 0 1px #88b19b inset}
+#qingxi .vx-page{padding:24px 28px 19px;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;font-size:14px;line-height:1.72}
+#qingxi .vx-page h2{font-size:21px;margin-top:1px}
+#qingxi .vx-page p,#qingxi .vx-sheet p{overflow-wrap:anywhere}
+#qingxi .vx-page h2+p{margin-top:-9px;color:#4a645d}
+#qingxi .vx-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+#qingxi .vx-tools>strong{font-size:17px}
+#qingxi .vx-tools small,#qingxi .vx-sheet small,#qingxi .vx-desc{font-size:12px;color:#61776e}
+#qingxi .vx-link{padding:4px 2px;display:flex;font-weight:570;gap:5px;color:#146655;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+#qingxi .vx-link:hover{text-decoration:underline;text-underline-offset:4px}
+#qingxi .vx-footer{padding-top:11px;border-top:1px dashed #d5e4dc}
+#qingxi .vx-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#qingxi .vx-map button{position:relative;flex-direction:column;gap:0;border-radius:12px;padding:7px 3px;border:1px solid #dbe7e0;font-size:14px;color:#47665f}
+#qingxi .vx-map b,#qingxi .vx-rack b,#qingxi .vx-rack small{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:95%}
+#qingxi .vx-map small{font-size:11px;opacity:.85;letter-spacing:1px}
+#qingxi .vx-map button i{position:absolute;right:6px;top:6px;border-radius:50%;background:#dbaf5a;width:6px;height:6px}
+#qingxi .vx-map button:hover,#qingxi .vx-choice:hover,#qingxi .vx-tiles button:hover{border-color:var(--green);background:#f6faf7}
+#qingxi .vx-map button[aria-pressed=true]{color:white;background:#186252;border-color:#186252}
+#qingxi .vx-land{display:flex;align-items:center;position:relative;overflow:hidden;isolation:isolate;background:#153449;min-height:170px;border-radius:16px;color:#fff;text-align:left;padding:20px 24px;overflow-wrap:anywhere}
+#qingxi .vx-land canvas,#qingxi .vx-land:after{position:absolute;width:100%;height:100%;inset:0;z-index:-2}
+#qingxi .vx-land:after{content:"";background:linear-gradient(92deg,#132335ee 0%,#132335c7 32%,#13233500 70%);z-index:-1}
+#qingxi .vx-land>div,#qingxi .vx-land>span{display:grid;gap:5px;width:50%}
+#qingxi .vx-land small,#qingxi .vx-land em{display:flex;align-items:center;gap:6px;font-size:13px;font-style:normal}
+#qingxi .vx-land small{font-size:12px;letter-spacing:1px;color:#ffdc95;font-weight:650}
+#qingxi .vx-land b{font-size:28px;line-height:1.35;letter-spacing:1px}
+#qingxi .vx-land p{font-size:13px}
+#qingxi .vx-door{margin-bottom:19px;justify-content:flex-start;flex:none;min-height:0;height:clamp(150px,21vh,192px)}
+#qingxi .vx-door:hover:after{background:linear-gradient(90deg,#102437ed 0%,#102437b3 32%,transparent 65%)}
+#qingxi .vx-voice,#qingxi .vx-hint,#qingxi .vx-home,#qingxi .vx-proposal,#qingxi .vx-demo{background:#eff6f1;border-radius:14px;padding:13px 16px;font-size:13px}
+#qingxi .vx-voice{display:flex;gap:12px;align-items:center}
+#qingxi .vx-voice b,#qingxi .vx-home b,#qingxi .vx-home strong{font-size:13px;color:#206353}
+#qingxi .vx-voice .v4-art{width:50px;border-radius:50%}
+#qingxi .vx-options{display:grid;gap:9px}
+#qingxi .vx-choice{padding:11px 13px;justify-content:flex-start;border:1px solid #dde8df;border-radius:13px;gap:12px;text-align:left}
+#qingxi .vx-choice b{background:#e7f0ea;color:#295e50;padding:2px 8px;border-radius:8px;font:600 15px/1.65 Georgia}
+#qingxi .vx-choice svg{margin-left:auto;color:#618678}
+#qingxi .vx-choice span{overflow-wrap:anywhere}
+#qingxi .vx-choice small{margin-left:auto;white-space:nowrap}
+#qingxi .vx-choice small+svg{margin:0}
+#qingxi .vx-third{background:#fff9ec;color:#935317;border-color:#f6dfaa}
+#qingxi .vx-third b{background:#f9e8bd;color:#855124}
+#qingxi .vx-chosen{display:flex;align-items:baseline;gap:8px;color:#446a5e;background:#eff6ef;padding:12px 16px;border-radius:12px;font-size:13px;overflow-wrap:anywhere}
+#qingxi .vx-board{padding:14px 18px;border:1px solid #d8e6db;border-radius:14px}
+#qingxi .vx-tiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#qingxi .vx-tiles button{flex:1;min-width:78px;display:flex;gap:9px;flex-direction:column;padding:12px 5px;border-radius:10px;border:1px solid #d5e5dc}
+#qingxi .vx-tiles span{display:grid;place-items:center;width:28px;height:28px;background:#eef5ed;border-radius:50%;color:#136554;font-weight:600}
+#qingxi .vx-tiles button[aria-pressed=true]{background:#1e685b;color:#fff}
+#qingxi .vx-slots{text-align:center;padding:7px 0;color:#866333;background:#fcf6e8;border-radius:9px;font-size:13px}
+#qingxi .vx-letter{background:repeating-linear-gradient(#fffbef 0 30px,#ede5d2 31px,#fffbef 32px);border:1px solid #efe5ca;color:#624526;border-radius:13px;line-height:32px;padding:18px 23px 12px;overflow-wrap:anywhere}
+#qingxi .vx-letter h2{font-size:18px;line-height:32px}
+#qingxi .vx-letter h2+p{margin:0;color:inherit}
+#qingxi .vx-letter b{display:block;text-align:right}
+#qingxi .vx-home{margin:16px 0;display:grid;gap:7px;overflow-wrap:anywhere;color:#45635b}
+#qingxi .vx-home .vx-link{justify-self:end}
+#qingxi .vx-proposal{margin:6px 0;flex:none}
+#qingxi .vx-proposal p{line-height:1.55;margin:0}
+
+#qingxi .vx-demo summary{color:#176251;font-weight:600;cursor:pointer}
+#qingxi details.vx-demo p{margin:8px 0;line-height:1.85}
+#qingxi .qx-profile:has(.vx-outfit) .qx-reaction{white-space:normal;overflow-wrap:anywhere;max-height:none;height:auto}
+/* Dialogs and narrow screens */
+#qingxi dialog:has(.vx-sheet){width:min(625px,94vw);padding:22px 25px}
+#qingxi .vx-sheet,#qingxi .vx-sheet form{display:grid;gap:14px;font-size:14px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+#qingxi .vx-sheet h2{font-size:20px}
+#qingxi .vx-sheet form>.vx-tools:has(input[type=file]){border-top:1px dashed #d6e2da;padding-top:11px}
+#qingxi .vx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#qingxi .vx-names{grid-template-columns:repeat(3,minmax(0,1fr))}
+#qingxi .vx-field{display:grid;gap:4px;font-size:12px;font-weight:600;color:#45665c}
+#qingxi .vx-field :is(input,textarea){border-radius:9px;border:1px solid #d6e4db;background:#fbfcfa;width:100%;min-width:0;padding:8px 9px;font-weight:400;font-size:14px;resize:vertical}
+#qingxi .vx-wide{grid-column:1/-1}
+#qingxi .vx-dials{display:grid;gap:8px}
+#qingxi .vx-dials>div{display:grid;align-items:center;grid-template-columns:56px repeat(3,minmax(0,1fr));gap:4px;font-size:13px;background:#f1f5f1;padding:4px;border-radius:11px}
+#qingxi .vx-dials b{padding-left:9px;color:#49665d}
+#qingxi .vx-dials label,#qingxi .vx-swatches label{position:relative;cursor:pointer}
+#qingxi :is(.vx-dials,.vx-swatches) input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+#qingxi .vx-dials span{display:block;text-align:center;padding:4px 0;color:#546e63;border-radius:8px}
+#qingxi .vx-dials input:checked+span{background:white;box-shadow:0 1px 5px #184f4024;color:#106551;font-weight:650}
+#qingxi :is(.vx-dials,.vx-swatches) input:focus-visible+span{outline:2px solid #1d655b}
+#qingxi .vx-check{display:flex;align-items:center;gap:8px;font-size:13px}
+#qingxi .vx-check input{flex:none;padding:0;accent-color:#106551;width:16px;height:16px}
+#qingxi .vx-check+.vx-desc{margin-top:-9px}
+#qingxi .vx-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#qingxi .vx-rack button{padding:6px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;border:1px solid #dce9df;border-radius:14px;text-align:left;font-size:13px}
+#qingxi .vx-rack .v4-art,#qingxi .vx-swatches .v4-art{border-radius:9px}
+#qingxi .vx-rack button:is(:hover,[aria-pressed=true]){border-color:var(--green);background:#eff7ed}
+#qingxi .vx-swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#qingxi .vx-swatches input:checked+span{outline:3px solid var(--green);outline-offset:1px}
+#qingxi .vx-shelfrow{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;border-top:1px solid #dbe8dd;padding-top:10px}
+#qingxi .vx-shelfrow .v4-art{border-radius:12px}
+#qingxi .vx-badges{display:flex;flex-wrap:wrap;gap:6px}
+#qingxi .vx-badges button{border-radius:12px;padding:4px 8px;font-size:12px}
+@media(min-width:761px) and (max-width:1090px){
+ #qingxi .qx-logo span{display:none}
+ #qingxi nav button{padding:8px 9px;font-size:14px;gap:5px}
+ #qingxi .qx-bar{gap:8px}
+ #qingxi .vx-page{padding:18px}
+ #qingxi .vx-land>div,#qingxi .vx-land>span{width:61%}
+}
+@media(min-width:761px) and (max-width:910px){
+ #qingxi nav button svg{display:none}
+ #qingxi .qx-status:not(button){display:none}
+ #qingxi .qx-more span{display:none}
+ #qingxi .qx-more{padding:7px}
+ #qingxi .qx-bar{grid-template-columns:auto 1fr auto}
+ #qingxi nav{justify-content:center}
+}
+@media(max-width:760px){
+ #qingxi nav button{padding:6px 1px;font-size:12px;gap:2px}
+ #qingxi .vx-bar{margin:6px 0}
+ #qingxi .vx-bar button{font-size:11px;padding:5px 3px;gap:2px;border-radius:7px}
+ #qingxi .vx-door{height:130px;margin-bottom:12px}
+ #qingxi .vx-page{padding:15px;gap:12px}
+ #qingxi .vx-land{padding:15px 17px}
+ #qingxi .vx-land>div,#qingxi .vx-land>span{width:66%}
+ #qingxi .vx-land b{font-size:22px}
+ #qingxi .vx-land em,#qingxi .vx-land p{font-size:12px}
+ #qingxi .vx-land canvas{object-fit:cover;object-position:66% 50%}
+ #qingxi .vx-land:after{background:linear-gradient(90deg,#132335ea,#132335bc 45%,transparent 90%)}
+ #qingxi .vx-choice{font-size:13px;gap:7px;padding:10px}
+ #qingxi .vx-choice small{font-size:10px}
+ #qingxi .vx-board,#qingxi .vx-voice,#qingxi .vx-demo,#qingxi .vx-proposal{padding:10px}
+ #qingxi .vx-tools .vx-link{font-size:12px}
+ #qingxi .vx-tools>strong{font-size:15px}
+ #qingxi .vx-page h2{font-size:17px}
+ #qingxi .vx-voice .v4-art{width:40px}
+ #qingxi dialog:has(.vx-sheet){padding:15px}
+ #qingxi .vx-sheet,#qingxi .vx-sheet form{gap:11px}
+ #qingxi .vx-shelfrow{grid-template-columns:54px minmax(0,1fr)}
+ #qingxi .vx-dials>div{grid-template-columns:42px repeat(3,minmax(0,1fr));font-size:12px}
+ #qingxi .vx-dials b{padding-left:4px}
+ #qingxi .vx-fields{gap:7px}
+ #qingxi .vx-tiles button{flex:1 1 40%;gap:4px;flex-direction:row;padding:10px 3px}
+ #qingxi .vx-rack{gap:5px}
+ #qingxi .vx-rack button{padding:4px}
+ #qingxi .vx-rack small{font-size:11px}
+}
+@media(max-width:590px){
+ #qingxi .vx-map{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #qingxi .vx-map button{padding:8px 1px;gap:3px;flex-direction:row;font-size:13px}
+ #qingxi .vx-map small{letter-spacing:0;font-size:10px;white-space:nowrap}
+ #qingxi .vx-map button i{top:3px;right:3px;width:4px;height:4px}
+ #qingxi .vx-field :is(input,textarea){font-size:13px;padding:7px}
+ #qingxi nav button{flex-direction:column;border-radius:12px}
+ #qingxi nav button svg{display:block;height:16px;width:16px}
+ #qingxi .qx-chat:has(.vx-proposal){min-height:504px}
+}
+@media(max-width:385px){
+ #qingxi .vx-page{padding:12px}
+ #qingxi .vx-bar button svg{display:none}
+ #qingxi .vx-bar{gap:4px}
+ #qingxi .vx-dials>div{gap:0}
+ #qingxi .vx-map button{font-size:12px}
+ #qingxi nav button{font-size:11px}
+ #qingxi .vx-tiles button{font-size:12px}
+ #qingxi .vx-land>span{width:78%}
+ #qingxi .vx-tools .qx-primary{padding:8px 9px}
+}

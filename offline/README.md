@@ -1,14 +1,14 @@
-# 青矖 V5 · 离线试玩
+# 离线版 V6
 
-[返回 V5 首页](../README.md) · [玩法与存档](../docs/play.md)
+[首页](../README.md) · [完整玩法](../docs/play.md)
 
-| 只需下载一个文件 | 体积 | 适合 |
-| --- | --- | --- |
-| [Qingxi_v5_lite.html](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v5/offline/Qingxi_v5_lite.html) | 526 KB | 首次体验、快速下载 |
-| [Qingxi_v5.html](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v5/offline/Qingxi_v5.html) | 12 MB | 保留原始像素立绘 |
+| 文件 | 适合 |
+| --- | --- |
+| [Qingxi_v6_lite.html](Qingxi_v6_lite.html) | 约 1.34 MB，首次试玩，内嵌 WebP 图片 |
+| [Qingxi_v6.html](Qingxi_v6.html) | 约 16.6 MB，内嵌原始 PNG 立绘 |
 
-1. 右键点击文件链接，选择「链接另存为」。确认扩展名是 `.html`。
-2. 在下载文件夹中用 Chrome 或 Edge 打开。GitHub 的代码预览页无法运行互动。
-3. 从其他版本切换时，在旧页面的齿轮菜单导出 JSON，再到新页面导入。
+两者玩法相同。把一个 HTML 保存到固定位置，用 Chrome 或 Edge 打开。压缩包请先解压。聊天或仓库中的预览页可能不运行脚本。
 
-这里的文件由 [构建脚本](../tools/build_demo.py) 生成。要改变游戏内容，请从 [源码索引](../docs/development.md) 找到对应模块。
+旧版迁移时，在原文件右上角齿轮导出 JSON，再到新文件齿轮导入。两个页面不保证自动共用存档。如果出现临时预览提示，请在关闭前导出。完整备份请自己保管。
+
+源码入口在 [开发索引](../docs/development.md)。如需模型对话，请按 [启动说明](../docs/setup.md) 使用完整项目。

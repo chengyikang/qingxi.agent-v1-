@@ -1,7 +1,7 @@
 import {tools,cat} from './art.mjs'
 
 export const places=['月光窗边','落日书房','雨天阁楼']
-export function room(canvas,place=0,seed=0,flowers=0,route=[],awake=false,displayed=-1){
+export function room(canvas,place=0,seed=0,flowers=0,route=[],awake=false,displayed=-1,home=null){
   const {box:b,disk:d,sky,star,rng,wire}=tools(canvas,352,132,339+place)
   const g=canvas.getContext('2d')
   const night=place===0, rain=place===2
@@ -96,6 +96,7 @@ export function room(canvas,place=0,seed=0,flowers=0,route=[],awake=false,displa
     if(i>=2){d(x,y-3,3,['#ffc387','#ff9a8d','#ffe188'][i%3]);d(x,y-3,1,cream)}
   }
   b(304,93,24,16,'#a65545');b(306,93,15,15,'#dd8058');b(302,91,28,5,'#f3a263')
+  if(home)travelStand(b,d,home)
   if(route.length){
     const index=displayed<0?route.length-1:displayed
     b(275,65,23,25,dark);b(276,66,21,23,cream)
@@ -189,4 +190,35 @@ function keepsake(b,d,id){
       for(let y=1;y<16;y+=3){b(2,y,1,1,ink);b(14,y,1,1,ink)}
       break
   }
+}
+
+// Pixel travel stamps on the desk. The five edge notches reflect the chosen route.
+function travelStand(b,d,home){
+ const x=268,y=98,ink='#382a3a',paper='#fff0ba'
+ const hue=['#327884','#4a4672','#985c7f','#b65241','#487561','#2d628f','#795889'][home.index]
+ const stamp=(a,c,w,h,color=paper)=>b(x+a,y+c,w,h,color)
+ stamp(-3,17,30,3,ink);stamp(-2,17,28,1,'#e49c5e')
+ stamp(0,-1,24,19,ink);stamp(1,0,22,17);stamp(2,1,20,15,hue)
+ for(let i=0;i<=home.path;i++)stamp(4+i*3,15,2,1)
+ switch(home.index){
+  case 0:
+   d(x+11,y+8,5,paper,3);stamp(15,8,4,1);stamp(18,6,2,2)
+   stamp(8,7,1,1,ink);stamp(9,3,1,2);stamp(7,2,2,1);break
+  case 1:
+   d(x+12,y+8,6,paper);d(x+12,y+8,5,hue);stamp(12,4,1,5);stamp(12,8,4,1);break
+  case 2:
+   d(x+9,y+8,5,paper);d(x+11,y+6,5,hue);stamp(15,6,1,5);stamp(13,8,5,1);break
+  case 3:
+   stamp(8,2,8,2);stamp(6,5,12,6,'#ffb15f');stamp(8,4,8,8,'#ffcc88');stamp(11,4,2,10);break
+  case 4:
+   stamp(5,4,14,9);stamp(6,5,4,4,hue)
+   for(let k=0;k<3;k++)stamp(11,6+k*2,6,1,hue)
+   stamp(6,10,4,1,hue);break
+  case 5:
+   for(let k=0;k<7;k++)stamp(12-k,3+k,k+1,1)
+   stamp(5,11,14,1);stamp(7,12,10,1);break
+  case 6:
+   stamp(5,4,14,9)
+   for(let k=0;k<6;k++){stamp(6+k,5+k,1,1,hue);stamp(17-k,5+k,1,1,hue)}
+ }
 }

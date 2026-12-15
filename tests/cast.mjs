@@ -60,7 +60,7 @@ assert.match(reply(r,'我想做你的朋友'),/朋友/)
 const legacy={...s,v:3,seed:1,name:'阿柠',route:[2,1],notes:['桂花茶'],plans:r.plans}
 delete legacy.cast
 const updated=restore(JSON.stringify(legacy))
-assert.equal(updated.seed,1);assert.equal(updated.v,5)
+assert.equal(updated.seed,1);assert.equal(updated.v,6)
 assert.deepEqual(updated.notes,legacy.notes)
 assert.deepEqual(updated.plans,legacy.plans)
 assert.deepEqual(updated.route,legacy.route)

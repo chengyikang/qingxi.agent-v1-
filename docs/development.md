@@ -1,8 +1,19 @@
-# V5 · 源码索引与开发
+# V6 · 源码索引与开发
 
 [返回首页](../README.md) · [运行配置](setup.md) · [更新记录](../CHANGELOG.md)
 
 先看 [前端入口](../frontend/src/app/page.tsx)。Next.js 首页把聊天和界面交给 [app.mjs](../frontend/src/companion/app.mjs) 的 `mount`。两个离线版也使用这个入口，构建时会把脚本、样式和立绘打包到同一个 HTML 中。
+
+## 平行来信
+
+| 模块 | 职责 |
+| --- | --- |
+| [temper.mjs](../frontend/src/companion/temper.mjs) | 八项人格、明确反馈、人格卡、锁定和撤销 |
+| [journeys.mjs](../frontend/src/companion/journeys.mjs) · [trials.mjs](../frontend/src/companion/trials.mjs) | 世界与谜题。每个内置世界依次保存两个固定选项及稳妥、求证、奇想三种分支，第二幕按相同下标查找 |
+| [voyage.mjs](../frontend/src/companion/voyage.mjs) | 世界存档、路线上下文、自创故事格式和书桌纪念物 |
+| [atlas.mjs](../frontend/src/companion/atlas.mjs) · [workshop.mjs](../frontend/src/companion/workshop.mjs) | 旅行界面、工坊、衣橱、收藏和世界编辑器 |
+| [travel-controls.mjs](../frontend/src/companion/travel-controls.mjs) | 将点击、编辑与文件读写连接到状态函数 |
+| [horizon.mjs](../frontend/src/companion/horizon.mjs) · [horizon.css](../frontend/src/companion/horizon.css) | 像素场景与界面样式。新角色图集与原图集均按三列两行排列 |
 
 ## 按任务找源码
 
@@ -27,7 +38,7 @@
 python tools/build_demo.py
 ```
 
-构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v5.html` 和 `Qingxi_v5_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
+构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v6.html` 和 `Qingxi_v6_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
 
 ### 如何修改「记下」指令
 
@@ -43,6 +54,8 @@ python tools/build_demo.py
 - `docker compose config --quiet` 需要先在根目录设置数据库变量，步骤见[部署说明](setup.md#docker)。此命令只校验配置，不启动服务。
 
 ```bash
+node tests/voyage.mjs
+node tests/voyage.cjs
 node tests/story.mjs
 node tests/daily.mjs
 node tests/cast.mjs

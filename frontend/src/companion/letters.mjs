@@ -83,7 +83,7 @@ export function drawLetter(canvas,s,i){
   let y=paragraph(item.first,628)
   paragraph(item.last,y)
   say(item.sign,76,970,30,muted)
-  say('青矖',774,1004,30,ink,true)
+  say(s.studio?.buddy||'青矖',774,1004,Math.min(30,Math.floor(184/(s.studio?.buddy.length||2))),ink,true)
   cat(art,'smile',s.seed);g.drawImage(art,844,915,92,92)
   g.setLineDash([8,8]);g.beginPath();g.moveTo(65,1048);g.lineTo(935,1048);g.stroke()
   say(item.gifts.join('   ×   '),75,1113,27,muted)

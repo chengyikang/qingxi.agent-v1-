@@ -62,7 +62,7 @@ def load_provider(file=ROOT / 'ai.env'):
 
 
 def render_page(cfg):
-    src = (ROOT / 'offline' / 'Qingxi_v5.html').read_text(encoding='utf-8')
+    src = (ROOT / 'offline' / 'Qingxi_v6.html').read_text(encoding='utf-8')
     label = json.dumps(cfg.label, ensure_ascii=True).replace('<', r'\u003c')
     if src.count('/*LOCAL_PROVIDER*/null') != 1:
         raise ValueError('页面版本不匹配，请重新运行 tools/build_demo.py。')
@@ -71,10 +71,10 @@ def render_page(cfg):
 
 
 def messages(data):
-    if type(data) is not dict or set(data)-{'phase', 'heart'} != {'seed', 'tone', 'history', 'text'}:
+    if type(data) is not dict or set(data)-{'phase', 'heart', 'traits'} != {'seed', 'tone', 'history', 'text'}:
         raise ValueError()
     seed, tone, history, text = (data[k] for k in ('seed', 'tone', 'history', 'text'))
-    persona = role_prompt(seed, tone, data.get('phase', 0), data.get('heart', False))
+    persona = role_prompt(seed, tone, data.get('phase', 0), data.get('heart', False), data.get('traits'))
     if not isinstance(history, list) or len(history) > 12 or len(history) % 2:
         raise ValueError()
     if not isinstance(text, str) or not text.strip() or len(text) > 5000:

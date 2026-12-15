@@ -114,7 +114,7 @@ export function restoreCast(x){
 }
 export function currentPhase(s,now=Date.now()){
   const part=s.cast[s.seed]
-  if(s.seed===3&&part.phase===1&&now-part.at>=600000)return 0
+  if(s.seed===3&&part.phase===1&&now-part.at>=[1200000,900000,600000][s.studio?.cards?.[3]?.values?.[7]??2])return 0
   return part.phase
 }
 export function moment(s,step,now=Date.now()){
