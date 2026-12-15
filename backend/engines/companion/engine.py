@@ -19,7 +19,7 @@ class CompanionEngine:
     
     def __init__(self):
         self.history_limit = 20
-        self.memory_retrieval_limit = 10
+        self.memory_retrieval_limit = 6
         self.memory_extraction_interval = 5  # 每 N 轮提取记忆
     
     async def process_message(
@@ -27,6 +27,7 @@ class CompanionEngine:
         user_id: str,
         message: str,
         db,
+        *, seed: int = 0, tone: int = 0, phase: int = 0,
     ) -> Dict[str, Any]:
         """
         处理用户消息 - 完整的 V1 流程
@@ -49,6 +50,8 @@ class CompanionEngine:
         15. 更新时间轴
         """
         try:
+            # Read previous turns before inserting the current message.
+            recent_history = await self._get_recent_history(user_id, db)
             # === Step 1: 保存用户消息 ===
             user_chat = await self._save_user_message(user_id, message, db)
             
@@ -70,8 +73,7 @@ class CompanionEngine:
             # === Step 7: Insight Retrieval ===
             recent_insights = await self._get_recent_insights(user_id, db)
             
-            # === Step 8: Get Recent History ===
-            recent_history = await self._get_recent_history(user_id, db)
+
             
             # === Step 9: Prompt Builder + LLM ===
             response = await self._generate_response(
@@ -83,8 +85,10 @@ class CompanionEngine:
                 relationship_contexts=relationship_contexts,
                 timeline_entries=timeline_entries,
                 recent_insights=recent_insights,
-                recent_history=recent_history,
+                recent_history=recent_history, seed=seed, tone=tone, phase=phase,
             )
+            if not response or not response.strip():
+                raise ValueError("empty response")
             
             # === Step 10: 保存回复 ===
             assistant_chat = await self._save_assistant_message(
@@ -94,6 +98,8 @@ class CompanionEngine:
             # === Step 11: 更新信任值 ===
             trust_update = await self._update_trust(user_id, message, db)
             
+            assistant_chat.trust_score_at = trust_update["new_trust"]
+
             # === Step 12: 更新人格 ===
             persona_update = await self._update_persona(
                 user_id, message, response, emotion_result, trust_profile, db
@@ -106,7 +112,13 @@ class CompanionEngine:
             
             # === Step 14: 提取记忆 ===
             new_memory_ids = []
-            if len(recent_history) % self.memory_extraction_interval == 0:
+            from models.chat import ChatHistory
+            from sqlalchemy import select, func
+            # Both messages have been flushed. Count user turns, independent of history window.
+            turns = (await db.execute(select(func.count(ChatHistory.id)).where(
+                ChatHistory.user_id == user_id, ChatHistory.role == "user"
+            ))).scalar_one()
+            if turns and turns % self.memory_extraction_interval == 0:
                 new_memory_ids = await self._extract_memories(
                     user_id, message, response, recent_history, db
                 )
@@ -136,14 +148,10 @@ class CompanionEngine:
                 }
             }
         except Exception as e:
-            logger.error(f"处理消息失败: {e}")
-            import traceback
-            traceback.print_exc()
-            return {
-                "error": str(e),
-                "response": "抱歉，我现在有些问题，无法回复你。",
-            }
-    
+            await db.rollback()
+            logger.error("聊天事务已回滚，异常类型 %s", type(e).__name__)
+            return {"error": "chat_failed"}
+
     async def _save_user_message(self, user_id: str, message: str, db):
         """保存用户消息"""
         from models.chat import ChatHistory
@@ -248,6 +256,7 @@ class CompanionEngine:
         timeline_entries: List[Dict],
         recent_insights: List[Dict],
         recent_history: List[Dict],
+        seed: int = 0, tone: int = 0, phase: int = 0,
     ) -> str:
         """构建 Prompt 并调用 LLM"""
         from prompt.builder import prompt_builder
@@ -267,7 +276,7 @@ class CompanionEngine:
             timeline_entries=timeline_entries,
             recent_insights=recent_insights,
             emotion=emotion,
-            recent_history=recent_history,
+            recent_history=recent_history, seed=seed, tone=tone, phase=phase,
         )
         
         return await llm_service.chat_completion(
@@ -318,9 +327,9 @@ class CompanionEngine:
     async def _extract_memories(self, user_id, message, response, recent_history, db):
         """提取记忆"""
         from engines.life_memory.engine import life_memory_engine
-        conversation_parts = [f"{'用户' if h['role'] == 'user' else '清溪'}：{h['content']}" for h in recent_history[-10:]]
+        conversation_parts = [f"{'用户' if h['role'] == 'user' else '青矖'}：{h['content']}" for h in recent_history[-2 * (self.memory_extraction_interval - 1):]]
         conversation_parts.append(f"用户：{message}")
-        conversation_parts.append(f"清溪：{response}")
+        conversation_parts.append(f"青矖：{response}")
         conversation = "\n".join(conversation_parts)
         return await life_memory_engine.extract_memories_from_chat(
             conversation=conversation, user_id=user_id, db=db

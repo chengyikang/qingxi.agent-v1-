@@ -65,7 +65,7 @@ export default function TimelinePage() {
         <TimelineView userId={userId} />
       </main>
       <footer className="py-6 text-center">
-        <div className="text-xs text-qx-text-muted/50"><span className="opacity-50">QingXi V1 · 慢热型陪伴 Agent</span></div>
+        <div className="text-xs text-qx-text-muted/50"><span className="opacity-50">青矖 V3 · 慢热型陪伴 Agent</span></div>
       </footer>
     </div>
   )

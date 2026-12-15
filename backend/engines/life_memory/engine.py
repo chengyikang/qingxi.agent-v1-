@@ -7,12 +7,28 @@ Memory 不是聊天记录，Memory 是人生
 import uuid
 import json
 import logging
+import re
 from typing import Dict, List, Optional, Any
 from datetime import datetime
 
 from config import settings
 
 logger = logging.getLogger(__name__)
+
+
+def terms_for_recall(query):
+    """Bounded lexical search: Latin words or adjacent pairs of Chinese characters."""
+    tokens = re.findall(r"[a-z0-9]{2,}|[\u3400-\u9fff]+", query[:500].lower())
+    terms = {}
+    for token in tokens:
+        if token.isascii():
+            terms[token] = None
+        else:
+            for i in range(len(token) - 1):
+                pair = token[i:i+2]
+                if pair not in {"记得", "的是", "什么", "我的", "你还", "可以", "觉得", "喜欢", "我是", "我想", "知道", "最近", "以前", "今天"}:
+                    terms[pair] = None
+    return list(terms)[:12]
 
 
 class LifeMemoryEngine:
@@ -127,7 +143,9 @@ class LifeMemoryEngine:
         db.add(memory)
         await db.flush()
         
-        # 同步到向量存储
+        # SQL retrieval works without an embedding download. Vector indexing is opt-in.
+        if not settings.ENABLE_VECTOR_INDEX:
+            return memory_id
         try:
             from memory.vector_store import vector_store
             vector_store.add_memory(
@@ -220,10 +238,16 @@ class LifeMemoryEngine:
         if category:
             conditions.append(Memory.category == category)
         
-        stmt = select(Memory).where(
-            and_(*conditions)
-        ).order_by(
-            desc(Memory.importance), desc(Memory.confidence), desc(Memory.created_at)
+        from sqlalchemy import case, func
+        terms = terms_for_recall(query or "")
+        priority = []
+        if terms:
+            overlap = sum(case((func.lower(Memory.content).contains(word), 1), else_=0)
+                          for word in terms)
+            priority.append(desc(overlap))
+        stmt = select(Memory).where(and_(*conditions)).order_by(
+            *priority, desc(Memory.importance), desc(Memory.confidence),
+            desc(Memory.created_at), Memory.id
         ).limit(limit)
         
         result = await db.execute(stmt)

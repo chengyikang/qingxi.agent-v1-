@@ -65,6 +65,9 @@ class EmotionAnalyzer:
             return "neutral", 0.5
         
         message_lower = message.lower()
+        for negation in ("不开心", "不高兴", "不快乐", "unhappy"):
+            if negation in message_lower:
+                return "sad", 0.7
         scores: Dict[str, int] = {}
         for emotion, keywords in EMOTION_KEYWORDS.items():
             scores[emotion] = sum(1 for kw in keywords if kw in message_lower)

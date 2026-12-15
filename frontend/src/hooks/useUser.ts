@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from 'react'
 import { User, UseUserReturn } from '@/types'
 import { createUser, getUserProfile } from '@/services/api'
 
-const STORAGE_KEY = 'qingxi_user_id'
+const STORAGE_KEY = process.env.NEXT_PUBLIC_USE_MOCK === 'true' ? 'qingxi_mock_user_id' : 'qingxi_user_id'
 
 export function useUser(): UseUserReturn {
   const [userId, setUserId] = useState<string | null>(null)
@@ -16,20 +16,16 @@ export function useUser(): UseUserReturn {
   const [error, setError] = useState<string | null>(null)
   const initRef = useRef(false)
 
+  // Only a definite 404 means the old profile has disappeared.
   const validateUser = async (id: string): Promise<boolean> => {
     try {
       const profile = await getUserProfile(id)
-      if (profile && profile.id) {
-        setUser(profile)
-        setUserId(id)
-        return true
-      }
-      if (typeof window !== 'undefined') localStorage.removeItem(STORAGE_KEY)
-      return false
+      setUser(profile)
+      setUserId(id)
+      return true
     } catch (err) {
-      console.error('验证用户失败:', err)
-      if (typeof window !== 'undefined') localStorage.removeItem(STORAGE_KEY)
-      return false
+      if (err instanceof Error && err.message === 'USER_NOT_FOUND') return false
+      throw err
     }
   }
 
@@ -75,7 +71,7 @@ export function useUser(): UseUserReturn {
         }
       } catch (err) {
         console.error('用户初始化异常:', err)
-        setError('初始化失败，请刷新页面')
+        setError('暂时连不上服务。已保留原有账号，可以重试。')
       } finally {
         setLoading(false)
       }

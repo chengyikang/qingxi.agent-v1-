@@ -44,7 +44,21 @@ class Settings(BaseSettings):
     """应用配置类"""
     
     # 数据库配置
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/qingxi"
+    DATABASE_URL: str = ""
+    POSTGRES_USER: str = ""
+    POSTGRES_PASSWORD: str = ""
+    POSTGRES_HOST: str = "localhost"
+    POSTGRES_DB: str = "qingxi"
+
+    def get_database_url(self):
+        if self.DATABASE_URL:
+            return self.DATABASE_URL
+        if not self.POSTGRES_USER or not self.POSTGRES_PASSWORD:
+            raise ValueError("请先在本地 .env 配置数据库用户名和密码")
+        from sqlalchemy.engine import URL
+        return URL.create("postgresql+asyncpg", username=self.POSTGRES_USER,
+                          password=self.POSTGRES_PASSWORD, host=self.POSTGRES_HOST,
+                          port=5432, database=self.POSTGRES_DB)
     
     # LLM 提供商配置
     LLM_PROVIDER: str = "openai"
@@ -58,15 +72,16 @@ class Settings(BaseSettings):
     OPENAI_BASE_URL: str = ""
     
     # ChromaDB 配置
+    ENABLE_VECTOR_INDEX: bool = False
     CHROMA_PERSIST_DIR: str = "./chroma_data"
     
     # CORS 配置
-    CORS_ORIGINS: List[str] = ["*"]
+    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
     
     # 应用配置
-    APP_NAME: str = "QingXi V1"
-    APP_VERSION: str = "1.0.0"
-    DEBUG: bool = True
+    APP_NAME: str = "Qingxi · 青矖"
+    APP_VERSION: str = "4.0.0"
+    DEBUG: bool = False
     
     # 分页配置
     DEFAULT_PAGE_SIZE: int = 50
@@ -143,6 +158,7 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = True
+        extra = "ignore"
 
 
 settings = Settings()

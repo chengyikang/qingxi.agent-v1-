@@ -1,0 +1,12 @@
+
+#qingxi .qx-starter{max-width:736px;margin:24px auto;padding:clamp(14px,4vw,28px);background:#fff;border-radius:20px;border:1px solid #e0ebe1;line-height:1.6;color:#1b443c}
+#qingxi .qx-starter h1{margin:0;font-size:22px}
+#qingxi .qx-starter p{color:#52675e;font-size:14px;margin:8px 0 16px}
+#qingxi .qx-starter input{accent-color:#14735e}
+#qingxi .qx-starter label{margin-right:12px;cursor:pointer;font-size:14px}
+#qingxi .qx-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0 0}
+#qingxi .qx-previews figure{margin:0;background:#f4f6ef;overflow:hidden;border-radius:12px;text-align:center}
+#qingxi .qx-previews figcaption{font-weight:600;padding:6px;font-size:13px}
+#qingxi .qx-previews .v4-art{display:none}
+#qingxi #steady:checked~.qx-previews .v4-phase-0,#qingxi #special:checked~.qx-previews .v4-phase-1,#qingxi #smiles:checked~.qx-previews .v4-phase-2{display:block}
+@media(max-width:470px){#qingxi .qx-previews{grid-template-columns:1fr 1fr}}

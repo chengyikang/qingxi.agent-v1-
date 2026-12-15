@@ -1,0 +1,132 @@
+// Requires Playwright and Chromium. Override the browser path via CHROME_PATH.
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const {join}=require('node:path')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({headless:true,downloadsPath:process.env.QX_SHOTS,executablePath:process.env.CHROME_PATH||undefined})
+ try{
+  const p=await browser.newPage({viewport:{width:1366,height:790},acceptDownloads:true})
+  p.setDefaultTimeout(5000)
+  const errors=[],network=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('request',r=>{if(r.url().startsWith('http'))network.push(r.url())})
+  p.on('dialog',d=>d.accept())
+  await p.goto(pathToFileURL(join(__dirname,'../Qingxi_v4.html')).href)
+  const a=(key)=>p.locator('[data-action="'+key+'"]').first()
+  const shot=async name=>{if(process.env.QX_SHOTS)await p.screenshot({path:join(process.env.QX_SHOTS,name+'.png'),fullPage:true})}
+  const send=async message=>{
+    await p.fill('textarea',message);await p.press('textarea','Enter')
+    await p.waitForSelector('.qx-typing',{state:'detached'})
+    await p.waitForSelector('textarea:enabled')
+  }
+  for(const [width,height] of [[320,642],[390,844],[768,900],[1366,790]]){
+    await p.setViewportSize({width,height})
+    assert.equal(await p.evaluate(()=>document.body.scrollWidth),width)
+    await a('tea').click()
+    await a('pet').click()
+  }
+  await a('settings').click()
+  await p.fill('input[name="name"]','小舟')
+  await p.locator('.qx-styles label').last().click()
+  await p.locator('.qx-options button[type=submit]').click()
+  await p.selectOption('#qx-mode','1')
+  await send('今天不开心')
+  await send('记住我喜欢桂花')
+  await p.reload()
+  assert.equal(await p.inputValue('#qx-mode'),'1')
+  await send('你还记得什么？')
+  assert.match(await p.locator('.qx-bubble').last().innerText(),/桂花/)
+  await send('<img src=x onerror="alert(1)">')
+  assert.equal(await p.locator('img').count(),0)
+  await p.fill('textarea','留一条草稿')
+  await a('train').click()
+  await shot('story')
+  for(let n=0;n<6;n++){
+    if(n===1||n===2||n===4)await shot('chapter'+n)
+    await p.locator('[data-action="choose"]').nth(n%3).click()
+    await p.waitForSelector('.qx-reward')
+    if(n===1)await p.reload()
+    await a('train').click()
+  }
+  await p.waitForSelector('.qx-sign')
+  await shot('ending')
+  await a('book').click()
+  assert.equal(await p.locator('[data-action="review"]').count(),6)
+  await p.fill('.qx-new input','新的便签')
+  await p.press('.qx-new input','Enter')
+  assert.equal(await p.locator('.qx-note').count(),2)
+  await shot('book')
+  await a('unpin').click()
+  await a('review').click()
+  await p.waitForSelector('.qx-reward')
+  await a('discuss').click()
+  assert.match(await p.inputValue('textarea'),/慢一班的晚霞/)
+  await p.press('textarea','Enter')
+  await p.waitForSelector('textarea:enabled')
+  assert.match(await p.locator('.qx-bubble').last().innerText(),/十七分钟/)
+  await a('settings').click()
+  const file=p.waitForEvent('download')
+  await a('export').click()
+  const download=await file
+  const path=await download.path()
+  await a('reset').click()
+  assert.equal(await p.locator('.qx-msg').count(),1)
+  await a('settings').click()
+  await p.setInputFiles('#qx-file',path)
+  await p.waitForSelector('textarea')
+  await p.setViewportSize({width:390,height:844})
+  await a('book').click()
+  await shot('mobilebook')
+  assert.equal(await p.locator('[data-action="review"]').count(),6)
+  await a('train').click()
+  await a('resetStory').click()
+  assert.equal(await p.locator('[data-action="choose"]').count(),3)
+  await a('chat').click()
+  assert.equal(await p.locator('.qx-msg').count(),10)
+  await a('chip').click()
+  const draft=await p.inputValue('textarea')
+  await a('book').click();await a('chat').click()
+  assert.equal(await p.inputValue('textarea'),draft)
+  assert.equal(await p.evaluate(()=>document.body.scrollWidth),390)
+  // Mount a second instance with a stub using the same interface as Next.js.
+  await p.evaluate(()=>{
+    const offline=document.getElementById('qingxi');offline.id='offline-test';offline.hidden=true
+    const host=document.createElement('div');host.id='qingxi';host.dataset.connected='yes'
+    document.body.append(host)
+    window.calls=[]
+    window.endConnected=mount(host,{
+      userId:'test-profile',
+      history:async()=>[{role:'assistant',content:'历史记录',created_at:'2025-04-12T04:21:00Z'}],
+      trust:async()=>({trust_score:116}),
+      send:async(text,preferences)=>{
+        window.calls.push({text,preferences})
+        if(text==='通讯失败')throw Error('outage')
+        return {reply:'收到',score:128}
+      }
+    })
+  })
+  const online=p.locator('[data-connected=yes]')
+  await online.locator('textarea:enabled').waitFor()
+  await online.locator('select').selectOption('2')
+  await online.locator('textarea').fill('你好')
+  await online.locator('textarea').press('Enter')
+  assert.equal(await online.locator('.qx-bubble').last().innerText(),'收到')
+  assert.match(await online.locator('.qx-bond').innerText(),/128/)
+  assert.equal(await p.evaluate(()=>window.calls[0].preferences.tone),2)
+  assert.equal(await p.evaluate(()=>window.calls[0].preferences.seed),3)
+  assert.equal(await p.evaluate(()=>window.calls[0].preferences.phase),0)
+  await online.locator('[data-action=special]').click()
+  await online.locator('.v4-portrait .v4-phase-1').waitFor()
+  assert.equal(await p.evaluate(()=>window.calls.length),1)
+  await online.locator('textarea').fill('通讯失败')
+  await online.locator('textarea').press('Enter')
+  assert.equal(await online.locator('textarea').inputValue(),'通讯失败')
+  assert.equal(await online.locator('.qx-bubble').count(),3)
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('qingxi.v4.server.test-profile')).messages.length),0)
+  await p.evaluate(()=>window.endConnected())
+  assert.deepEqual(errors,[])
+  assert.deepEqual(network,[])
+  console.log('PASS browser: 4 widths, settings, chat, recall, reload, six chapters, review, notes, export, reset, import, draft, simulated remote success & failure, no outbound requests')
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

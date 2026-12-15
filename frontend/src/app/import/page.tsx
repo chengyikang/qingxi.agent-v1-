@@ -189,8 +189,8 @@ export default function ImportPage() {
         <p className="text-sm text-qx-text-muted mt-2">
           把你的聊天记录、日记、笔记交给我，让我更了解你一些
         </p>
-        <p className="text-xs text-qx-text-muted/50 mt-1">
-          （◕‿◕✿）我会认真读的
+        <p className="text-xs text-qx-text-secondary mt-1">
+          模型解析会将部分文字发送给你配置的服务商。请先删去敏感内容，确认有权使用这些资料。
         </p>
       </div>
 
@@ -552,7 +552,7 @@ export default function ImportPage() {
       {/* 底部提示 */}
       <div className="text-center py-4">
         <p className="text-xs text-qx-text-muted/50">
-          所有数据仅保存在你的本地数据库中，不会被上传到其他地方
+          导入结果保存在后端数据库中，后续聊天可能引用相关内容。
         </p>
       </div>
     </div>

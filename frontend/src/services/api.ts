@@ -3,7 +3,7 @@
  * 负责与后端V1 API的所有交互，包含V1新模块接口
  */
 
-import {
+import type {
   User,
   ChatMessage,
   TrustProfile,
@@ -23,7 +23,7 @@ import {
 } from '@/types'
 
 // API基础URL
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || ''
 
 // 是否使用Mock数据
 const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === 'true'
@@ -39,6 +39,7 @@ let mockEmotionHistory: { date: string; emotion: string }[] = []
  * 从后端统一响应 {ok, data} 中提取 data
  */
 function extractData<T>(result: any): T {
+  if (result?.ok === false) throw new Error('请求未完成，请检查服务配置')
   if (result && typeof result === 'object' && 'ok' in result && 'data' in result) {
     return result.data as T
   }
@@ -52,9 +53,9 @@ function generateId(): string {
 
 /** 获取关系阶段 */
 function getRelationshipStage(score: number): RelationshipStage {
-  if (score >= 750) return 'confidant'
-  if (score >= 500) return 'friend'
-  if (score >= 250) return 'acquaintance'
+  if (score >= 600) return 'confidant'
+  if (score >= 300) return 'friend'
+  if (score >= 100) return 'acquaintance'
   return 'stranger'
 }
 
@@ -130,15 +131,19 @@ export async function getUserProfile(userId: string): Promise<User> {
     }
   }
   const response = await fetch(`${API_BASE}/api/user/profile?user_id=${userId}`)
+  if (response.status === 404) throw new Error('USER_NOT_FOUND')
   if (!response.ok) throw new Error('获取用户资料失败')
   const result = await response.json()
-  return extractData<User>(result)
+  const profile = extractData<User & {user_id?: string}>(result)
+  const id = profile.id || profile.user_id
+  if (id !== userId) throw new Error('用户信息不匹配')
+  return { ...profile, id }
 }
 
 // ==================== 聊天 API ====================
 
 /** 发送聊天消息 */
-export async function sendMessage(userId: string, message: string): Promise<SendMessageResponse> {
+export async function sendMessage(userId: string, message: string, preferences?: {tone:number;seed:number;phase?:number}): Promise<SendMessageResponse> {
   if (USE_MOCK) {
     const responses = [
       '嗯，我听到了。',
@@ -168,13 +173,14 @@ export async function sendMessage(userId: string, message: string): Promise<Send
   const response = await fetch(`${API_BASE}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ user_id: userId, message }),
+    body: JSON.stringify({ user_id: userId, message, ...preferences }),
   })
   if (!response.ok) throw new Error('发送消息失败')
   const result = await response.json()
   const data = extractData<any>(result)
   return {
     reply: data.response || data.reply || '',
+    score: data.trust_update?.new_trust ?? data.context?.trust_score,
     trust_change: data.trust_update?.growth || data.trust_change || 0,
     emotion: data.emotion?.emotion || data.emotion || 'neutral',
     confidence: data.emotion?.confidence || data.confidence || 0.5
@@ -206,7 +212,8 @@ export async function getTrust(userId: string): Promise<TrustProfile> {
   const response = await fetch(`${API_BASE}/api/trust?user_id=${userId}`)
   if (!response.ok) throw new Error('获取信任信息失败')
   const result = await response.json()
-  return extractData<TrustProfile>(result)
+  const data = extractData<TrustProfile>(result)
+  return {...data, relationship_stage: getRelationshipStage(data.trust_score)}
 }
 
 // ==================== 记忆 API（V1 升级）====================
@@ -300,7 +307,9 @@ export async function getDashboard(userId: string): Promise<DashboardData> {
   const response = await fetch(`${API_BASE}/api/dashboard?user_id=${userId}`)
   if (!response.ok) throw new Error('获取Dashboard数据失败')
   const result = await response.json()
-  return extractData<DashboardData>(result)
+  const data = extractData<DashboardData>(result)
+  return {...data, relationship_stage:getRelationshipStage(data.trust_score),
+    emotion_trend:data.emotion_trend ?? [],trust_growth_curve:data.trust_growth_curve ?? []}
 }
 
 /** 获取分析数据 */
@@ -408,10 +417,10 @@ export async function getInsights(userId: string, insightType?: string): Promise
 
 /** 生成周洞察 */
 export async function generateWeeklyInsight(userId: string): Promise<any> {
-  const response = await fetch(`${API_BASE}/api/insight/generate/weekly`, {
+  const response = await fetch(`${API_BASE}/api/insight/generate/weekly?user_id=${encodeURIComponent(userId)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ user_id: userId }),
+
   })
   if (!response.ok) throw new Error('生成周洞察失败')
   const result = await response.json()
@@ -445,10 +454,10 @@ export async function getReflections(userId: string, reflectionType?: string): P
 
 /** 生成周回顾 */
 export async function generateWeeklyReflection(userId: string): Promise<any> {
-  const response = await fetch(`${API_BASE}/api/reflection/generate/weekly`, {
+  const response = await fetch(`${API_BASE}/api/reflection/generate/weekly?user_id=${encodeURIComponent(userId)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ user_id: userId }),
+
   })
   if (!response.ok) throw new Error('生成周回顾失败')
   const result = await response.json()

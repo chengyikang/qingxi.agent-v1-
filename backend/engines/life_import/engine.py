@@ -91,7 +91,7 @@ class LifeImportEngine:
         """读取文本文件"""
         try:
             # 尝试多种编码
-            for encoding in ["utf-8", "gbk", "gb2312", "utf-16"]:
+            for encoding in ["utf-8-sig", "gbk", "gb2312", "utf-16"]:
                 try:
                     content = path.read_text(encoding=encoding)
                     break

@@ -243,8 +243,9 @@ delta 范围: -0.1 到 0.1。只返回 JSON。"""
         persona = result.scalar_one_or_none()
         
         if not persona:
-            return {}
-        
+            await self.create_initial_persona(user_id, db)
+            persona = (await db.execute(stmt)).scalar_one()
+
         # 从解析数据中提取人格信息
         if parsed_data.get("interests"):
             existing = persona.preferences_topics or []

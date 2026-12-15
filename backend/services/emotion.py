@@ -58,7 +58,7 @@ class EmotionService:
             EmotionLog.user_id == user_id
         ).group_by(EmotionLog.emotion).order_by(desc("count")).limit(1)
         result = await db.execute(stmt)
-        row = result.scalar_one_or_none()
+        row = result.first()
         dominant = row.emotion if row else "neutral"
         return {"dominant_emotion": dominant, "weekly_trend": trend, "needs_attention": dominant in ["sad", "anxious", "angry", "lonely"]}
 

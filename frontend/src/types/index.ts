@@ -26,6 +26,7 @@ export interface ChatMessage {
 
 export interface SendMessageResponse {
   reply: string
+  score?: number
   trust_change: number
   emotion: string
   confidence: number
@@ -315,9 +316,9 @@ export const RELATIONSHIP_STAGE_CONFIG: Record<RelationshipStage, {
 
 export const TRUST_STAGE_THRESHOLDS = {
   stranger: 0,
-  acquaintance: 250,
-  friend: 500,
-  confidant: 750
+  acquaintance: 100,
+  friend: 300,
+  confidant: 600
 }
 
 // ==================== 情绪配置 ====================

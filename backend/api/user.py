@@ -28,7 +28,7 @@ async def create_user(nickname: Optional[str] = None, db: AsyncSession = Depends
         return ok({"user_id": user_id, "nickname": nickname, "created_at": now.isoformat()})
     except Exception as e:
         await db.rollback()
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="创建用户失败")
 
 @router.get("/profile")
 async def get_user_profile(user_id: str, db: AsyncSession = Depends(get_db)):
@@ -37,7 +37,7 @@ async def get_user_profile(user_id: str, db: AsyncSession = Depends(get_db)):
     user = result.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=404, detail="用户不存在")
-    return ok({"user_id": user.id, "nickname": user.nickname, "created_at": user.created_at.isoformat(), "last_active_at": user.last_active_at.isoformat()})
+    return ok({"id": user.id, "user_id": user.id, "nickname": user.nickname, "created_at": user.created_at.isoformat()+"Z", "last_active_at": user.last_active_at.isoformat()+"Z"})
 
 @router.put("/nickname")
 async def update_nickname(user_id: str, nickname: str, db: AsyncSession = Depends(get_db)):

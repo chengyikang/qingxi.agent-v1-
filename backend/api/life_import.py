@@ -16,6 +16,9 @@ from engines.persona.engine import persona_engine
 from engines.life_memory.engine import life_memory_engine
 from api._helpers import ok, err
 import uuid
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from config import settings
 from datetime import datetime
 
 router = APIRouter(prefix="/api/life-import", tags=["Life Import"])
@@ -119,6 +122,7 @@ async def import_from_text(request: ImportTextRequest, db = Depends(get_db)):
             pass  # 人格更新失败不影响导入
         
         # 更新导入记录
+        import_record.source_type = result.get("source_type") or request.source_type
         import_record.status = "completed"
         import_record.parsed_data = parsed_data
         import_record.extracted_memory_count = len(memory_ids)
@@ -135,7 +139,8 @@ async def import_from_text(request: ImportTextRequest, db = Depends(get_db)):
             "events_created": len(event_ids),
         })
     except Exception as e:
-        return err(str(e))
+        await db.rollback()
+        return err("资料解析失败")
 
 @router.post("/file")
 async def import_from_file(
@@ -144,19 +149,24 @@ async def import_from_file(
     db = Depends(get_db),
 ):
     """从文件导入人生资料"""
-    try:
-        content = (await file.read()).decode("utf-8")
-        return await import_from_text(
-            ImportTextRequest(
-                user_id=user_id,
-                content=content,
-                source_type="auto",
-                file_name=file.filename or "",
-            ),
-            db=db,
-        )
-    except Exception as e:
-        return err(str(e))
+    suffix = Path(file.filename or "").suffix.lower()
+    if suffix not in life_import_engine.SUPPORTED_EXTENSIONS:
+        raise HTTPException(415, detail="请选择 TXT、Markdown、PDF 或 DOCX 文件")
+    limit = settings.MAX_IMPORT_FILE_SIZE_MB * 1024 * 1024
+    raw = await file.read(limit + 1)
+    if len(raw) > limit:
+        raise HTTPException(413, detail="文件过大")
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / ("source" + suffix)
+        path.write_bytes(raw)
+        parsed = await life_import_engine.read_file(str(path))
+    content = parsed.get("content", "").strip()
+    if not content:
+        raise HTTPException(422, detail="没有可读取的文字，请使用文字版文件")
+    return await import_from_text(ImportTextRequest(
+        user_id=user_id, content=content, source_type="auto",
+        file_name=file.filename or ""
+    ), db=db)
 
 @router.get("/history")
 async def get_import_history(user_id: str, limit: int = 20, db = Depends(get_db)):

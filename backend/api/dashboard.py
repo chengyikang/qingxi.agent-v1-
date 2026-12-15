@@ -135,7 +135,21 @@ async def get_dashboard(user_id: str, db: AsyncSession = Depends(get_db)):
     # 简化：返回当前值和阶段进度
     trust_progress = trust_service.get_stage_progress(trust_score) if trust else {}
     
+    trend = []
+    for point in emotion_summary["weekly_trend"]:
+        values = {k: v for k, v in point.items() if k not in ("date", "total")}
+        if values:
+            trend.append({"date": point["date"], "emotion": max(values, key=values.get)})
+    dates = func.date(ChatHistory.created_at)
+    scores = await db.execute(select(dates, func.max(ChatHistory.trust_score_at)).where(
+        ChatHistory.user_id == user_id, ChatHistory.trust_score_at.is_not(None),
+        ChatHistory.created_at >= now - timedelta(days=30)
+    ).group_by(dates).order_by(dates))
+    curve = {str(d): score for d, score in scores.all()}
+    curve[now.date().isoformat()] = trust_score
     return ok({
+        "emotion_trend": trend,
+        "trust_growth_curve": [{"date": d, "score": score} for d, score in curve.items()],
         # V0 兼容
         "relationship_stage": rel_stage,
         "trust_score": trust_score,

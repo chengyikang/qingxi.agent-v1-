@@ -277,6 +277,7 @@ class InsightEngine:
                 "summary": i.summary,
                 "category": i.category,
                 "confidence": i.confidence,
+                "based_on_count": len(i.observations or []),
                 "period_start": i.period_start.isoformat(),
                 "period_end": i.period_end.isoformat(),
                 "created_at": i.created_at.isoformat(),

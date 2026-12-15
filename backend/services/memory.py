@@ -4,7 +4,6 @@ from typing import List, Dict, Optional, Any
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
 from models.memory import Memory
-from memory.vector_store import vector_store
 from engines.life_memory.engine import life_memory_engine
 
 
@@ -21,6 +20,7 @@ class MemoryService:
         )
     
     async def retrieve_memories(self, user_id, query, limit=5, category=None):
+        from memory.vector_store import vector_store
         return vector_store.search_memories(user_id=user_id, query=query, n_results=limit, category=category)
     
     async def get_user_memories(self, user_id, db, limit=50):

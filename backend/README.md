@@ -32,7 +32,8 @@ pip install -r requirements.txt
 
 # 配置环境
 cp .env.example .env
-# 编辑 .env 设置 LLM_API_KEY
+# 编辑本地 .env，设置 POSTGRES_USER、POSTGRES_PASSWORD 和 LLM_API_KEY
+# 单独启动后端时默认连接 localhost:5432 的 qingxi 数据库。已有 DATABASE_URL 的环境会优先使用该地址。
 
 # 启动
 uvicorn main:app --reload --port 8000

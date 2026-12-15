@@ -1,0 +1,11 @@
+.env
+.env.local
+ai.env
+*.log
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+chroma_data/
+Qingxi-*.json

@@ -26,7 +26,7 @@ class LLMService:
             logger.warning(f"LLM API Key 未配置！提供商: {self._provider}")
             self._initialized = True
             return
-        self._client = AsyncOpenAI(api_key=api_key, base_url=base_url if base_url else None)
+        self._client = AsyncOpenAI(timeout=45.0, max_retries=0, api_key=api_key, base_url=base_url if base_url else None)
         self._initialized = True
         logger.info(f"LLM 已初始化 - 提供商: {self._provider}, 模型: {self._model}")
     

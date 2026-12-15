@@ -2,16 +2,15 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 /**
- * QingXi V1 根布局
+ * 青矖 · Qingxi V4 根布局
  */
 
 export const metadata: Metadata = {
-  title: 'QingXi V1 - 慢热型陪伴 Agent',
-  description: '通过长期真诚交流建立信任，逐步开放人格的 AI 陪伴者。V1 支持人生记忆、时间轴、洞察、反思等模块。',
+  title: '青矖 · 同桌 V4',
+  description: '六种性格的青矖和小芽猫，陪你聊天、自习、重温放学后的故事。',
   keywords: ['AI', '陪伴', '慢热', '信任', '情感', '人生记忆', '时间轴'],
   authors: [{ name: 'QingXi Team' }],
-  themeColor: '#0f172a',
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
