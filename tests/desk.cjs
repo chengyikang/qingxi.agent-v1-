@@ -4,7 +4,7 @@ const fs=require('node:fs')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {chromium}=require('playwright')
-const file=join(__dirname,'../Qingxi_v4.html')
+const file=join(__dirname,'../offline/Qingxi_v4.html')
 ;(async()=>{
  const browser=await chromium.launch({headless:true,downloadsPath:process.env.QX_SHOTS,executablePath:process.env.CHROME_PATH||undefined})
  try{

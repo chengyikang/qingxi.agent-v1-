@@ -1,48 +1,35 @@
-# QingXi V1 Backend
+# 青矖 V4 · FastAPI 后端
 
-**理解用户人生的陪伴 Agent**
+[版本首页](../README.md) · [部署配置](../docs/setup.md#docker) · [源码索引](../docs/development.md)
 
-## V1 核心模块
+运行离线页面无需启动后端。完整版从 [main.py](main.py) 加载路由，用 PostgreSQL 保留用户、聊天和记忆数据。
 
-| Module | 引擎 | 说明 |
-|--------|------|------|
-| Module 01 | LifeImportEngine | 用户人生资料导入 |
-| Module 02 | LifeParserEngine | 理解导入内容，提取结构化人生数据 |
-| Module 03 | PersonaEngine | 数字人格（持续成长） |
-| Module 04 | LifeMemoryEngine | 6层人生记忆 |
-| Module 05 | RelationshipEngine | 关系引擎（Trust + 共同经历） |
-| Module 06 | CompanionEngine | 产品大脑，协调所有模块 |
-| Module 07 | InsightEngine | 洞察引擎（观察用户） |
-| Module 08 | ReflectionEngine | 反思引擎（陪伴成长） |
+## 一次聊天经过哪些文件？
 
-## 6层记忆系统
+1. [聊天路由](api/chat.py) 接收用户消息、性格和互动状态。
+2. [聊天服务](services/chat.py) 把请求交给 [CompanionEngine](engines/companion/engine.py)。引擎读取上下文，组织回复，并处理状态更新。
+3. [提示构建](prompt/builder.py) 组合角色、历史、画像和相关记忆。[模型服务](services/llm.py) 负责调用配置的提供商。
 
-1. **Identity 身份层**: 核心身份信息
-2. **Preference 偏好层**: 喜好和习惯
-3. **Relationship 关系层**: 与他人的关系
-4. **Life Event 事件层**: 重要人生事件
-5. **Emotion 情绪层**: 情绪模式和特点
-6. **Growth 成长层**: 成长经历和感悟
+| 子系统 | 实现 |
+| --- | --- |
+| 资料导入与解析 | [导入](engines/life_import/engine.py) · [解析](engines/life_parser/engine.py) |
+| 用户画像与六层记忆 | [画像](engines/persona/engine.py) · [记忆](engines/life_memory/engine.py) |
+| 信任与共同经历 | [关系](engines/relationship/engine.py) · [信任分](services/trust.py) |
+| 洞察与回顾 | [洞察](engines/insight/engine.py) · [回顾](engines/reflection/engine.py) |
 
-## 快速启动
+记忆分为身份、偏好、关系、事件、情绪和成长六类。具体数据库字段见 [models/](models/)。
+
+手动生成洞察或回顾时，可从 [洞察路由](api/insight.py) 和 [回顾路由](api/reflection.py) 追踪。
+
+## 单独运行后端
+
+使用 Python 3.11，在 `backend/` 目录中安装依赖。准备可用的 PostgreSQL 数据库，首次运行时复制 [.env.example](.env.example) 为 `.env`。填写本地数据库账号、密码和模型配置。默认连接本机 5432 端口的 `qingxi` 数据库。若提供 `DATABASE_URL`，则优先使用该地址。
 
 ```bash
-# 安装依赖
-pip install -r requirements.txt
-
-# 配置环境
-cp .env.example .env
-# 编辑本地 .env，设置 POSTGRES_USER、POSTGRES_PASSWORD 和 LLM_API_KEY
-# 单独启动后端时默认连接 localhost:5432 的 qingxi 数据库。已有 DATABASE_URL 的环境会优先使用该地址。
-
-# 启动
-uvicorn main:app --reload --port 8000
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
 ```
 
-## API 文档
+启动后访问 [交互式 API 文档](http://127.0.0.1:8000/docs)。项目按浏览器 ID 区分用户，适合单人本机使用，请勿直接将服务公开到互联网。
 
-启动后访问: http://localhost:8000/docs
-
-## V0 兼容
-
-所有 V0 API 完全兼容，可渐进式升级。
+[原版升级方案](UPGRADE_PLAN.md) 保留了早期架构和 V0 兼容设计。

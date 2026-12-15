@@ -1,11 +1,21 @@
-# 4.0.0 · 青矖与小芽
+# 版本记录
+
+[返回 V4 首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
+
+## 2026-12-15 · 目录调整
+
+- 两个单文件成品移至 [offline/](offline/)，玩法与立绘保持不变。更新前请在旧文件导出存档。
+- 模型启动器移至 [launcher/](launcher/)，从根目录运行 `python -m launcher.start_ai`，仍读取根目录的 `ai.env`。
+- [玩法](docs/play.md)、[部署](docs/setup.md)、[源码索引](docs/development.md) 分开维护。
+
+## 4.0.0 · 青矖与小芽
 
 - 青矖的形象改为抱着小芽的少女。六种性格各有三张立绘，切换前可以预览完整互动。
 - 增加傲娇、三无、元气，扩展慢热、好奇、俏皮。各自拥有互动进展、日常台词和回忆簿片段。
 - 保留旧版小猫图标、自习室、六章校园故事、约定和存档。支持读入 V2、V3、V4 的备份。
 - 轻量模型与完整版均支持六种性格和三个互动阶段。新增角色与浏览器测试。
 
-# 3.0.0 · 同桌
+## 3.0.0 · 同桌
 
 - 增加自习室、三种像素场景、可选雨声、计时恢复、心情记录和七天回顾。
 - 支持聊天约定、改期、完成记录与本地回想。
@@ -14,7 +24,7 @@
 - 新增 Python 标准库本机启动方式，独立于 Docker。模型对话每次手动启用，默认关闭。
 - 补充 V3 存档、计时、来信、浏览器操作和模拟模型测试。
 
-# 2.0.0 · 放学后
+## 2.0.0 · 放学后
 
 - 新增像素伙伴、三种性格、三种聊天方式、六章校园选择、三种结局和回忆簿。
 - 新增可单文件运行的离线版。允许导出、导入及清除本地存档，区分服务端账号。
@@ -23,22 +33,22 @@
 - 接通 PDF 与 DOCX 文字读取路径，调整用户首次导入时的画像创建流程和资料使用提示。
 - 补充 Docker 构建的 public 目录，修正 CORS 格式和容器代理地址。保留原有次级页面。
 
-# QingXi.agent V1 - 修复版本
+## QingXi.agent V1 - 修复版本
 
-## 修复内容
+### 修复内容
 
-### 1. Frontend Dockerfile - npm镜像加速
+#### 1. Frontend Dockerfile - npm镜像加速
 - npm install 和 npm run build 前添加淘宝镜像源
 - 解决国内环境 npm install 超时问题（1131s -> 预计60s内）
 
-### 2. 完整项目文件（107个源文件）
+#### 2. 完整项目文件（107个源文件）
 - 后端 engines 模块：companion / insight / life_import / life_memory / life_parser / persona / reflection / relationship
 - 后端 API 路由：含 insight / life_import / life_profile / persona / reflection / relationship / timeline
 - 前端页面：import / insight / reflection / timeline
 - 前端组件：InsightCard / PersonaPanel / ReflectionView / TimelineView
 - 工具：kaomoji 颜文字系统
 
-## 部署
+### 部署
 ```powershell
 cd Qingxi.agent_v1
 docker compose up -d --build

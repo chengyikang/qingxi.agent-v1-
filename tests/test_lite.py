@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import start_ai as ai
+from launcher import start_ai as ai
 
 BODY = dict(text='你好', tone=1, seed=2, history=[dict(role='user', content='我今天很累'), dict(role='assistant', content='我在。')])
 with TemporaryDirectory() as tmp:
@@ -30,7 +30,7 @@ with TemporaryDirectory() as tmp:
 page = ai.render_page(cfg)
 assert b"connect-src 'self'" in page and b'/*LOCAL_PROVIDER*/' not in page
 assert b'abc</script>' not in page and cfg.key.encode() not in page and cfg.key not in repr(cfg)
-assert b"connect-src 'none'" in (ai.ROOT / 'Qingxi_v4.html').read_bytes()
+assert b"connect-src 'none'" in (ai.ROOT / 'offline' / 'Qingxi_v4.html').read_bytes()
 assert ai.messages(BODY)[1:-1] == BODY['history']
 for seed, name in enumerate(('慢热系','好奇系','俏皮系','傲娇系','三无系','元气系')):
     prompts = {ai.messages(dict(BODY, seed=seed, phase=p))[0]['content'] for p in range(3)}

@@ -56,7 +56,9 @@ mount(document.getElementById('qingxi'),null,/*LOCAL_PROVIDER*/null)
 
 
 if __name__ == '__main__':
+    output = BASE / 'offline'
+    output.mkdir(exist_ok=True)
     for lite in (False, True):
-        out = BASE / ('Qingxi_v4_lite.html' if lite else 'Qingxi_v4.html')
+        out = output / ('Qingxi_v4_lite.html' if lite else 'Qingxi_v4.html')
         out.write_bytes(render(lite).encode('utf-8'))
         print(out.name, out.stat().st_size)

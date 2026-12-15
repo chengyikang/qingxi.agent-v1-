@@ -1,0 +1,54 @@
+# V4 · 源码索引与开发
+
+[返回首页](../README.md) · [运行配置](setup.md) · [更新记录](../CHANGELOG.md)
+
+先看 [前端入口](../frontend/src/app/page.tsx)。Next.js 首页把聊天和界面交给 [app.mjs](../frontend/src/companion/app.mjs) 的 `mount`。两个离线版也使用这个入口，构建时会把脚本、样式和立绘打包到同一个 HTML 中。
+
+## 按任务找源码
+
+| 想改什么 | 从这里读 | 关联文件 |
+| --- | --- | --- |
+| 角色性格、互动与台词 | [personalities.mjs](../frontend/src/companion/personalities.mjs) | [立绘与预览](../frontend/src/companion/gallery.mjs) · [模型角色提示](../backend/qingxi_roles.py) |
+| 本地聊天、存档与迁移 | [core.mjs](../frontend/src/companion/core.mjs) | [界面和事件](../frontend/src/companion/app.mjs) |
+| 自习、心情与约定 | [daily.mjs](../frontend/src/companion/daily.mjs) | [书桌界面](../frontend/src/companion/studio.mjs) · [场景与雨声](../frontend/src/companion/room.mjs) |
+| 校园故事和明信片 | [story.mjs](../frontend/src/companion/story.mjs) | [场景绘制](../frontend/src/companion/art.mjs) · [信件](../frontend/src/companion/letters.mjs) |
+| 离线页构建与图片 | [build_demo.py](../tools/build_demo.py) | [高清图集](../frontend/public/) · [轻量图集](../tools/lite/) |
+| 可选的本机模型服务 | [start_ai.py](../launcher/start_ai.py) | [环境变量模板](../launcher/ai.env.example) |
+| 完整版聊天请求 | [前端 API](../frontend/src/services/api.ts) | [聊天路由](../backend/api/chat.py) · [后端引擎说明](../backend/README.md) |
+
+## 修改与构建
+
+在有 `docker-compose.yml` 的项目根目录运行以下命令。
+
+```bash
+python tools/build_demo.py
+```
+
+构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v4.html` 和 `Qingxi_v4_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
+
+## 如何检查改动
+
+- 使用 Node.js 22.18 或更高版本运行 `.mjs` 测试。`tests/api.mjs` 会读取 TypeScript 模块。
+- `tests/test_lite.py` 只需 Python 标准库。`tests/test_chat.py` 使用 SQLAlchemy 2、内存 SQLite 和模拟模型，回滚测试会主动模拟一次模型故障。
+- 浏览器测试需要可加载的 Playwright 和 Chromium。可设置 `CHROME_PATH` 指向本机 Chrome。先运行上面的构建命令。
+- `docker compose config --quiet` 需要先在根目录设置数据库变量，步骤见[部署说明](setup.md#docker)。此命令只校验配置，不启动服务。
+
+```bash
+node tests/story.mjs
+node tests/daily.mjs
+node tests/cast.mjs
+node tests/api.mjs
+python -X utf8 tests/test_lite.py
+python -X utf8 tests/test_chat.py
+python -m compileall -q backend launcher
+docker compose config --quiet
+node tests/browser.cjs
+node tests/desk.cjs
+node tests/cast.cjs
+```
+
+在接入真实模型或切换数据库之前，先用单独的测试数据核对服务的连通性。不要提交 `.env`、`ai.env`、个人聊天记录或导出的 JSON 备份。
+
+## 设计沿革
+
+[最初的升级方案](../backend/UPGRADE_PLAN.md) 记录了从 V0 到 V1 的设计思路。已发布的功能按版本收在 [CHANGELOG.md](../CHANGELOG.md)。
