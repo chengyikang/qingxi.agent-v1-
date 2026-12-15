@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>青矖 · 平行来信 V7.1</title>
+<title>青矖 · 平行来信 V8</title>
 <style>body{margin:0;background:#f6f7f1}
 #qingxi {
   --ink:#233e3d;--green:#176958;--mint:#e0f1e9;--line:#dfe6df;--light:#f6f8f4;--muted:#657b76;
@@ -878,6 +878,19 @@
 #qingxi .vx-rail .vx-link{color:#494588}
 
 
+#qingxi .vx-cabin{margin-top:16px;color:#f9f3fb;background:radial-gradient(ellipse at 15% 45%,#415680,#192241);padding:15px;border-radius:17px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#qingxi .vx-cabin.lit{background:radial-gradient(ellipse at 18% 55%,#b87946,#723f40 55%,#382637)}
+#qingxi .vx-cabin small,#qingxi .vx-cabin .vx-link{color:#ffebbf;font-size:12px}
+#qingxi .vx-case,#qingxi .vx-goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#qingxi .vx-case button{background:#ffffff13;border-radius:10px;border-bottom:4px solid #e6b487;flex-direction:column;gap:5px;padding:9px 3px;font-size:12px;color:white;overflow-wrap:anywhere}
+#qingxi .vx-case button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffe2a3;background:#ffe98535}
+#qingxi .vx-case canvas,#qingxi .vx-case i{width:62px;height:48px;max-width:100%;font:normal 22px/48px system-ui}
+#qingxi .vx-goals{grid-template-columns:repeat(3,minmax(0,1fr))}
+#qingxi .vx-goals button{font-size:12px;padding:6px;color:white;background:#fff1de15;border-radius:9px;overflow-wrap:anywhere}
+#qingxi .vx-cabin .qx-ghost{background:#fff5d9;color:#54402d}
+@media(max-width:540px){#qingxi .vx-case,#qingxi .vx-goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
 #qingxi .qx-starter{max-width:736px;margin:24px auto;padding:clamp(14px,4vw,28px);background:#fff;border-radius:20px;border:1px solid #e0ebe1;line-height:1.6;color:#1b443c}
 #qingxi .qx-starter h1{margin:0;font-size:22px}
 #qingxi .qx-starter p{color:#52675e;font-size:14px;margin:8px 0 16px}
@@ -1290,13 +1303,14 @@ function dailyReply(s,text){
 
 
 
+
 const tones = ['随便聊聊','听我说说','一起想想']
 const stage = score => score>=600?'知己':score>=300?'朋友':score>=100?'熟悉':'初识'
-const keyFor = user => user ? 'qingxi.v7.1.server.'+user : 'qingxi.v7.1.local'
+const keyFor = user => user ? 'qingxi.v8.server.'+user : 'qingxi.v8.local'
 const clean = (s,n)=> typeof s==='string' ? s.slice(0,n) : ''
 const validIndex = i=> Number.isInteger(i) && i>=0 && i<3
 function fresh(){
-  return {...initialDay(),studio:readStudio(),voyage:readVoyage(),...startJournal(),v:6, rail:loadRail(),lantern:loadLantern(),cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
+  return {...initialDay(),studio:readStudio(),voyage:readVoyage(),...startJournal(),v:6, rail:loadRail(),cabin:readCabin(),lantern:loadLantern(),cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
 }
 function restore(value,remote=false){
   const x=JSON.parse(value)
@@ -1304,7 +1318,8 @@ function restore(value,remote=false){
     || !Array.isArray(x.notes) || !x.notes.every(n=>typeof n==='string')
     || !Array.isArray(x.messages) || !x.messages.every(m=>m && ['user','assistant'].includes(m.role) && typeof m.content==='string' && Number.isFinite(m.time))
     || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v>=4?styles.length:3)) throw Error('存档格式有误')
-  return {...loadDay(x),studio:readStudio(x.v===6?x.studio:null),voyage:readVoyage(x.v===6?x.voyage:null),...loadJournal(x),v:6,rail:loadRail(x.rail),lantern:loadLantern(x.lantern),cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
+  const voyage=readVoyage(x.v===6?x.voyage:null)
+  return {...loadDay(x),cabin:readCabin(voyage,x.cabin),studio:readStudio(x.v===6?x.studio:null),voyage,...loadJournal(x),v:6,rail:loadRail(x.rail),lantern:loadLantern(x.lantern),cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
     seed:x.seed,tone:x.tone,route:x.route,notes:x.notes.slice(0,60).map(n=>clean(n,240)),
     messages:remote?[]:x.messages.slice(-200).map(m=>({role:m.role,content:clean(m.content,5000),time:m.time,...(m.role==='assistant'&&Number.isInteger(m.seed)&&styles[m.seed]?{seed:m.seed,phase:validIndex(m.phase)?m.phase:0}:{})})),
     trust:Number.isInteger(x.trust)?Math.min(1000,Math.max(10,x.trust)):10,
@@ -1892,6 +1907,13 @@ function travelStand(b,d,home){
  }
 }
 
+function renderStamp(canvas,x){
+ const {box,disk}=tools(canvas,32,24,117)
+ const g=canvas.getContext('2d')
+ g.translate(-264,-95)
+ travelStand(box,disk,{index:Math.floor(x/10),path:x%10})
+}
+
 
 
 
@@ -1983,6 +2005,7 @@ function drawLetter(canvas,s,i){
   say(item.gifts.join('   ×   '),75,1113,27,muted)
   say('QINGXI    /    '+styles[s.seed].label,666,1113,23,muted)
 }
+
 
 
 
@@ -2095,7 +2118,7 @@ function deskView(s,task,audio,completed){
     <div class="v3-actions"><label><input name="minutes" aria-label="专注分钟" value="${s.minutes}" type="number" required min="1" max="120" step="1">分钟</label>
     ${[5,25,45].map(n=>`<button type="button" data-action="duration" data-i="${n}" aria-pressed="${s.minutes===n}">${n}′</button>`).join('')}
     <button type="submit" class="qx-primary">${icon('play',16)}开始专注</button></div></form>`}
-    ${studyShelf(s)}
+    ${cabinPanel(s)}${studyShelf(s)}
     <div class="v3-report"><div class="qx-row"><strong>这一周的陪伴</strong><span>近 7 天 · ${days} 天 · ${total} 分钟</span></div>
     <div class="v3-week">${stats.map((d,i)=>`<div><small>${d.mins?d.mins+'′':'—'}</small><i style="height:${Math.max(3,Math.round(38*d.mins/height))}px"></i><span>${i===6?'今天':d.date.slice(5).replace('-','/')}</span><small>${moods[d.mood]||'·'}</small></div>`).join('')}</div></div>
     ${last?`<div class="v3-sessions"><strong>最近完成</strong>${s.sessions.slice(0,5).map((r,i)=>`<button data-action="reuse" data-i="${i}" ${f?'disabled':''}><span>${html(r.task)}</span><small>${localDate(r.end).slice(5)} · ${r.mins} 分钟</small>${f?'':icon('arrow',14)}</button>`).join('')}</div>`:''}
@@ -3676,6 +3699,44 @@ function trainPanel(s){
 
 
 
+function readCabin(v,saved){
+ const slots=Array(4).fill(-1)
+ for(let i=0;i<4;i++){
+   const x=saved?.slots?.[i]
+   if(Number.isInteger(x)&&x>=0&&x<62&&!slots.includes(x)&&v.runs[Math.floor(x/10)]?.earned.includes(x%10))slots[i]=x
+ }
+ return {slots,light:saved?.light!==false,selected:-1}
+}
+function decorate(s,action,n){
+ const c=s.cabin
+ if(action==='lampOn')c.light=!c.light
+ if(action==='slot'&&Number.isInteger(n)&&n>=0&&n<4)c.selected=n===c.selected?-1:n
+ if(action==='placeItem'&&c.selected!==-1){
+  if(n!==-1&&!s.voyage.runs[Math.floor(n/10)]?.earned.includes(n%10))return
+  const from=c.slots.indexOf(n)
+  if(n!==-1&&from!==-1)c.slots[from]=c.slots[c.selected]
+  c.slots[c.selected]=n;c.selected=-1
+ }
+}
+function cabinPanel(s){
+ const v=s.voyage,c=s.cabin
+ const names=['窗边','书架','桌角','床头']
+ const token=x=>ink6(renameLine(s,getJourney(v,Math.floor(x/10)).paths[x%10][2]))
+ const goods=v.runs.slice(0,v.custom?7:6).flatMap((r,i)=>r.earned.map(n=>i*10+n))
+ return `<section class="vx-cabin ${c.light?'lit':''}"><div class="vx-tools"><strong>共同家园</strong>${travelButton('lampOn',c.light?'熄灯看星星':'点亮窗灯','','vx-link')}</div>
+ <div class="vx-case">${c.slots.map((x,i)=>travelButton('slot','<small>'+names[i]+'</small>'+(x===-1?'<i>＋</i>':'<canvas data-stamp="'+x+'" width="32" height="24"></canvas>')+'<b>'+(x===-1?'摆放':token(x))+'</b>',i,'',c.selected===i)).join('')}</div>
+ ${c.selected<0?'<small>点一个位置布置房间。选择已经摆好的物件，可以交换两个位置。</small>':
+ `<div class="vx-badges">${goods.map(x=>travelButton('placeItem',token(x),x,'qx-ghost')).join('')||'到平行世界收一封回信，就能得到第一件摆件。'}
+ ${c.slots[c.selected]>=0?travelButton('read','读它的信',c.slots[c.selected],'qx-ghost')+travelButton('placeItem','收起摆件',-1,'qx-ghost'):''}</div>`}
+ <div class="vx-goals">${v.runs.slice(0,6).map((r,i)=>travelButton('go',ink6(getJourney(v,i).title)+' · '+(r.earned.length===5?'已集齐':r.earned.length+'/5'),i,'')).join('')}</div>
+ <small>${goods.length>=6?'书架里有六封以上的信了。看看哪座城的故事还没读完？':'房间小目标　收集 6 封不同的信　'+goods.length+' / 6'}</small>
+ </section>`
+}
+
+
+
+
+
 
 
 
@@ -3707,6 +3768,7 @@ function travelControls({$,state,save,paint,toast,showAtlas,changed,blocked}){
    const diff=v.custom&&worldFields.slice(4).some(([k])=>design[k]!==v.custom[k])
    if(diff&&!confirm('替换自创故事会清空该故事的进度和两件收藏，是否继续？'))return
    setCustom(v,design)
+   state().cabin=readCabin(v,state().cabin)
    showAtlas();save();paint();toast('可以开始你的故事了')
  }
  async function loadFile(el){
@@ -3783,6 +3845,7 @@ function travelControls({$,state,save,paint,toast,showAtlas,changed,blocked}){
    }
    if(['lamp','light','lampReset'].includes(action))lampAction(s,action,n)
    if(action==='tile'&&v.index===2&&!v.runs[2].moves.includes(n))playNote(n)
+   if(['lampOn','slot','placeItem'].includes(action)){decorate(s,action,n);save();paint();return}
    railMove(s.rail,action,n)
    const message=moveTravel(s,action,n)
    showAtlas();save();paint()
@@ -3866,7 +3929,7 @@ function mount(root,remote=null,provider=null){
   const key=keyFor(remote?.userId)
   let s=fresh(), status='', blocked=false
   try{
-    const value=["7.1","7","6.1",6,5,4,3,2].map(v=>localStorage.getItem(key.replace('.v7.1.','.v'+v+'.'))).find(v=>v!==null)
+    const value=["8","7.1","7","6.1",6,5,4,3,2].map(v=>localStorage.getItem(key.replace('.v8.','.v'+v+'.'))).find(v=>v!==null)
     if(value)s=restore(value,!!remote)
   }catch(e){blocked=true;status=e?.name==='SecurityError'?'当前为临时预览，进度不会自动保存。下载后用浏览器打开可保存。':'无法读取本地存档。当前仅临时使用，可在设置中导出或重置。'}
   let tab=0,view=-1, busy=false,loading=!!remote,failed=false, disposed=false
@@ -4053,7 +4116,7 @@ function mount(root,remote=null,provider=null){
       <label class="v5-check"><input type="checkbox" name="heart" ${s.heart?'checked':''}>心动模式 · 六种性格共用</label>
       <p>允许${esc(s.studio.buddy)}表达好感和邀请你读纸条。关闭后隐藏纸条，保留结尾和过去的聊天。记忆卡最多 300 张，含私密卡，均存于本机和明文备份中。</p>
       <button class="qx-primary" type="submit">保存设置</button>
-      <hr><strong>本地存档 · 支持 V2 至 V7.1</strong>
+      <hr><strong>本地存档 · 支持 V2 至 V8</strong>
       <p>${remote?'导出本机偏好、剧情、便签、自习、心情与约定。服务器聊天和信任记录独立保留。':'本机保留最近 200 条消息、60 张便签、60 条约定、90 天心情和 400 次自习。换浏览器或移动文件前请先导出，备份是明文。'}</p>
       <div class="qx-controls"><button class="qx-ghost" data-action="export" type="button">${icon('download',16)}导出</button><button class="qx-ghost" type="button" data-action="import">导入</button><button type="button" data-action="reset" class="qx-danger">清除本地</button></div>
       <input hidden type="file" accept=".json" id="qx-file"></form>`
@@ -4153,7 +4216,7 @@ function mount(root,remote=null,provider=null){
     if(disposed)return
     album.selection=[]
     root.innerHTML=`<div class="qx-shell">
-      <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi · V7.1</span></div>
+      <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi · V8</span></div>
       <nav aria-label="主导航">${tabs.map((v,i)=>`<button data-action="${actions[i]}" aria-pressed="${tab===i}">${icon(actions[i])}<span>${v}</span></button>`).join('')}</nav>
       <div class="qx-end">${remote?'<button data-action="more" class="qx-more">'+icon('grid',17)+' <span>更多</span></button>':provider?'<button class="qx-status v3-ai" data-action="model"><i></i>'+(useAI?'AI 对话':'启用 AI')+'</button>':'<span class="qx-status"><i></i>本地模式</span>'}${smallBtn('settings','陪伴设置','gear')}</div></header>
       <div class="qx-alert" role="status">${esc(status)}</div>
@@ -4161,6 +4224,7 @@ function mount(root,remote=null,provider=null){
       <dialog aria-label="青矖设置"></dialog><div class="qx-toast" role="status" hidden></div>
       </div>`
     face()
+    root.querySelectorAll('[data-stamp]').forEach(c=>renderStamp(c,Number(c.dataset.stamp)))
     root.querySelectorAll('[data-sky]').forEach(c=>scenery(c,Number(c.dataset.sky)))
     if($('[data-room]'))room($('[data-room]'),s.place,s.seed,s.sessions.length,s.route,completed,s.displayed,s.voyage.home)
     updateClock()
@@ -4411,7 +4475,7 @@ function mount(root,remote=null,provider=null){
       case 'close':$('dialog').close();paint();break
       case 'export':{
         const link=document.createElement('a')
-        link.download='Qingxi-v7.1-'+new Date().toISOString().slice(0,10)+'.json'
+        link.download='Qingxi-v8-'+new Date().toISOString().slice(0,10)+'.json'
         link.href=URL.createObjectURL(new Blob([serialize(s,!!remote)],{type:'application/json'}))
         link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break
       }
@@ -4440,7 +4504,7 @@ function mount(root,remote=null,provider=null){
       if(file.size>5000000)throw Error()
       const next=restore(await file.text(),!!remote)
       if(!disposed&&!busy&&confirm('用这个存档覆盖当前的本地数据？'))reset(next)
-    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V7.1 导出的 JSON。')}
+    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V8 导出的 JSON。')}
   }
   function submit(e){
     e.preventDefault()

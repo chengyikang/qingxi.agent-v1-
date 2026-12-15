@@ -222,3 +222,10 @@ function travelStand(b,d,home){
    for(let k=0;k<6;k++){stamp(6+k,5+k,1,1,hue);stamp(17-k,5+k,1,1,hue)}
  }
 }
+
+export function renderStamp(canvas,x){
+ const {box,disk}=tools(canvas,32,24,117)
+ const g=canvas.getContext('2d')
+ g.translate(-264,-95)
+ travelStand(box,disk,{index:Math.floor(x/10),path:x%10})
+}

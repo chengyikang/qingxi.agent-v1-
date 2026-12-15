@@ -1,3 +1,4 @@
+import {cabinPanel} from './cabin.mjs'
 import {studyShelf} from './atlas.mjs'
 import {remaining,timeText,week,localDate,moods,moodLines,nextPlan,tomorrow} from './daily.mjs'
 import {icon} from './icons.mjs'
@@ -109,7 +110,7 @@ export function deskView(s,task,audio,completed){
     <div class="v3-actions"><label><input name="minutes" aria-label="专注分钟" value="${s.minutes}" type="number" required min="1" max="120" step="1">分钟</label>
     ${[5,25,45].map(n=>`<button type="button" data-action="duration" data-i="${n}" aria-pressed="${s.minutes===n}">${n}′</button>`).join('')}
     <button type="submit" class="qx-primary">${icon('play',16)}开始专注</button></div></form>`}
-    ${studyShelf(s)}
+    ${cabinPanel(s)}${studyShelf(s)}
     <div class="v3-report"><div class="qx-row"><strong>这一周的陪伴</strong><span>近 7 天 · ${days} 天 · ${total} 分钟</span></div>
     <div class="v3-week">${stats.map((d,i)=>`<div><small>${d.mins?d.mins+'′':'—'}</small><i style="height:${Math.max(3,Math.round(38*d.mins/height))}px"></i><span>${i===6?'今天':d.date.slice(5).replace('-','/')}</span><small>${moods[d.mood]||'·'}</small></div>`).join('')}</div></div>
     ${last?`<div class="v3-sessions"><strong>最近完成</strong>${s.sessions.slice(0,5).map((r,i)=>`<button data-action="reuse" data-i="${i}" ${f?'disabled':''}><span>${html(r.task)}</span><small>${localDate(r.end).slice(5)} · ${r.mins} 分钟</small>${f?'':icon('arrow',14)}</button>`).join('')}</div>`:''}

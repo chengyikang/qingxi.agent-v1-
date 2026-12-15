@@ -1,3 +1,4 @@
+import {decorate,readCabin} from './cabin.mjs'
 import {railMove} from './rail.mjs'
 import {lampAction} from './lantern.mjs'
 import {track} from './compare.mjs'
@@ -32,6 +33,7 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
    const diff=v.custom&&worldFields.slice(4).some(([k])=>design[k]!==v.custom[k])
    if(diff&&!confirm('替换自创故事会清空该故事的进度和两件收藏，是否继续？'))return
    setCustom(v,design)
+   state().cabin=readCabin(v,state().cabin)
    showAtlas();save();paint();toast('可以开始你的故事了')
  }
  async function loadFile(el){
@@ -108,6 +110,7 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
    }
    if(['lamp','light','lampReset'].includes(action))lampAction(s,action,n)
    if(action==='tile'&&v.index===2&&!v.runs[2].moves.includes(n))playNote(n)
+   if(['lampOn','slot','placeItem'].includes(action)){decorate(s,action,n);save();paint();return}
    railMove(s.rail,action,n)
    const message=moveTravel(s,action,n)
    showAtlas();save();paint()

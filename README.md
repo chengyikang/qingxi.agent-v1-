@@ -1,14 +1,20 @@
 # Qingxi · Parallel Letters
 
-**V7.1 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
+**V8 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
 
 Qingxi is a Chinese-language companion and a collection of short, playable stories. One evening, the night market and a reading class in Chang’an both ask for the last lantern. A cautious Qingxi suggests lighting the bridge. A curious one checks when the market closes and finds a way to share the light. You decide which idea to pursue.
 
-**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v7.1/offline/Qingxi_v7.1_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v7.1/offline/Qingxi_v7.1.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v7.1.zip)
+**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v8/offline/Qingxi_v8_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v8/offline/Qingxi_v8.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v8.zip)
 
 Save one HTML file, then open it in Chrome or Edge. If GitHub displays the source, use **Download raw file** or **Save link as**. The two editions have identical gameplay. Lite embeds WebP illustrations. The larger file embeds the original PNG sheets. The offline page needs no account, installation, server or API key. Its replies use local rules and authored dialogue. **The interface and stories are in Simplified Chinese.** The labels below match the buttons in the app.
 
 <img src="tools/lite/qingxi-worlds.webp" alt="Qingxi holding her cat in six outfits, from sky courier to sea chart maker" width="700">
+
+## V8 | A shared study room
+
+In **自习室 → 共同家园**, choose a spot by the window, shelf, desk or bed. Place a collected souvenir, swap two pieces by selecting an occupied item, or put one away without losing the letter. The lamp toggles between warm light and a starry night. Four positions and the lamp are saved. Each city counter leads back to its unfinished collection. [Room logic](frontend/src/companion/cabin.mjs).
+
+[Previous build · V7.1](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v7.1)
 
 ## V7.1 | Midnight at Station Thirteen
 
@@ -69,7 +75,7 @@ The last three settings are historical fiction. Collect one letter from each cit
 ## Run from source
 
 ```bash
-git clone --branch qingxi-v7.1 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
+git clone --branch qingxi-v8 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
 cd qingxi
 python tools/build_demo.py
 ```

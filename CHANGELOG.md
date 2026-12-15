@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
 
+## V8 · A shared study room
+
+In **自习室 → 共同家园**, choose a spot by the window, shelf, desk or bed. Place a collected souvenir, swap two pieces by selecting an occupied item, or put one away without losing the letter. The lamp toggles between warm light and a starry night. Four positions and the lamp are saved. Each city counter leads back to its unfinished collection. [Room logic](frontend/src/companion/cabin.mjs).
+
 ## V7.1 · Midnight at Station Thirteen
 
 Open **平行世界 → 十三站 → 进入循环**. Two investigations take you from 23:58 to midnight. Switch between your companion and her cat to search different places. Carry exactly one clue into the next loop, then find its counterpart before the clock strikes. Both endings remain in the case log. Closing the page resumes the current loop. [Rules and clues](frontend/src/companion/rail.mjs).
