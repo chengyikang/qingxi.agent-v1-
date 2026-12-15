@@ -1,3 +1,4 @@
+import {restoreLibrary} from './library.mjs'
 import {readCabin} from './cabin.mjs'
 import {loadRail} from './rail.mjs'
 import {loadLantern} from './lantern.mjs'
@@ -11,11 +12,11 @@ import {styles,newCast,restoreCast,characterTurn} from './personalities.mjs'
 
 export const tones = ['随便聊聊','听我说说','一起想想']
 export const stage = score => score>=600?'知己':score>=300?'朋友':score>=100?'熟悉':'初识'
-export const keyFor = user => user ? 'qingxi.v8.server.'+user : 'qingxi.v8.local'
+export const keyFor = user => user ? 'qingxi.v9.server.'+user : 'qingxi.v9.local'
 const clean = (s,n)=> typeof s==='string' ? s.slice(0,n) : ''
 const validIndex = i=> Number.isInteger(i) && i>=0 && i<3
 export function fresh(){
-  return {...initialDay(),studio:readStudio(),voyage:readVoyage(),...startJournal(),v:6, rail:loadRail(),cabin:readCabin(),lantern:loadLantern(),cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
+  return {...initialDay(),studio:readStudio(),voyage:readVoyage(),...startJournal(),v:6, rail:loadRail(),books:[],cabin:readCabin(),lantern:loadLantern(),cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
 }
 export function restore(value,remote=false){
   const x=JSON.parse(value)
@@ -24,7 +25,7 @@ export function restore(value,remote=false){
     || !Array.isArray(x.messages) || !x.messages.every(m=>m && ['user','assistant'].includes(m.role) && typeof m.content==='string' && Number.isFinite(m.time))
     || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v>=4?styles.length:3)) throw Error('存档格式有误')
   const voyage=readVoyage(x.v===6?x.voyage:null)
-  return {...loadDay(x),cabin:readCabin(voyage,x.cabin),studio:readStudio(x.v===6?x.studio:null),voyage,...loadJournal(x),v:6,rail:loadRail(x.rail),lantern:loadLantern(x.lantern),cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
+  return {...loadDay(x),books:restoreLibrary(x.books),cabin:readCabin(voyage,x.cabin),studio:readStudio(x.v===6?x.studio:null),voyage,...loadJournal(x),v:6,rail:loadRail(x.rail),lantern:loadLantern(x.lantern),cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
     seed:x.seed,tone:x.tone,route:x.route,notes:x.notes.slice(0,60).map(n=>clean(n,240)),
     messages:remote?[]:x.messages.slice(-200).map(m=>({role:m.role,content:clean(m.content,5000),time:m.time,...(m.role==='assistant'&&Number.isInteger(m.seed)&&styles[m.seed]?{seed:m.seed,phase:validIndex(m.phase)?m.phase:0}:{})})),
     trust:Number.isInteger(x.trust)?Math.min(1000,Math.max(10,x.trust)):10,

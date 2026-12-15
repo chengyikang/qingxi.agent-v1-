@@ -1,14 +1,20 @@
 # Qingxi · Parallel Letters
 
-**V8 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
+**V9 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
 
 Qingxi is a Chinese-language companion and a collection of short, playable stories. One evening, the night market and a reading class in Chang’an both ask for the last lantern. A cautious Qingxi suggests lighting the bridge. A curious one checks when the market closes and finds a way to share the light. You decide which idea to pursue.
 
-**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v8/offline/Qingxi_v8_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v8/offline/Qingxi_v8.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v8.zip)
+**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v9/offline/Qingxi_v9_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v9/offline/Qingxi_v9.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v9.zip)
 
 Save one HTML file, then open it in Chrome or Edge. If GitHub displays the source, use **Download raw file** or **Save link as**. The two editions have identical gameplay. Lite embeds WebP illustrations. The larger file embeds the original PNG sheets. The offline page needs no account, installation, server or API key. Its replies use local rules and authored dialogue. **The interface and stories are in Simplified Chinese.** The labels below match the buttons in the app.
 
 <img src="tools/lite/qingxi-worlds.webp" alt="Qingxi holding her cat in six outfits, from sky courier to sea chart maker" width="700">
+
+## V9 | Story library and branching editor
+
+Open **平行世界 → 故事工坊** for a library of six playable scripts. The original seventh-world editor remains available. Start from the sample or import its older two-ending world pack. Write one scene per line, for example `1 | The bell rings | Follow > 2 | Wait > 3`. A line with only an ID and text is an ending. Prefix an action with `?` to reveal it after inspecting the cat’s clue. The editor checks the start scene, unique IDs, destinations, reachability and cycles. PNG, JPEG or WebP artwork up to 100 KB is optional. Exported scripts include authored text and artwork but omit play progress. [Format and validation](frontend/src/companion/library.mjs).
+
+[Previous build · V8](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v8)
 
 ## V8 | A shared study room
 
@@ -75,7 +81,7 @@ The last three settings are historical fiction. Collect one letter from each cit
 ## Run from source
 
 ```bash
-git clone --branch qingxi-v8 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
+git clone --branch qingxi-v9 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
 cd qingxi
 python tools/build_demo.py
 ```

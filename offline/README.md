@@ -4,8 +4,8 @@
 
 | 文件 | 适合 |
 | --- | --- |
-| [Qingxi_v8_lite.html](Qingxi_v8_lite.html) | 首次试玩，内嵌 WebP 图片 |
-| [Qingxi_v8.html](Qingxi_v8.html) | 内嵌原始 PNG 立绘 |
+| [Qingxi_v9_lite.html](Qingxi_v9_lite.html) | 首次试玩，内嵌 WebP 图片 |
+| [Qingxi_v9.html](Qingxi_v9.html) | 内嵌原始 PNG 立绘 |
 
 两者玩法相同。把一个 HTML 保存到固定位置，用 Chrome 或 Edge 打开。压缩包请先解压。聊天或仓库中的预览页可能不运行脚本。
 

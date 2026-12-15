@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>青矖 · 平行来信 V8</title>
+<title>青矖 · 平行来信 V9</title>
 <style>body{margin:0;background:#f6f7f1}
 #qingxi {
   --ink:#233e3d;--green:#176958;--mint:#e0f1e9;--line:#dfe6df;--light:#f6f8f4;--muted:#657b76;
@@ -891,6 +891,12 @@
 @media(max-width:540px){#qingxi .vx-case,#qingxi .vx-goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
+#qingxi .vx-cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#qingxi .vx-script select{background:#f1f6f3;min-width:0;padding:9px;border-radius:8px;font-size:14px}
+#qingxi .vx-script textarea{line-height:1.75}
+#qingxi .vx-field input[type=file]{max-width:100%;font-size:12px}
+
+
 #qingxi .qx-starter{max-width:736px;margin:24px auto;padding:clamp(14px,4vw,28px);background:#fff;border-radius:20px;border:1px solid #e0ebe1;line-height:1.6;color:#1b443c}
 #qingxi .qx-starter h1{margin:0;font-size:22px}
 #qingxi .qx-starter p{color:#52675e;font-size:14px;margin:8px 0 16px}
@@ -1304,13 +1310,14 @@ function dailyReply(s,text){
 
 
 
+
 const tones = ['随便聊聊','听我说说','一起想想']
 const stage = score => score>=600?'知己':score>=300?'朋友':score>=100?'熟悉':'初识'
-const keyFor = user => user ? 'qingxi.v8.server.'+user : 'qingxi.v8.local'
+const keyFor = user => user ? 'qingxi.v9.server.'+user : 'qingxi.v9.local'
 const clean = (s,n)=> typeof s==='string' ? s.slice(0,n) : ''
 const validIndex = i=> Number.isInteger(i) && i>=0 && i<3
 function fresh(){
-  return {...initialDay(),studio:readStudio(),voyage:readVoyage(),...startJournal(),v:6, rail:loadRail(),cabin:readCabin(),lantern:loadLantern(),cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
+  return {...initialDay(),studio:readStudio(),voyage:readVoyage(),...startJournal(),v:6, rail:loadRail(),books:[],cabin:readCabin(),lantern:loadLantern(),cast:newCast(), since:Date.now(), name:'', seed:3, tone:0, route:[], messages:[], notes:[], trust:10, rounds:0}
 }
 function restore(value,remote=false){
   const x=JSON.parse(value)
@@ -1319,7 +1326,7 @@ function restore(value,remote=false){
     || !Array.isArray(x.messages) || !x.messages.every(m=>m && ['user','assistant'].includes(m.role) && typeof m.content==='string' && Number.isFinite(m.time))
     || !validIndex(x.tone)||!Number.isInteger(x.seed)||x.seed<0||x.seed>=(x.v>=4?styles.length:3)) throw Error('存档格式有误')
   const voyage=readVoyage(x.v===6?x.voyage:null)
-  return {...loadDay(x),cabin:readCabin(voyage,x.cabin),studio:readStudio(x.v===6?x.studio:null),voyage,...loadJournal(x),v:6,rail:loadRail(x.rail),lantern:loadLantern(x.lantern),cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
+  return {...loadDay(x),books:restoreLibrary(x.books),cabin:readCabin(voyage,x.cabin),studio:readStudio(x.v===6?x.studio:null),voyage,...loadJournal(x),v:6,rail:loadRail(x.rail),lantern:loadLantern(x.lantern),cast:restoreCast(x),name:clean(x.name,16),since:Number.isFinite(x.since)&&x.since>0&&x.since<=Date.now()?x.since:Date.now(),
     seed:x.seed,tone:x.tone,route:x.route,notes:x.notes.slice(0,60).map(n=>clean(n,240)),
     messages:remote?[]:x.messages.slice(-200).map(m=>({role:m.role,content:clean(m.content,5000),time:m.time,...(m.role==='assistant'&&Number.isInteger(m.seed)&&styles[m.seed]?{seed:m.seed,phase:validIndex(m.phase)?m.phase:0}:{})})),
     trust:Number.isInteger(x.trust)?Math.min(1000,Math.max(10,x.trust)):10,
@@ -3446,7 +3453,7 @@ function atlasView(s){
  const line=t=>ink6(i===6?t:renameLine(s,t))
  const total=v.runs.slice(0,6).reduce((sum,a)=>sum+a.earned.length,0)
  return `<section class="vx-page">
- <div class="vx-tools"><strong>${icon('mail')}平行来信</strong>${travelButton('album','旅行收藏　'+total+' / 30','','vx-link')}</div>
+ <div class="vx-tools"><strong>${icon('mail')}平行来信</strong>${travelButton('libList','故事工坊','','vx-link')}${travelButton('album','旅行收藏　'+total+' / 30','','vx-link')}</div>
  <div class="vx-map">${journeys.map((base,k)=>travelButton('go','<small>'+(k<3?'异世界':'架空史')+'</small><b>'+ink6(v.names[k]||base.tab)+'</b>'+(v.runs[k].earned.length?'<i></i>':''),k,'',k===i)).join('')}</div>
  <div class="vx-land"><canvas data-sky="${w.art}" aria-hidden="true"></canvas><div>
  <small>${r.done?'回信':r.path<0?'第一幕':'第二幕'}　/　${w.game}</small><b>${ink6(w.title)}</b>
@@ -3736,6 +3743,161 @@ function cabinPanel(s){
 
 
 
+function parseStory(raw){
+ if(typeof raw!=='string'||!raw.trim()||raw.length>4500)throw Error('剧本长度应为 1 至 4500 字符')
+ const nodes=new Map()
+ for(const line of raw.trim().split(/\n/).filter(x=>x.trim())){
+  const [id,text,...items]=line.split(/[|｜]/).map(x=>x.trim())
+  if(!/^[1-9]\d?$/.test(id)||nodes.has(id)||!text||items.length>4)throw Error('检查场景编号、正文和选项数。编号为 1 至 99，不能重复，每幕最多 4 个选项。')
+  const choices=items.map(item=>{
+    const parts=item.match(/^([?？]?)([^>＞]+)[>＞]\s*([1-9]\d?)$/)
+    if(!parts||!parts[2].trim())throw Error('第 '+id+' 幕的选项格式应为「行动 > 目标编号」')
+    return {hint:!!parts[1],label:parts[2].trim(),dest:parts[3]}
+  })
+  nodes.set(id,{text,choices})
+ }
+ if(nodes.size<2||nodes.size>24)throw Error('每部作品需要 2 至 24 幕')
+ const active=new Set(),seen=new Set()
+ function visit(k){
+  if(active.has(k))throw Error('第 '+k+' 幕出现循环，请改成通往结局的选项')
+  if(seen.has(k))return
+  if(!nodes.has(k))throw Error('找不到第 '+k+' 幕')
+  active.add(k);nodes.get(k).choices.forEach(c=>visit(c.dest))
+  active.delete(k);seen.add(k)
+ }
+ visit('1')
+ if(seen.size!==nodes.size)throw Error('有无法从第 1 幕到达的场景')
+ return nodes
+}
+const draft9={title:'雪城的失物列车',role:'冬夜寻物员',clue:'围巾的另一端沾着桂花糖，卖糖的爷爷就在月台。',art:1,image:'',script:'1 | 一条没有主人的围巾掉在站台。 | 去车厢 > 2 | ?问卖糖的爷爷 > 3\n2 | 座位上有一封来信。 | 读收件人名字 > 4 | 交给站长 > 5\n3 | 爷爷笑了。他把围巾绕在一只等车的雪人脖子上。\n4 | 收件人和你同名。口袋里藏着一张去春天的车票。\n5 | 公告板多了一则招领启事。天亮后，有人送来两杯热牛奶。'}
+function story9(x,play=false){
+ const nodes=parseStory(x?.script)
+ const str=(v,max)=>{if(typeof v!=='string'||!v.trim()||v.length>max)throw Error('请检查标题、角色或提示');return v.trim()}
+ const image=x.image??''
+ if(typeof image!=='string'||image.length>137000||image&&!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(image))throw Error('图片格式或大小不符合要求')
+ if(!Number.isInteger(x.art)||!journeys[x.art])throw Error('立绘编号有误')
+ const base={title:str(x.title,26),role:str(x.role,22),clue:str(x.clue,130),art:x.art,script:x.script.trim(),image}
+ if(!play)return base
+ return {...base,node:nodes.has(x.node)?x.node:'1',hint:x.hint===true,ends:[...new Set(Array.isArray(x.ends)?x.ends.filter(k=>nodes.has(k)&&!nodes.get(k).choices.length):[])]}
+}
+function restoreLibrary(list){
+ return Array.isArray(list)?list.slice(0,6).map(x=>story9(x,true)):[]
+}
+function step9(x,k){
+ const nodes=parseStory(x.script),c=nodes.get(x.node).choices[k]
+ if(!c||c.hint&&!x.hint)return
+ x.node=c.dest
+ if(!nodes.get(x.node).choices.length&&!x.ends.includes(x.node))x.ends.push(x.node)
+}
+function legacy9(pack){
+ if(pack?.kind==='qingxi.script.1')return story9(pack.story,true)
+ if(pack?.kind!=='qingxi.world.1')throw Error('请选择世界包或剧本 JSON')
+ const c=readDesign(pack.design),safe=v=>v.replace(/[|\n｜>＞]/g,' ')
+ return story9({...c,script:'1 | '+safe(c.rule+' '+c.scene)+' | '+safe(c.a)+' > 2 | '+safe(c.b)+' > 3\n2 | '+safe(c.endA)+'\n3 | '+safe(c.endB)},true)
+}
+function libraryActions({$,state,save,blocked,paint,toast}){
+ let current=-1,photo=''
+ const btn=(a,t,n='',cls='vx-link')=>travelButton('lib'+a,t,n,cls)
+ const render=(title,body)=>{
+  const d=$('dialog')
+  d.innerHTML=`<div class="vx-sheet"><div class="vx-tools"><h2>${title}</h2><button type="button" data-action="close" class="qx-ghost">关闭</button></div>${body}</div>`
+  d.setAttribute('aria-label',title);if(!d.open)d.showModal()
+  d.scrollTop=0
+ }
+ const cover=x=>x.image?'<img class="vx-cover" alt="作品封面" src="'+x.image+'">':outfit6(x.art)
+ function list(){
+  const stories=state().books
+  render('故事工坊 · '+stories.length+'/6',`<div class="vx-tools">${btn('New','写一部故事','','qx-primary')}${btn('Load','导入剧本或旧世界包')}<input id="vx-library" type="file" hidden accept=".json"></div>
+  ${stories.map((x,i)=>`<div class="vx-shelfrow">${cover(x)}<div><b>${ink6(x.title)}</b> · 已读 ${x.ends.length} 个结局
+  <div class="vx-tools">${btn('Read','续读',i)}${btn('Edit','编辑',i)}${btn('Export','导出',i)}${btn('Delete','删除',i)}</div></div></div>`).join('')||'<p>从「写一部故事」打开失物列车样例。你可以直接保存试玩，或修改任何一幕。</p>'}
+  <p class="vx-desc">分享文件包括剧本和自带图片，导出前检查内容。每篇故事分别保存进度。</p>`)
+ }
+ function editor(i){
+  const x=state().books[i]||draft9
+  photo=x.image;current=i
+  render(i===-1?'写一部故事':'编辑故事',`<form class="vx-script">
+  <div class="vx-fields">${[['title','故事名',26],['role','搭档职业',22],['clue','猫咪发现的线索',130]].map(([k,t,n])=>`<label class="vx-field">${t}<input name="${k}" maxlength="${n}" value="${ink6(x[k])}" required></label>`).join('')}
+  <label class="vx-field">立绘<select name="art">${journeys.map((w,k)=>`<option value="${k}" ${k===x.art?'selected':''}>${w.suit}</option>`).join('')}</select></label></div>
+  <label class="vx-field">作品配图 · 选填，PNG / JPEG / WebP，最多 100 KB<input type="file" name="image" accept="image/png,image/jpeg,image/webp"></label>
+  ${photo?'<label><input type="checkbox" name="clear"> 移除现有配图</label>':''}
+  <label class="vx-field">每行一幕，从 1 开始，最多 24 幕<textarea name="script" rows="8" required maxlength="4500">${ink6(x.script)}</textarea></label>
+  <p class="vx-desc">编号 | 正文 | 行动 &gt; 目标编号 | ?找到线索才可选 &gt; 目标编号<br>只写编号和正文即可结束。请为每条路线安排结局。</p>
+  <div class="vx-tools">${btn('List','返回书架')}<button type="submit" class="qx-primary">校验并试玩</button></div></form>`)
+ }
+ function read(i){
+  current=i
+  const s=state(),x=s.books[i],node=parseStory(x.script).get(x.node)
+  render(ink6(x.title),`<div class="vx-shelfrow">${cover(x)}<div><b>${ink6(s.studio.buddy)} · ${ink6(x.role)}</b><p>第 ${x.node} 幕　${node.choices.length?'':'· 结局'}</p></div></div>
+  <div class="vx-letter"><p>${ink6(node.text)}</p></div>
+  ${x.hint?'<p class="vx-demo">'+ink6(x.clue)+'</p>':node.choices.length?btn('Hint','问问'+ink6(s.studio.cat)):''}
+  ${node.choices.map((c,j)=>c.hint&&!x.hint?'<small>隐藏选项 · 先问问猫咪</small>':btn('Go',ink6(c.label),j,'vx-act')).join('')}
+  <div class="vx-tools">${btn('List','故事书架')}${btn('Again','从头读')}</div>`)
+ }
+ async function submit(form){
+  if(blocked())return
+  const s=state(),d=Object.fromEntries(new FormData(form))
+  try{
+    const i=current
+    if(i<0&&s.books.length>=6)throw Error('书架已满，请先导出并移除不需要的作品。')
+    let image=d.clear?'':photo
+    if(d.image?.size){
+      if(d.image.size>102400||!['image/png','image/jpeg','image/webp'].includes(d.image.type))throw Error('请使用不超过 100 KB 的 PNG、JPEG 或 WebP')
+      image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('读取失败'));reader.readAsDataURL(d.image)})
+    }
+    const x=story9({...d,art:Number(d.art),image},true)
+    if(image){const preview=new Image();preview.src=image;await preview.decode()}
+    if(blocked()||s!==state()||!form.isConnected||!$('dialog').open)return
+    if(i>=0){
+     const old=s.books[i]
+     if(old.script!==x.script&&!confirm('修改剧本将重置本篇进度，继续吗？'))return
+     s.books[i]=old.script===x.script?{...old,...story9(x)}:x
+    }else s.books.push(x)
+    save();read(i<0?s.books.length-1:i)
+  }catch(e){alert(e.message)}
+ }
+ async function upload(el){
+  const f=el.files?.[0],s=state()
+  el.value=''
+  if(!f||blocked())return
+  try{
+    if(f.size>200000)throw Error('文件过大')
+    if(s.books.length>=6)throw Error('书架已满，请先移除一篇')
+    const x=legacy9(JSON.parse(await f.text()))
+    if(x.image){const img=new Image();img.src=x.image;await img.decode()}
+    if(!blocked()&&el.isConnected&&s===state()&&$('dialog').open){s.books.push(x);save();list()}
+  }catch{alert('导入失败，请检查文件格式、场景连接或书架空位。')}
+ }
+ function click(btnEl){
+  if(blocked())return
+  const s=state(),a=btnEl.dataset.action.slice(6),i=Number(btnEl.dataset.i),x=s.books[current]
+  if(a==='List')return list()
+  if(a==='New')return s.books.length<6?editor(-1):alert('书架已满，先导出并移除一篇。')
+  if(a==='Edit')return editor(i)
+  if(a==='Read')return read(i)
+  if(a==='Load')return $('#vx-library').click()
+  if(a==='Delete'){
+   if(confirm('删除这部作品与它的进度？')){s.books.splice(i,1);save();list()}
+   return
+  }
+  if(a==='Export'){
+   const file=document.createElement('a')
+   file.download='Qingxi_story.json'
+   file.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'qingxi.script.1',story:story9(s.books[i])})],{type:'application/json'}))
+   $('dialog').append(file);file.click();file.remove();setTimeout(()=>URL.revokeObjectURL(file.href),1500)
+   return
+  }
+  if(!x)return
+  if(a==='Hint')x.hint=true
+  if(a==='Go')step9(x,i)
+  if(a==='Again'){x.node='1';x.hint=false}
+  save();read(current)
+ }
+ return {click,upload,submit}
+}
+
+
+
+
 
 
 
@@ -3911,6 +4073,7 @@ function travelControls({$,state,save,paint,toast,showAtlas,changed,blocked}){
 
 
 
+
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
 const pad=n=>String(n).padStart(2,'0')
 const clock=t=>new Date(t).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})
@@ -3929,7 +4092,7 @@ function mount(root,remote=null,provider=null){
   const key=keyFor(remote?.userId)
   let s=fresh(), status='', blocked=false
   try{
-    const value=["8","7.1","7","6.1",6,5,4,3,2].map(v=>localStorage.getItem(key.replace('.v8.','.v'+v+'.'))).find(v=>v!==null)
+    const value=["9","8","7.1","7","6.1",6,5,4,3,2].map(v=>localStorage.getItem(key.replace('.v9.','.v'+v+'.'))).find(v=>v!==null)
     if(value)s=restore(value,!!remote)
   }catch(e){blocked=true;status=e?.name==='SecurityError'?'当前为临时预览，进度不会自动保存。下载后用浏览器打开可保存。':'无法读取本地存档。当前仅临时使用，可在设置中导出或重置。'}
   let tab=0,view=-1, busy=false,loading=!!remote,failed=false, disposed=false
@@ -4116,7 +4279,7 @@ function mount(root,remote=null,provider=null){
       <label class="v5-check"><input type="checkbox" name="heart" ${s.heart?'checked':''}>心动模式 · 六种性格共用</label>
       <p>允许${esc(s.studio.buddy)}表达好感和邀请你读纸条。关闭后隐藏纸条，保留结尾和过去的聊天。记忆卡最多 300 张，含私密卡，均存于本机和明文备份中。</p>
       <button class="qx-primary" type="submit">保存设置</button>
-      <hr><strong>本地存档 · 支持 V2 至 V8</strong>
+      <hr><strong>本地存档 · 支持 V2 至 V9</strong>
       <p>${remote?'导出本机偏好、剧情、便签、自习、心情与约定。服务器聊天和信任记录独立保留。':'本机保留最近 200 条消息、60 张便签、60 条约定、90 天心情和 400 次自习。换浏览器或移动文件前请先导出，备份是明文。'}</p>
       <div class="qx-controls"><button class="qx-ghost" data-action="export" type="button">${icon('download',16)}导出</button><button class="qx-ghost" type="button" data-action="import">导入</button><button type="button" data-action="reset" class="qx-danger">清除本地</button></div>
       <input hidden type="file" accept=".json" id="qx-file"></form>`
@@ -4216,7 +4379,7 @@ function mount(root,remote=null,provider=null){
     if(disposed)return
     album.selection=[]
     root.innerHTML=`<div class="qx-shell">
-      <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi · V8</span></div>
+      <header class="qx-bar"><div class="qx-logo"><canvas aria-hidden="true"></canvas><b>青矖</b><span>Qingxi · V9</span></div>
       <nav aria-label="主导航">${tabs.map((v,i)=>`<button data-action="${actions[i]}" aria-pressed="${tab===i}">${icon(actions[i])}<span>${v}</span></button>`).join('')}</nav>
       <div class="qx-end">${remote?'<button data-action="more" class="qx-more">'+icon('grid',17)+' <span>更多</span></button>':provider?'<button class="qx-status v3-ai" data-action="model"><i></i>'+(useAI?'AI 对话':'启用 AI')+'</button>':'<span class="qx-status"><i></i>本地模式</span>'}${smallBtn('settings','陪伴设置','gear')}</div></header>
       <div class="qx-alert" role="status">${esc(status)}</div>
@@ -4336,6 +4499,7 @@ function mount(root,remote=null,provider=null){
   }
   const bookActions=journalActions({$,album,state:()=>s,save,paint,toast,setHeart,
     isBusy:()=>busy||loading,goCards:()=>{tab=4;Object.assign(album,newAlbum(),{page:1})}})
+  const library=libraryActions({$,state:()=>s,save,paint,toast,blocked:()=>disposed||busy||loading||stale})
   const travel=travelControls({$,state:()=>s,save,paint,toast,
     blocked:()=>disposed||busy||loading||stale,
     changed:()=>{recent=[];reaction='';spontaneous='';lastVisit=false;clearTimeout(faceTimer)},
@@ -4346,6 +4510,7 @@ function mount(root,remote=null,provider=null){
     if(!btn||btn.disabled)return
     const action=btn.dataset.action,i=Number(btn.dataset.i)
     if(stale && !['close','export','settings'].includes(action)){toast('存档有更新，请刷新页面。');return}
+    if(action.startsWith('vx-lib'))return library.click(btn)
     if(action.startsWith('vx-'))return travel.click(btn)
     if(action==='chat')lastVisit=!!s.messages.length
     if(actions.includes(action)){
@@ -4475,7 +4640,7 @@ function mount(root,remote=null,provider=null){
       case 'close':$('dialog').close();paint();break
       case 'export':{
         const link=document.createElement('a')
-        link.download='Qingxi-v8-'+new Date().toISOString().slice(0,10)+'.json'
+        link.download='Qingxi-v9-'+new Date().toISOString().slice(0,10)+'.json'
         link.href=URL.createObjectURL(new Blob([serialize(s,!!remote)],{type:'application/json'}))
         link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break
       }
@@ -4494,6 +4659,7 @@ function mount(root,remote=null,provider=null){
     save();paint()
   }
   async function change(e){
+    if(e.target.id==='vx-library')return library.upload(e.target)
     if(e.target.id==='vx-file')return travel.loadFile(e.target)
     if(e.target.id.startsWith("v5-"))return bookActions.change(e.target)
     if(e.target.id==='qx-mode'){s.tone=Number(e.target.value);save();return}
@@ -4504,12 +4670,13 @@ function mount(root,remote=null,provider=null){
       if(file.size>5000000)throw Error()
       const next=restore(await file.text(),!!remote)
       if(!disposed&&!busy&&confirm('用这个存档覆盖当前的本地数据？'))reset(next)
-    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V8 导出的 JSON。')}
+    }catch{alert('无法读取这个存档，请选择青矖 V2 至 V9 导出的 JSON。')}
   }
   function submit(e){
     e.preventDefault()
     const form=e.target
     if(stale){toast('请先刷新，读取最新存档。');return}
+    if(form.matches('.vx-script'))return library.submit(form)
     if(travel.submit(form))return
     if(bookActions.submit(form))return
     if(form.matches('.v3-start')){

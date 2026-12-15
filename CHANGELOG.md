@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
 
+## V9 · Story library and branching editor
+
+Open **平行世界 → 故事工坊** for a library of six playable scripts. The original seventh-world editor remains available. Start from the sample or import its older two-ending world pack. Write one scene per line, for example `1 | The bell rings | Follow > 2 | Wait > 3`. A line with only an ID and text is an ending. Prefix an action with `?` to reveal it after inspecting the cat’s clue. The editor checks the start scene, unique IDs, destinations, reachability and cycles. PNG, JPEG or WebP artwork up to 100 KB is optional. Exported scripts include authored text and artwork but omit play progress. [Format and validation](frontend/src/companion/library.mjs).
+
 ## V8 · A shared study room
 
 In **自习室 → 共同家园**, choose a spot by the window, shelf, desk or bed. Place a collected souvenir, swap two pieces by selecting an occupied item, or put one away without losing the letter. The lamp toggles between warm light and a starry night. Four positions and the lamp are saved. Each city counter leads back to its unfinished collection. [Room logic](frontend/src/companion/cabin.mjs).

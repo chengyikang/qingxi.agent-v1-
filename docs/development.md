@@ -1,4 +1,4 @@
-# V8 · 源码索引与开发
+# V9 · 源码索引与开发
 
 [返回首页](../README.md) · [运行配置](setup.md) · [更新记录](../CHANGELOG.md)
 
@@ -38,7 +38,7 @@
 python tools/build_demo.py
 ```
 
-构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v8.html` 和 `Qingxi_v8_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
+构建脚本会写入 [offline/](../offline/)，生成 `Qingxi_v9.html` 和 `Qingxi_v9_lite.html`。直接编辑 HTML 的改动会在下次构建时丢失。加入新模块或样式表时，同时更新构建脚本的模块顺序或样式列表，并检查 Next.js 入口。切换图片素材时，高清 PNG 与轻量 WebP 应保持同样的 3 × 2 排列。
 
 ### 如何修改「记下」指令
 

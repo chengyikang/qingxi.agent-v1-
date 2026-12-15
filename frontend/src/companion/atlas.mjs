@@ -86,7 +86,7 @@ export function atlasView(s){
  const line=t=>ink6(i===6?t:renameLine(s,t))
  const total=v.runs.slice(0,6).reduce((sum,a)=>sum+a.earned.length,0)
  return `<section class="vx-page">
- <div class="vx-tools"><strong>${icon('mail')}平行来信</strong>${travelButton('album','旅行收藏　'+total+' / 30','','vx-link')}</div>
+ <div class="vx-tools"><strong>${icon('mail')}平行来信</strong>${travelButton('libList','故事工坊','','vx-link')}${travelButton('album','旅行收藏　'+total+' / 30','','vx-link')}</div>
  <div class="vx-map">${journeys.map((base,k)=>travelButton('go','<small>'+(k<3?'异世界':'架空史')+'</small><b>'+ink6(v.names[k]||base.tab)+'</b>'+(v.runs[k].earned.length?'<i></i>':''),k,'',k===i)).join('')}</div>
  <div class="vx-land"><canvas data-sky="${w.art}" aria-hidden="true"></canvas><div>
  <small>${r.done?'回信':r.path<0?'第一幕':'第二幕'}　/　${w.game}</small><b>${ink6(w.title)}</b>

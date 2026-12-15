@@ -6,7 +6,7 @@ import './globals.css'
  */
 
 export const metadata: Metadata = {
-  title: '青矖 · 平行来信 V8',
+  title: '青矖 · 平行来信 V9',
   description: '六种性格的青矖和小芽猫，陪你聊天、自习、探索六个平行世界。',
   keywords: ['AI', '陪伴', '慢热', '信任', '情感', '人生记忆', '时间轴'],
   authors: [{ name: 'QingXi Team' }],

@@ -1,10 +1,14 @@
-# 青矖 · 平行来信 V8
+# 青矖 · 平行来信 V9
 
 [English](README.md) · [试玩](offline/)　/　[玩法与迁移](docs/play.md)　/　[接入模型](docs/setup.md)　/　[开发索引](docs/development.md)　/　[后续计划](docs/roadmap.md)　/　[更新记录](CHANGELOG.md)
 
 她在校园里是你的同桌，在长安是掌灯人，在鲸背上的浮岛之间是领航员。给她和猫起个名字，选一种相处方式，再一起决定长安的最后一盏灯该挂在哪里。
 
 <img src="tools/lite/qingxi-worlds.webp" alt="六套旅行立绘。上排为云鲸邮局、零点十三站、借梦书店，下排为长安夜驿、汴京早报、万里海图局" width="720">
+
+## V9 · Story library and branching editor
+
+「平行世界 → 故事工坊」支持六份独立剧本、条件选项、自带小图、读档续玩和 JSON 交换。旧版第七世界保留，旧世界包也可以导入工坊。保存前会检查缺失节点、重复编号、循环和无法到达的章节。
 
 ## V8 · A shared study room
 
@@ -24,7 +28,7 @@
 
 ## 第一次打开
 
-1. 解压整个项目，进入 [offline](offline/) 文件夹。双击 [Qingxi_v8_lite.html](offline/Qingxi_v8_lite.html) 或 [Qingxi_v8.html](offline/Qingxi_v8.html)。可以单独复制一个 HTML，用 Chrome 或 Edge 打开。
+1. 解压整个项目，进入 [offline](offline/) 文件夹。双击 [Qingxi_v9_lite.html](offline/Qingxi_v9_lite.html) 或 [Qingxi_v9.html](offline/Qingxi_v9.html)。可以单独复制一个 HTML，用 Chrome 或 Edge 打开。
 2. 在「人格工坊」改名并试聊。用「换性格」切换校园预设，每套人格分别保留八项微调。
 3. 打开「平行世界 → 长安」。把决策调成「求证」，选第三条路。第二幕可以点小猫找提示。通关后按「带回书桌」，回本地聊天发送「读读回信」。
 
