@@ -1,144 +1,33 @@
-# QingXi V1 - 慢热型陪伴 Agent
+# 青矖 · Qingxi
 
-> 通过长期真诚交流建立信任，逐步开放人格的 AI 陪伴者
+青矖是抱着小猫「小芽」的像素同桌。你可以和她一起自习，放学后选一条回家的路，或把今天想记住的事写进时光册。
 
-## 🌙 项目简介
+**第一次来，推荐 V5**　[下载轻量版 · 526 KB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v5/offline/Qingxi_v5_lite.html)　·　[下载高清版 · 12 MB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v5/offline/Qingxi_v5.html)　·　[查看 V5 源码](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v5)
 
-QingXi 是一个"慢热型" AI 陪伴 Agent。不同于普通的聊天机器人，QingXi 会通过长期、真诚的交流逐步建立与用户之间的信任关系。信任值越高，QingXi 越会展现更丰富的人格层面。
+任选一个 HTML 文件，用 Chrome 或 Edge 打开。如果浏览器显示源码，右键点击下载链接并选「链接另存为」。离线聊天使用本地规则，无需账号或 API 密钥。想接入大模型，请看 [模型配置与部署](https://github.com/chengyikang/qingxi.agent-v1-/blob/qingxi-v5/docs/setup.md)。
 
-## ✨ V1 核心特性
+<img src="docs/images/v5.jpg" alt="青矖 V5 实际界面，左侧可以切换六种性格，右侧是聊天和自习室入口" width="680">
 
-### 🧠 六层人生记忆系统
-- **身份层** - 关于"我是谁"的记忆
-- **偏好层** - 喜欢什么、不喜欢什么
-- **关系层** - 与重要的人的关系
-- **事件层** - 人生中的重要事件
-- **情绪层** - 情绪相关的记忆
-- **成长层** - 成长与变化的轨迹
+## 选哪个版本？
 
-每条记忆包含来源追踪、可信度评估、事件时间关联等元数据。
+| 版本 | 可以体验什么 | 从这里开始 |
+| --- | --- | --- |
+| **[V5 · 当前版本](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v5)** | 在 V4 上增加时光册、周月年回顾、可选心动故事和翻牌游戏 | [玩法](https://github.com/chengyikang/qingxi.agent-v1-/blob/qingxi-v5/docs/play.md) · [源码 ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v5.zip) |
+| [V4 · 同桌](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v4) | 六种性格、校园选择故事、自习室、约定和明信片 | [轻量版](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v4/offline/Qingxi_v4_lite.html) · [高清版](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v4/offline/Qingxi_v4.html) · [源码 ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v4.zip) |
+| [V1 · 原型](docs/V1.md) | 早期的聊天、信任系统、记忆与画像服务 | [原版说明](docs/V1.md) · [升级方案](backend/UPGRADE_PLAN.md) |
 
-### 🕐 人生时间轴
-记录用户人生中的重要时刻，以可视化时间轴形式展示。
-
-### 💡 洞察系统
-基于长期交流数据，QingXi 会尝试发现用户的行为模式和规律。
-
-### 📖 反思回顾
-定期为用户生成周/月/年度回顾，回望一起走过的时光。
-
-### 📥 人生资料导入
-支持导入 QQ/微信聊天记录、TXT、Markdown、PDF、DOCX 等格式的人生资料。
-系统会自动解析并提取：人物关系、兴趣爱好、人生目标、梦想、情绪模式、人生事件、成长轨迹、价值观。
-提取结果自动存入六层记忆系统，并用于构建和更新用户的人格画像。
-
-### 🪪 人格画像
-基于交流逐步构建用户的完整人格画像，包括性格特质、价值观、沟通风格等。支持通过导入人生资料快速初始化画像。
-
-### 😊 颜文字表情系统
-根据情绪和关系阶段自动匹配颜文字，风格定位"慢热、温柔、内敛"：
-- **陌生阶段** - 极少使用，偶尔 neutral/greeting
-- **熟悉阶段** - 适度 neutral/thinking
-- **朋友阶段** - 较多 happy/comfort/thinking
-- **知己阶段** - 丰富使用所有类型
-
-## 🏗️ 项目结构
-
-```
-qingxi-v1-full/
-├── backend/          # FastAPI 后端（V1）
-│   ├── api/          # API 路由（16个模块）
-│   ├── models/       # 数据库模型（14个模型）
-│   ├── engines/      # 核心引擎
-│   ├── services/     # 业务服务
-│   ├── prompt/       # Prompt 构建
-│   ├── memory/       # 记忆管理
-│   ├── emotion/      # 情绪引擎
-│   ├── trust/        # 信任系统
-│   ├── personality/  # 人格系统
-│   └── database/     # 数据库连接
-├── frontend/         # Next.js 前端（V1 优化版）
-│   ├── src/
-│   │   ├── app/      # 页面（聊天/数据/时间轴/洞察/反思）
-│   │   ├── components/ # 组件（含颜文字高亮）
-│   │   ├── hooks/    # React Hooks
-│   │   ├── services/ # API 服务
-│   │   ├── types/    # TypeScript 类型
-│   │   └── utils/    # 工具库（含颜文字系统）
-│   └── ...
-├── docker-compose.yml
-├── .env.example
-└── README.md
-```
-
-## 🚀 快速开始
-
-### 前置条件
-- Docker & Docker Compose
-- OpenAI API Key
-
-### 启动
+**当前分支 `main` 保留 V1 源码。** 直接在本页点 Code → Download ZIP 会得到 V1。要开发最新版，请用上表的 V5 源码包，或运行下面的命令。
 
 ```bash
-# 1. 复制环境变量并填入你的 API Key
-cp .env.example .env
-# 编辑 .env 填入 OPENAI_API_KEY
-
-# 2. 启动所有服务
-docker-compose up -d
-
-# 3. 访问
-# 前端: http://localhost:3000
-# 后端: http://localhost:8000
-# 后端文档: http://localhost:8000/docs
+git clone --branch qingxi-v5 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
 ```
 
-### 本地开发
+[按功能查找源码](https://github.com/chengyikang/qingxi.agent-v1-/blob/qingxi-v5/docs/development.md)　·　[版本更新记录](https://github.com/chengyikang/qingxi.agent-v1-/blob/qingxi-v5/CHANGELOG.md)　·　[查看 V4 与 V5 的差异](https://github.com/chengyikang/qingxi.agent-v1-/compare/qingxi-v4..qingxi-v5)
 
-```bash
-# 后端
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload
+## 换版本前先保存进度
 
-# 前端
-cd frontend
-npm install
-npm run dev
-```
+在旧版齿轮菜单导出 JSON，再到 V5 导入。V5 可读取 V2 至 V4 的本地存档。V1 的服务器数据单独保存。备份是明文，请勿上传到公开仓库。
 
-### Mock 模式
-前端支持 Mock 模式，无需后端即可体验 UI：
-```bash
-cd frontend
-NEXT_PUBLIC_USE_MOCK=true npm run dev
-```
-
-## 📡 API 模块
-
-| 模块 | 路径 | 说明 |
-|------|------|------|
-| User | `/api/user` | 用户管理 |
-| Chat | `/api/chat` | 聊天对话 |
-| Trust | `/api/trust` | 信任系统 |
-| Memory | `/api/memory` | 六层记忆 |
-| Emotion | `/api/emotion` | 情绪引擎 |
-| Persona | `/api/persona` | 人格画像 |
-| Timeline | `/api/timeline` | 人生时间轴 |
-| Insight | `/api/insight` | 洞察系统 |
-| Reflection | `/api/reflection` | 反思回顾 |
-| Life Profile | `/api/life-profile` | 人生画像 |
-| Life Import | `/api/life-import` | 资料导入 |
-| Relationship | `/api/relationship` | 关系上下文 |
-| Dashboard | `/api/dashboard` | 数据面板 |
-| Analytics | `/api/analytics` | 分析统计 |
-
-## 🎨 技术栈
-
-**后端**: Python 3.11 / FastAPI / SQLAlchemy / PostgreSQL / ChromaDB / OpenAI
-
-**前端**: Next.js 14 / TypeScript / Tailwind CSS / React 18
-
-## 📝 License
+## License
 
 MIT
