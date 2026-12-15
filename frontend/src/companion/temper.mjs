@@ -26,13 +26,15 @@ export function readStudio(x){
    const c=x?.cards?.[i], values=validTraits(c?.values)?c.values.slice():row.slice()
    const lock=c?.lock===true
    const count=!lock&&[1,2].includes(c?.count)&&isTrait(c?.request)&&c.request!==values[1]?c.count:0
-   return {values,lock,count,request:count?c.request:-1,undo:isTrait(c?.undo)?c.undo:-1}
+   const locks=bases[i].map((_,k)=>c?.locks?.[k]===true)
+   const log=(Array.isArray(c?.log)?c.log:[]).filter(h=>validTraits(h?.values)).slice(0,12).map(h=>({values:h.values.slice(),why:trimmed(h.why,12)}))
+   return {values,locks,log,lock,count,request:count?c.request:-1,undo:isTrait(c?.undo)?c.undo:-1}
  })
  return {buddy:trimmed(x?.buddy,10)||'青矖',cat:trimmed(x?.cat,10)||'小芽',cards}
 }
 export function recordRequest(s,n){
  const c=temperOf(s)
- if(!isTrait(n)||c.lock||n===c.values[1]){
+ if(!isTrait(n)||c.lock||c.locks[1]||n===c.values[1]){
    c.request=-1;c.count=0
    return
  }
@@ -41,10 +43,12 @@ export function recordRequest(s,n){
 }
 export function resolveRequest(s,decision){
  const c=temperOf(s)
+ if(c.locks[1])return
  if(decision==='undo'&&c.undo!==-1){
    c.values[1]=c.undo;c.undo=-1
- }else if(decision==='accept'&&c.count===2&&!c.lock){
-   c.undo=c.values[1];c.values[1]=c.request
+ }else if(c.locks[1])return
+ if(decision==='accept'&&c.count===2&&!c.lock){
+   c.log.unshift({values:c.values.slice(),why:'磨合'});c.log=c.log.slice(0,12);c.undo=c.values[1];c.values[1]=c.request
  }
  c.request=-1;c.count=0
 }

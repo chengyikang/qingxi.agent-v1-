@@ -169,3 +169,12 @@
  #qingxi .vx-land>span{width:78%}
  #qingxi .vx-tools .qx-primary{padding:8px 9px}
 }
+
+#qingxi .vx-dials>div{grid-template-columns:44px repeat(3,minmax(0,1fr)) 28px}
+#qingxi .vx-dials input[type=checkbox]{padding:0}
+#qingxi .vx-dials .vx-lock span{color:#839189}
+#qingxi .vx-dials .vx-lock input:checked+span{background:#165d52;color:white}
+#qingxi .vx-dials>div:has(.vx-lock input:checked) input[type=radio]{pointer-events:none}
+#qingxi .vx-dials>div:has(.vx-lock input:checked) label:not(.vx-lock){opacity:.65}
+#qingxi .vx-demo .vx-tools small{flex:1}
+

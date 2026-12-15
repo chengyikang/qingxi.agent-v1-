@@ -1,3 +1,4 @@
+import {compareBox,compareReply,lockRow} from './compare.mjs'
 import {traits,bases,temperOf,rehearsals,speak,renameLine} from './temper.mjs'
 import {getJourney,suitName,worldFields} from './voyage.mjs'
 import {ink6,travelButton,outfit6} from './atlas.mjs'
@@ -9,8 +10,10 @@ const field6=(k,label,value,max,hint='',required=false)=>`<label class="vx-field
 const shelfTitle6=(title,inner)=>`<div class="vx-sheet"><div class="vx-tools"><h2>${title}</h2><button type="button" class="qx-icon" data-action="close" aria-label="关闭">${icon('close')}</button></div>${inner}</div>`
 const storage6=(kind,button)=>`<div class="vx-tools">${travelButton('load','导入'+button,kind,'vx-link')}<input hidden type="file" id="vx-file" data-kind="${kind}" accept=".json,application/json">${travelButton('share','导出已保存的'+button,kind,'vx-link')}</div>`
 export function tryReply6(form){
- const data=new FormData(form),v=traits.map((_,i)=>Number(data.get('d'+i)))
+ const data=new FormData(form),v=traits.map((_,i)=>Number(form.elements.namedItem('d'+i).value))
+ traits.forEach((_,i)=>form.querySelectorAll('[name=d'+i+']').forEach(r=>r.disabled=form.elements.namedItem('protect'+i).checked))
  const cat=String(data.get('cat')).trim()||'小芽'
+ compareReply(form,v,Number(form.dataset.trial),cat)
  form.querySelector('[data-sample]').textContent=speak(v,Number(form.dataset.trial),cat)
  form.querySelector('[data-line]').textContent='“'+rehearsals[Number(form.dataset.trial)]+'”'
 }
@@ -19,9 +22,9 @@ export function studioView(s){
  return shelfTitle6('人格工坊',`<form class="vx-studio" data-trial="0">
  <div class="vx-tools"><strong>${styles[s.seed].label} · 单独保存</strong>${travelButton('default','恢复这套预设','','vx-link')}</div>
  <div class="vx-fields vx-names">${field6('buddy','搭档名字',s.studio.buddy,10,'青矖')}${field6('cat','猫咪名字',s.studio.cat,10,'小芽')}${field6('nickname','她怎么称呼你',s.name,16,'选填')}</div>
- <div class="vx-dials">${traits.map(([label,...opts],i)=>`<div role="radiogroup" aria-label="${label}"><b>${label}</b>${opts.map((t,j)=>`<label><input type="radio" name="d${i}" value="${j}" ${c.values[i]===j?'checked':''}><span>${t}</span></label>`).join('')}</div>`).join('')}</div>
+ <div class="vx-dials">${traits.map(([label,...opts],i)=>`<div role="radiogroup" aria-label="${label}"><b>${label}</b>${opts.map((t,j)=>`<label><input type="radio" name="d${i}" value="${j}" ${c.values[i]===j?'checked':''}><span>${t}</span></label>`).join('')}${lockRow(c,i)}</div>`).join('')}</div>
  <div class="vx-demo"><div class="vx-tools"><b data-line></b>${travelButton('trial','换一句 ↻','','vx-link')}</div><p data-sample aria-live="polite"></p></div>
- <label class="vx-check"><input type="checkbox" name="lock" ${c.lock?'checked':''}>锁定陪伴偏好，暂停磨合建议</label>
+ ${compareBox(s)}<label class="vx-check"><input type="checkbox" name="lock" ${c.lock?'checked':''}>锁定陪伴偏好，暂停磨合建议</label>
  <p class="vx-desc">本地聊天时，两次提出相同的陪伴需求，她会先征求同意。直接说「先听我说」「问问我」或「给点建议」。</p>
  <div class="vx-tools">${c.undo!==-1?travelButton('undo','撤销上次磨合','','vx-link'):'<small>名字在所有性格间共用</small>'}<button type="submit" class="qx-primary">保存设定</button></div>
  ${storage6('persona','人格卡')}
@@ -29,7 +32,7 @@ export function studioView(s){
 }
 export function proposal6(s){
  const c=temperOf(s)
- if(c.count!==2||c.lock)return ''
+ if(c.count!==2||c.lock||c.locks[1])return ''
  return `<div class="vx-proposal"><p>你已经两次希望我「${traits[1][c.request+1]}」。以后随便聊时，要把它当作默认方式吗？</p><div class="vx-tools">
  ${travelButton('decline','保持并锁定','','vx-link')}${travelButton('once','仅这一次','','vx-link')}${travelButton('accept','以后都这样','','vx-link')}</div></div>`
 }
@@ -56,7 +59,7 @@ export function fillExample(form){
  form.elements.namedItem('art').value='1'
 }
 export function resetDials(form,seed){
- bases[seed].forEach((n,i)=>form.elements.namedItem('d'+i).value=String(n))
+ bases[seed].forEach((n,i)=>{if(!form.elements.namedItem('protect'+i).checked)form.elements.namedItem('d'+i).value=String(n)})
  tryReply6(form)
 }
 export function voyageNote(s){

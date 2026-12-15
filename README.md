@@ -1,14 +1,20 @@
 # Qingxi · Parallel Letters
 
-**V6 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
+**V6.1 · Play in a browser**　[中文说明](README.zh-CN.md) · [All versions](https://github.com/chengyikang/qingxi.agent-v1-#readme) · [Changes](CHANGELOG.md)
 
 Qingxi is a Chinese-language companion and a collection of short, playable stories. One evening, the night market and a reading class in Chang’an both ask for the last lantern. A cautious Qingxi suggests lighting the bridge. A curious one checks when the market closes and finds a way to share the light. You decide which idea to pursue.
 
-**[Download Lite · 1.34 MB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6/offline/Qingxi_v6_lite.html)** · [Download original artwork edition · 16.6 MB](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6/offline/Qingxi_v6.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v6.zip)
+**[Download Lite](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6.1/offline/Qingxi_v6.1_lite.html)** · [Download original artwork edition](https://github.com/chengyikang/qingxi.agent-v1-/raw/refs/heads/qingxi-v6.1/offline/Qingxi_v6.1.html) · [Source ZIP](https://github.com/chengyikang/qingxi.agent-v1-/archive/refs/heads/qingxi-v6.1.zip)
 
 Save one HTML file, then open it in Chrome or Edge. If GitHub displays the source, use **Download raw file** or **Save link as**. The two editions have identical gameplay. Lite embeds WebP illustrations. The larger file embeds the original PNG sheets. The offline page needs no account, installation, server or API key. Its replies use local rules and authored dialogue. **The interface and stories are in Simplified Chinese.** The labels below match the buttons in the app.
 
 <img src="tools/lite/qingxi-worlds.webp" alt="Qingxi holding her cat in six outfits, from sky courier to sea chart maker" width="700">
+
+## V6.1 | Compare and refine personalities
+
+Open **人格工坊** and press **记为对照** to freeze a trial reply. Change any of the eight rows, then use **换一句** to preview both sets in the same situation. The comparison remains local to that dialog. Lock individual rows to protect them from preset resets and card imports. The adjustment log stores up to 12 manual or confirmed changes per preset. Restore a prior profile or erase the log without losing chat.
+
+[Previous build · V6](https://github.com/chengyikang/qingxi.agent-v1-/tree/qingxi-v6)
 
 ## A first trip in three minutes
 
@@ -17,7 +23,7 @@ Save one HTML file, then open it in Chrome or Edge. If GitHub displays the sourc
 3. Read the second scene, select the three locations in order, and press **确认答案**. A wrong guess costs nothing. Use the cat’s perspective for a hint.
 4. Choose **带回书桌**. Open **自习室** (study room) and click the new desktop ornament. In local chat, send `读读回信` to hear about the trip. Other souvenirs stay in **旅行收藏**.
 
-## What changed in V6
+## V6 features carried forward
 
 | Feature | How it works |
 | --- | --- |
@@ -43,7 +49,7 @@ The last three settings are historical fiction. Collect one letter from each cit
 
 ## Save files, sharing and privacy
 
-- Before moving the page, open the gear menu and choose **导出** (export). In the new page choose **导入** (import). V6 reads V2 through V6 local backups. Keep the old JSON if you may go back. Moving an HTML file or switching browser profiles can change which storage is accessible.
+- Before moving the page, open the gear menu and choose **导出** (export). In the new page choose **导入** (import). Releases from V6 onward use a compatible JSON envelope. Import into the newer release and retain a backup for older builds. Keep the old JSON if you may go back. Moving an HTML file or switching browser profiles can change which storage is accessible.
 - **Full backups are plaintext.** They can include chat, notes, private cards, goals, settings and story state. Keep them private. A browser backup does not replace a server database.
 - A **personality card** from the workshop contains only the base preset and eight values. A **world pack** from the editor contains the authored text and an illustration index. Review what you wrote before sharing. Each format has its own import button.
 - The offline build blocks network connections. Local replies recognize a limited set of Chinese phrases. In the optional model modes, the eight custom choices can be sent as numbers. Custom names, travel saves and journal cards are not automatically included as new profile fields. Anything you type into a connected chat can reach the configured service.
@@ -51,7 +57,7 @@ The last three settings are historical fiction. Collect one letter from each cit
 ## Run from source
 
 ```bash
-git clone --branch qingxi-v6 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
+git clone --branch qingxi-v6.1 --single-branch https://github.com/chengyikang/qingxi.agent-v1-.git qingxi
 cd qingxi
 python tools/build_demo.py
 ```

@@ -1,3 +1,4 @@
+import {track} from './compare.mjs'
 import {traits,valuesOf,temperOf,makeCard,parseCard,resolveRequest,trimmed,renameLine} from './temper.mjs'
 import {getJourney,worldFields,readDesign,moveTravel,setCustom} from './voyage.mjs'
 import {playNote} from './trials.mjs'
@@ -46,7 +47,7 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
        const p=parseCard(obj)
        if(!confirm('导入「'+styles[p.seed].label+'」并替换这套人格的八项设置？名字、锁定选择和其他人格不变。'))return
        s.seed=p.seed
-       Object.assign(temperOf(s),{values:p.values,request:-1,count:0,undo:-1})
+       track(temperOf(s),p.values,'人格导入');Object.assign(temperOf(s),{request:-1,count:0,undo:-1})
        changed();save();paint();toast('已应用人格卡')
      }else throw Error()
    }catch{alert('文件与这里的格式不匹配，请选择对应的 V6 人格卡或世界包 JSON。')}
@@ -64,6 +65,19 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
    if(blocked()){toast('请等本次对话完成或刷新存档');return}
    switch(action){
      case 'studio':openPanel('人格工坊',studioView(s));tryReply6($('.vx-studio'));return
+     case 'freeze':{
+       const f=$('.vx-studio')
+       f.querySelector('[data-compare]').dataset.values=JSON.stringify(traits.map((_,i)=>Number(f.elements.namedItem('d'+i).value)))
+       tryReply6(f);return
+     }
+     case 'eraseLog':
+       if(confirm('清空当前人格的调整历史？')){temperOf(s).log=[];temperOf(s).undo=-1;save();paint()}
+       return
+     case 'revert':{
+       const c=temperOf(s)
+       if(c.log[n]){track(c,c.log[n].values,'恢复');c.undo=-1;c.request=-1;c.count=0;changed();save();paint();toast('已恢复未锁定的偏好')}
+       return
+     }
      case 'default':resetDials($('.vx-studio'),s.seed);return
      case 'trial':{
        const form=$('.vx-studio')
@@ -109,10 +123,13 @@ export function travelControls({$,state,save,paint,toast,showAtlas,changed,block
      s.studio.cat=trimmed(data.get('cat'),10)||'小芽'
      s.name=trimmed(data.get('nickname'),16)
      const c=temperOf(s)
-     const vals=traits.map((_,i)=>Number(data.get('d'+i)))
+     const vals=traits.map((_,i)=>Number(form.elements.namedItem('d'+i).value))
      if(vals[1]!==valuesOf(s)[1])c.undo=-1
      if(data.has('lock')||vals[1]!==valuesOf(s)[1]){c.count=0;c.request=-1}
-     c.values=vals;c.lock=data.has('lock')
+     track(c,vals,'手动调整')
+     c.locks=traits.map((_,i)=>data.has('protect'+i))
+     if(c.locks[1]){c.count=0;c.request=-1}
+     c.lock=data.has('lock')
      changed();save();paint();toast('已保存当前人格和名字')
    }else if(form.matches('.vx-tailor')){
      const i=v.index,k=v.fixed>=0?v.fixed:getJourney(v).art

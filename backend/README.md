@@ -1,4 +1,4 @@
-# 青矖 V6 · FastAPI 后端
+# 青矖 V6.1 · FastAPI 后端
 
 [版本首页](../README.md) · [部署配置](../docs/setup.md#docker) · [源码索引](../docs/development.md)
 

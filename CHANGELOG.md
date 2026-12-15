@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [全部版本](https://github.com/chengyikang/qingxi.agent-v1-#readme)
 
+## V6.1 · Compare and refine personalities
+
+Open **人格工坊** and press **记为对照** to freeze a trial reply. Change any of the eight rows, then use **换一句** to preview both sets in the same situation. The comparison remains local to that dialog. Lock individual rows to protect them from preset resets and card imports. The adjustment log stores up to 12 manual or confirmed changes per preset. Restore a prior profile or erase the log without losing chat.
+
 ## V6 · Parallel Letters · 2026-12-15
 
 - Added a personality workshop with eight choices per preset, four dialogue previews, editable names, consent prompts and portable cards.
